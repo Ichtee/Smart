@@ -21,6 +21,8 @@ export interface DraftExercise {
   sets: string;
   repsRange: string;
   restTimeSeconds: string;
+  /** e.g. the AI's "Thay cho X (không có trong thư viện)" */
+  notes?: string;
 }
 
 export interface DraftDay {
@@ -67,6 +69,7 @@ export function draftFromRoutine(routine: RoutineSource | null | undefined): Rou
       sets: String(e.sets ?? 3),
       repsRange: String(e.repsRange ?? '10'),
       restTimeSeconds: String(e.restTimeSeconds ?? 90),
+      ...(e.notes && { notes: e.notes }),
     }));
   }
   return draft;
@@ -124,6 +127,7 @@ export function draftToBody(draft: RoutineDraft) {
           sets: Number(e.sets),
           repsRange: e.repsRange.trim(),
           restTimeSeconds: Number(e.restTimeSeconds),
+          ...(e.notes && { notes: e.notes }),
         })),
       })),
   };

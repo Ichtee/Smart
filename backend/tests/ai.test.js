@@ -360,6 +360,30 @@ describe('POST /api/ai/routine', () => {
     expect(res.body.message).toBe('AI không phản hồi hợp lệ, vui lòng thử lại.');
   });
 
+  test.each([
+    ['sourceText over 20000 chars', { ...valid, sourceText: 'x'.repeat(20001) }],
+    ['sourceFile not a data URL', { ...valid, sourceFile: 'hello' }],
+    ['sourceFile of a wrong type', { ...valid, sourceFile: 'data:application/zip;base64,AAAA' }],
+  ])('400 for %s', async (_name, body) => {
+    const { auth } = await createUser();
+    const spy = jest.spyOn(global, 'fetch');
+    expect((await routine(auth, body)).status).toBe(400);
+    expect(spy).not.toHaveBeenCalled();
+  });
+
+  test('imports a pasted routine and a PDF, keeping the substitution note', async () => {
+    const { auth } = await createUser();
+    const spy = mockGemini(plan([day('Push', 'Thứ 2', [
+      { exerciseId: String(lib[0]._id), sets: 4, repsRange: '8', restTimeSeconds: 90, note: 'Thay cho Cable Fly (không có trong thư viện)' },
+    ])]));
+    const res = await routine(auth, { ...valid, sourceText: 'Thứ 2: Cable Fly 4x8', sourceFile: 'data:application/pdf;base64,JVBERi0=' });
+    expect(res.status).toBe(200);
+    const sent = JSON.stringify(lastGeminiBody(spy));
+    expect(sent).toContain('Cable Fly 4x8');
+    expect(sent).toContain('application/pdf');
+    expect(res.body.routine.schedule[0].exercises[0].notes).toBe('Thay cho Cable Fly (không có trong thư viện)');
+  });
+
   test('does not create a Routine document', async () => {
     const { auth } = await createUser();
     mockGemini(plan([day('Push', 'Thứ 2', [{ exerciseId: String(lib[0]._id), sets: 3, repsRange: '10', restTimeSeconds: 60 }])]));

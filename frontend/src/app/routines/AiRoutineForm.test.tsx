@@ -44,6 +44,23 @@ describe('AiRoutineForm', () => {
     expect(postAi).toHaveBeenCalledWith('/api/ai/routine', { daysPerWeek: 3, equipment: 'gym', notes: 'đau vai trái' });
   });
 
+  test('sends an uploaded PDF and the pasted routine; a txt file fills the text box', async () => {
+    vi.mocked(postAi).mockResolvedValue({ routine: ROUTINE });
+    const { user, submit } = setup();
+    const upload = screen.getByLabelText('Tải file lịch tập');
+
+    await user.upload(upload, new File(['Thứ 2: Cable Fly 4x8'], 'plan.txt', { type: 'text/plain' }));
+    expect(screen.getByRole('textbox', { name: 'Lịch tập có sẵn' })).toHaveValue('Thứ 2: Cable Fly 4x8');
+    await user.upload(upload, new File(['%PDF-'], 'plan.pdf', { type: 'application/pdf' }));
+    expect(await screen.findByText('plan.pdf')).toBeInTheDocument();
+    await user.click(submit());
+
+    expect(postAi).toHaveBeenCalledWith('/api/ai/routine', expect.objectContaining({
+      sourceText: 'Thứ 2: Cable Fly 4x8',
+      sourceFile: expect.stringMatching(/^data:application\/pdf;base64,/),
+    }));
+  });
+
   test('submit disabled while pending', async () => {
     let finish: (v: { routine: typeof ROUTINE }) => void = () => {};
     vi.mocked(postAi).mockReturnValue(new Promise(resolve => { finish = resolve; }));

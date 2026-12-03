@@ -43,6 +43,7 @@ const cleanExercise =(raw, dayLabel, index) => {
       repsRange,
       rir: text(raw.rir === undefined ? '1' : String(raw.rir), 10),
       restTimeSeconds: rest,
+      notes: text(raw.notes, 200),
     },
   };
 };

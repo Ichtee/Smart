@@ -244,7 +244,10 @@ export default function RoutinesPage() {
 
                     {d.exercises.map((e, i) => (
                       <div key={`${e.exerciseId}-${i}`} className="grid grid-cols-2 sm:grid-cols-5 gap-3 items-end bg-secondary/40 rounded-2xl p-3" data-testid="draft-exercise">
-                        <p className="col-span-2 sm:col-span-2 font-bold text-sm">{e.exerciseName}</p>
+                        <div className="col-span-2 sm:col-span-2">
+                          <p className="font-bold text-sm">{e.exerciseName}</p>
+                          {e.notes && <p className="text-xs text-primary font-medium mt-0.5">{e.notes}</p>}
+                        </div>
                         {([['sets', 'Hiệp'], ['repsRange', 'Số lần'], ['restTimeSeconds', 'Nghỉ (giây)']] as const).map(([field, text]) => (
                           <div key={field}>
                             <label htmlFor={`${d.day}-${i}-${field}`} className={label}>{text}</label>

@@ -139,6 +139,9 @@ const EQUIPMENT = {
   bodyweight: 'không dụng cụ',
 };
 const MAX_ROUTINE_NOTES = 300;
+const MAX_SOURCE_TEXT = 20000;
+const MAX_SOURCE_FILE_CHARS = Math.ceil(4 * 1024 * 1024 * 4 / 3); // 4 MB as base64
+const SOURCE_FILE_RE = /^data:(application\/pdf|image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/;
 
 const ROUTINE_SCHEMA = {
   type: 'OBJECT',
@@ -160,6 +163,7 @@ const ROUTINE_SCHEMA = {
               properties: {
                 exerciseId: { type: 'STRING' }, sets: { type: 'INTEGER' },
                 repsRange: { type: 'STRING' }, restTimeSeconds: { type: 'INTEGER' },
+                note: { type: 'STRING' },
               },
               required: ['exerciseId', 'sets', 'repsRange', 'restTimeSeconds'],
             },
@@ -177,19 +181,35 @@ const ROUTINE_SCHEMA = {
 // @access  Private
 const generateRoutine = async (req, res) => {
   try {
-    const { daysPerWeek, equipment, notes } = req.body;
+    const { daysPerWeek, equipment, notes, sourceText, sourceFile } = req.body;
     if (!Number.isInteger(daysPerWeek) || daysPerWeek < 1 || daysPerWeek > 6
       || !Object.prototype.hasOwnProperty.call(EQUIPMENT, equipment)
       || (notes !== undefined && (typeof notes !== 'string' || notes.length > MAX_ROUTINE_NOTES))) {
       return res.status(400).json({ message: `Cần daysPerWeek từ 1 đến 6, equipment (${Object.keys(EQUIPMENT).join('/')}), ghi chú tối đa ${MAX_ROUTINE_NOTES} ký tự.` });
     }
+    if (sourceText !== undefined && (typeof sourceText !== 'string' || sourceText.length > MAX_SOURCE_TEXT)) {
+      return res.status(400).json({ message: `Văn bản lịch tập tối đa ${MAX_SOURCE_TEXT} ký tự.` });
+    }
+    let filePart = null;
+    if (sourceFile !== undefined) {
+      const match = typeof sourceFile === 'string' && sourceFile.length <= MAX_SOURCE_FILE_CHARS + 50 ? SOURCE_FILE_RE.exec(sourceFile) : null;
+      if (!match || match[2].length > MAX_SOURCE_FILE_CHARS) {
+        return res.status(400).json({ message: 'File không hợp lệ hoặc quá lớn (PDF/ảnh, tối đa 4 MB).' });
+      }
+      filePart = { inlineData: { mimeType: match[1], data: match[2] } };
+    }
+    const hasSource = Boolean(filePart) || (typeof sourceText === 'string' && sourceText.trim() !== '');
 
     const exercises = await Exercise.find().select('name muscle equipment').lean();
     const byId = new Map(exercises.map(e => [String(e._id), e]));
     const library = exercises.map(e => `${e._id}|${e.name}|${e.muscle}|${e.equipment || ''}`).join('\n');
     const goal = req.user.goal || 'chưa đặt';
 
-    const system = `Bạn là huấn luyện viên tạo lịch tập tuần. Tạo đúng ${daysPerWeek} ngày tập (các ngày còn lại bỏ trống hoặc là ngày nghỉ). Chỉ dùng exerciseId có trong danh sách bài tập (định dạng id|tên|nhóm cơ|dụng cụ). Số lần mỗi hiệp (repsRange) phải là MỘT SỐ CỐ ĐỊNH (VD "10"), tuyệt đối không dùng khoảng như "8-12". Chọn số hiệp, số lần và thời gian nghỉ phù hợp mục tiêu. Tên lịch và tên buổi tập bằng tiếng Việt.
+    const task = hasSource
+      ? `Người dùng gửi kèm một lịch tập có sẵn (văn bản và/hoặc file). Hãy phân tích nó và chuyển thành lịch tập tuần: giữ đúng số ngày, cách chia buổi, thứ tự bài, số hiệp, số lần và thời gian nghỉ như trong tài liệu (thiếu thì tự chọn hợp lý; tài liệu không ghi thứ trong tuần thì tự xếp ngày, có ngày nghỉ xen kẽ). Với mỗi bài trong tài liệu, tìm bài TƯƠNG ỨNG trong danh sách bài tập (cùng động tác, có thể khác tên/ngôn ngữ) và để note rỗng. Nếu không có bài tương ứng, chọn bài TƯƠNG TỰ nhất (cùng nhóm cơ và kiểu chuyển động, ưu tiên cùng dụng cụ) và ghi note bằng tiếng Việt dạng "Thay cho <tên bài gốc> (không có trong thư viện)". Bỏ qua số ngày/tuần và dụng cụ bên dưới nếu tài liệu đã nêu rõ.`
+      : `Tạo đúng ${daysPerWeek} ngày tập (các ngày còn lại bỏ trống hoặc là ngày nghỉ). Để note rỗng.`;
+
+    const system = `Bạn là huấn luyện viên tạo lịch tập tuần. ${task} Chỉ dùng exerciseId có trong danh sách bài tập (định dạng id|tên|nhóm cơ|dụng cụ). Số lần mỗi hiệp (repsRange) phải là MỘT SỐ CỐ ĐỊNH (VD "10"), tuyệt đối không dùng khoảng như "8-12". Chọn số hiệp, số lần và thời gian nghỉ phù hợp mục tiêu. Tên lịch và tên buổi tập bằng tiếng Việt.
 
 Mục tiêu người dùng: ${goal}
 Dụng cụ: ${EQUIPMENT[equipment]}
@@ -199,9 +219,14 @@ Danh sách bài tập:
 ${library}`;
 
     // Gemini only: the exercise library is ~30k tokens, over Groq's 8000-per-minute free limit
+    const parts = [];
+    if (filePart) parts.push(filePart);
+    if (hasSource && typeof sourceText === 'string' && sourceText.trim()) parts.push({ text: `Lịch tập của tôi:\n${sourceText.trim()}` });
+    parts.push({ text: hasSource ? 'Hãy chuyển lịch tập trên thành lịch trong ứng dụng.' : 'Hãy tạo lịch tập.' });
+
     const result = await generateGemini({
       system,
-      contents: [{ role: 'user', parts: [{ text: 'Hãy tạo lịch tập.' }] }],
+      contents: [{ role: 'user', parts }],
       schema: ROUTINE_SCHEMA,
       maxOutputTokens: 8192, // thinking models spend ~500-800 of these before answering
     });
@@ -210,7 +235,7 @@ ${library}`;
       ...d,
       exercises: (Array.isArray(d && d.exercises) ? d.exercises : []).flatMap(e => {
         const known = e && byId.get(String(e.exerciseId));
-        return known ? [{ ...e, exerciseName: known.name, muscle: known.muscle }] : [];
+        return known ? [{ ...e, exerciseName: known.name, muscle: known.muscle, notes: typeof e.note === 'string' ? e.note : '' }] : [];
       }),
     }));
     const { routine, error } = cleanUserRoutine({ name: result.name, description: result.description, schedule });
