@@ -1,4 +1,4 @@
-const { generate, AiError } = require('../utils/gemini');
+const { generateText, generateGemini, AiError } = require('../utils/ai');
 const { buildUserContext } = require('../utils/aiContext');
 const { sanitizeItem } = require('../utils/nutrition');
 const { cleanMealPlan } = require('../utils/mealPlan');
@@ -34,7 +34,7 @@ const chat = async (req, res) => {
       return res.status(400).json({ message: `Cần 1-${MAX_CHAT_MESSAGES} tin nhắn (mỗi tin tối đa ${MAX_CHAT_TEXT} ký tự), tin cuối là của người dùng.` });
     }
 
-    const reply = await generate({
+    const reply = await generateText({
       system: CHAT_SYSTEM + await buildUserContext(req.user),
       contents: messages.map(m => ({ role: m.role, parts: [{ text: m.text }] })),
       maxOutputTokens: 2048, // a ceiling, not a target: larger models write longer Vietnamese replies and got cut off at 800
@@ -114,12 +114,13 @@ const parseMeal = async (req, res) => {
     }
     if (hasText) parts.push({ text: text.trim() });
 
-    const result = await generate({
+    const opts = {
       system: MEAL_SYSTEM,
       contents: [{ role: 'user', parts }],
       schema: MEAL_SCHEMA,
       maxOutputTokens: 2048, // thinking models spend ~500-800 of these before answering
-    });
+    };
+    const result = image !== undefined ? await generateGemini(opts) : await generateText(opts); // Groq has no free vision model that works
 
     const items = cleanAiItems(result.items); // the client assigns ids
     if (items.length === 0) return res.status(422).json({ message: 'Không nhận ra món ăn nào, hãy thử mô tả rõ hơn.' });
@@ -194,7 +195,8 @@ Ghi chú: ${(notes || '').trim() || 'không'}
 Danh sách bài tập:
 ${library}`;
 
-    const result = await generate({
+    // Gemini only: the exercise library is ~30k tokens, over Groq's 8000-per-minute free limit
+    const result = await generateGemini({
       system,
       contents: [{ role: 'user', parts: [{ text: 'Hãy tạo lịch tập.' }] }],
       schema: ROUTINE_SCHEMA,
@@ -265,12 +267,13 @@ Ghi chú: ${(notes || '').trim() || 'không'}
 Dữ liệu người dùng:
 ${await buildUserContext(req.user)}`;
 
-    const result = await generate({
+    // Groq sometimes returns one day short: let Gemini try instead of failing
+    const result = await generateText({
       system,
       contents: [{ role: 'user', parts: [{ text: 'Hãy tạo thực đơn.' }] }],
       schema: MEAL_PLAN_SCHEMA,
       maxOutputTokens: 16384, // thinking models spend a good part of this before answering; 7 days of food is long
-    });
+    }, r => Array.isArray(r && r.days) && r.days.length === days);
 
     const rawDays = Array.isArray(result.days) ? result.days : [];
     if (rawDays.length !== days) {

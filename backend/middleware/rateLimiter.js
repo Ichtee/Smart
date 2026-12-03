@@ -68,7 +68,7 @@ const emailFlowLimiter = rateLimit({
   message: { message: 'Too many requests. Please try again after 15 minutes.' },
 });
 
-// AI endpoints: 50 requests per day per free user. Every call spends Gemini quota.
+// AI endpoints: 50 requests per day per free user. Every call spends Groq or Gemini quota.
 const aiLimiter = rateLimit({
   windowMs: 24 * 60 * 60 * 1000, // 24 hours
   max: 50,

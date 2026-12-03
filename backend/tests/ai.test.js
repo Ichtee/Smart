@@ -468,3 +468,97 @@ describe('POST /api/ai/meal-plan', () => {
     expect(await MealPlan.countDocuments()).toBe(0);
   });
 });
+
+describe('Groq first, Gemini fallback', () => {
+  const groq = require('../utils/groq');
+  const groqReply = (content, finish = 'stop') => okResponse({ choices: [{ message: { content }, finish_reason: finish }] });
+  const isGroq = (call) => call[0].includes('api.groq.com');
+  const sent = (call) => JSON.parse(call[1].body);
+
+  beforeAll(db.connect);
+  beforeEach(async () => {
+    await db.clear();
+    process.env.GEMINI_API_KEY = 'k';
+    process.env.GROQ_API_KEY = 'g';
+    delete process.env.GROQ_MODEL;
+    jest.spyOn(console, 'error').mockImplementation(() => {});
+  });
+  afterEach(() => { delete process.env.GROQ_API_KEY; jest.restoreAllMocks(); });
+  afterAll(db.close);
+
+  describe('groq.generate', () => {
+    const call = (opts = {}) => groq.generate({ system: 'S', contents: [{ role: 'user', parts: [{ text: 'hi' }] }, { role: 'model', parts: [{ text: 'yo' }] }], ...opts });
+
+    test('sends bearer key, default model, OpenAI-style messages', async () => {
+      const spy = mockGemini(groqReply('a'));
+      await expect(call()).resolves.toBe('a');
+      const [url, init] = spy.mock.calls[0];
+      expect(url).toBe('https://api.groq.com/openai/v1/chat/completions');
+      expect(init.headers.Authorization).toBe('Bearer g');
+      const body = sent(spy.mock.calls[0]);
+      expect(body.model).toBe('openai/gpt-oss-120b');
+      expect(body.messages).toEqual([{ role: 'system', content: 'S' }, { role: 'user', content: 'hi' }, { role: 'assistant', content: 'yo' }]);
+    });
+
+    test('caps the output ceiling under the free per-minute token limit', async () => {
+      const spy = mockGemini(groqReply('a'));
+      await call({ maxOutputTokens: 16384 });
+      expect(sent(spy.mock.calls[0]).max_completion_tokens).toBe(6500);
+    });
+
+    test('turns a Gemini schema into a JSON schema and parses the reply', async () => {
+      const spy = mockGemini(groqReply('{"items":[]}'));
+      const schema = { type: 'OBJECT', properties: { items: { type: 'ARRAY', items: { type: 'STRING' } } }, required: ['items'] };
+      await expect(call({ schema })).resolves.toEqual({ items: [] });
+      expect(sent(spy.mock.calls[0]).response_format.json_schema.schema)
+        .toEqual({ type: 'object', properties: { items: { type: 'array', items: { type: 'string' } } }, required: ['items'] });
+    });
+
+    test.each([[413, 503], [429, 503], [500, 502]])('maps Groq %i to %i', async (status, mapped) => {
+      mockGemini(errResponse(status));
+      await expect(call()).rejects.toMatchObject({ status: mapped });
+    });
+
+    test('502 on truncated JSON', async () => {
+      mockGemini(groqReply('{"items":', 'length'));
+      await expect(call({ schema: { type: 'OBJECT' } })).rejects.toMatchObject({ status: 502 });
+    });
+  });
+
+  test('chat answers from Groq when it works', async () => {
+    const { auth } = await createUser();
+    const spy = mockGemini(groqReply('Ăn thêm đạm'));
+    const res = await request(app).post('/api/ai/chat').set(auth).send({ messages: [{ role: 'user', text: 'hi' }] });
+    expect(res.body.reply).toBe('Ăn thêm đạm');
+    expect(spy.mock.calls.map(isGroq)).toEqual([true]);
+  });
+
+  test('chat falls back to Gemini when Groq is busy', async () => {
+    const { auth } = await createUser();
+    const spy = mockGemini(errResponse(429), okResponse(geminiReply('Từ Gemini')));
+    const res = await request(app).post('/api/ai/chat').set(auth).send({ messages: [{ role: 'user', text: 'hi' }] });
+    expect(res.status).toBe(200);
+    expect(res.body.reply).toBe('Từ Gemini');
+    expect(spy.mock.calls.map(isGroq)).toEqual([true, false]);
+  });
+
+  test('a meal photo goes straight to Gemini', async () => {
+    const { auth } = await createUser();
+    const spy = mockGemini(okResponse(geminiReply(JSON.stringify({ items: [{ name: 'Phở', quantity: '1 tô', calories: 450 }] }))));
+    const res = await request(app).post('/api/ai/meal').set(auth).send({ image: 'data:image/jpeg;base64,QUJD' });
+    expect(res.status).toBe(200);
+    expect(spy.mock.calls.map(isGroq)).toEqual([false]);
+  });
+
+  test('a meal plan one day short from Groq is retried on Gemini', async () => {
+    const { auth } = await createUser();
+    const dish = { name: 'Cơm gà', quantity: '1 phần', calories: 700 };
+    const day = { breakfast: [dish], lunch: [dish], dinner: [dish], snack: [] };
+    const plan = (days) => JSON.stringify({ name: 'Thực đơn', description: 'd', days });
+    const spy = mockGemini(groqReply(plan([day])), okResponse(geminiReply(plan([day, day]))));
+    const res = await request(app).post('/api/ai/meal-plan').set(auth).send({ days: 2, targetCalories: 2000 });
+    expect(res.status).toBe(200);
+    expect(res.body.plan.days).toHaveLength(2);
+    expect(spy.mock.calls.map(isGroq)).toEqual([true, false]);
+  });
+});
