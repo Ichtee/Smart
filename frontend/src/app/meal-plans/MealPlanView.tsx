@@ -55,7 +55,7 @@ export default function MealPlanView({ plan, editable = false, onChange }: MealP
         const items = day.meals[meal];
         return (
           <section key={meal} aria-label={meal} className="space-y-2">
-            <h4 className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-primary">
+            <h4 className="eyebrow flex items-center justify-between">
               <span>{meal}</span>
               <span className="text-muted-foreground">{items.reduce((s, i) => s + i.calories, 0)} kcal</span>
             </h4>

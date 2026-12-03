@@ -1,6 +1,6 @@
-import { Dumbbell, Utensils, type LucideIcon } from 'lucide-react';
+import { Dumbbell, Scale, Utensils, type LucideIcon } from 'lucide-react';
 
-export type SectionId = 'training' | 'nutrition';
+export type SectionId = 'training' | 'nutrition' | 'body';
 
 interface Section {
   label: string;
@@ -29,6 +29,15 @@ export const SECTIONS: Record<SectionId, Section> = {
     tabs: [
       { label: 'Nhật ký', href: '/nutrition' },
       { label: 'Thực đơn', href: '/meal-plans' },
+    ],
+  },
+  body: {
+    label: 'Cơ thể',
+    href: '/body',
+    icon: Scale,
+    tabs: [
+      { label: 'Số đo', href: '/body' },
+      { label: 'Ảnh tiến độ', href: '/body/photos' },
     ],
   },
 };

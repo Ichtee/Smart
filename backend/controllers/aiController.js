@@ -4,6 +4,9 @@ const { sanitizeItem } = require('../utils/nutrition');
 const { cleanMealPlan } = require('../utils/mealPlan');
 const { cleanUserRoutine, DAYS } = require('../utils/userRoutine');
 const Exercise = require('../models/Exercise');
+const mongoose = require('mongoose');
+const BodyPhoto = require('../models/BodyPhoto');
+const BodyMetric = require('../models/BodyMetric');
 
 const handleError = (res, err, label) => {
   if (err instanceof AiError) return res.status(err.status).json({ message: err.message });
@@ -304,4 +307,65 @@ ${await buildUserContext(req.user)}`;
   }
 };
 
-module.exports = { chat, parseMeal, generateRoutine, generateMealPlan, handleError };
+const PHOTO_SYSTEM = `Bạn là huấn luyện viên thể hình trong ứng dụng MyFitness, nhận xét ảnh tiến độ cơ thể của người dùng. Viết bằng tiếng Việt, khoảng 120-200 từ, giọng tôn trọng và khích lệ, không chê bai ngoại hình.
+- Mô tả những gì thấy được: vóc dáng, độ rõ cơ, phân bố mỡ, tư thế. Nếu có ảnh trước, so sánh thay đổi giữa hai ảnh và lưu ý ánh sáng/góc chụp khác nhau có thể làm sai lệch.
+- Không đưa ra con số % mỡ chắc chắn; chỉ ước lượng khoảng nếu cần và nói rõ là ước lượng.
+- Kết thúc bằng 2-3 gợi ý cụ thể theo mục tiêu của người dùng.
+- Không chẩn đoán bệnh. Nếu ảnh không phải ảnh cơ thể người, chỉ nói ngắn gọn rằng không nhận xét được.
+
+Dữ liệu người dùng:
+`;
+
+const MAX_PHOTO_BYTES = 4 * 1024 * 1024;
+
+// Gemini needs the bytes inline: download the ImgBB image (only i.ibb.co links are ever saved)
+const imagePart = async (url) => {
+  const res = await fetch(url, { signal: AbortSignal.timeout(15000) }).catch(() => null);
+  const mimeType = res && res.ok ? (res.headers.get('content-type') || '').split(';')[0] : '';
+  if (!/^image\/(jpeg|png|webp)$/.test(mimeType)) throw new AiError(502, 'Không tải được ảnh từ ImgBB, vui lòng thử lại.');
+  const buf = Buffer.from(await res.arrayBuffer());
+  if (buf.length > MAX_PHOTO_BYTES) throw new AiError(400, 'Ảnh quá lớn để AI phân tích.');
+  return { inlineData: { mimeType, data: buf.toString('base64') } };
+};
+
+// The latest measurement on or before a date, as text for the prompt
+const metricLine = async (userId, date) => {
+  const m = await BodyMetric.findOne({ user: userId, date: { $lte: date } }).sort({ date: -1 }).lean();
+  if (!m) return 'chưa có số đo';
+  return [`cân nặng ${m.weight} kg (đo ngày ${m.date})`, m.bodyFat != null && `mỡ ${m.bodyFat}%`, m.waist != null && `eo ${m.waist} cm`]
+    .filter(Boolean).join(', ');
+};
+
+// @desc    AI review of one progress photo, compared with the previous one; the review is saved on the photo
+// @route   POST /api/ai/body-photo/:id
+// @access  Private
+const reviewBodyPhoto = async (req, res) => {
+  try {
+    if (!mongoose.isValidObjectId(req.params.id)) return res.status(404).json({ message: 'Không tìm thấy ảnh' });
+    const photo = await BodyPhoto.findOne({ _id: req.params.id, user: req.user._id });
+    if (!photo) return res.status(404).json({ message: 'Không tìm thấy ảnh' });
+    const previous = await BodyPhoto.findOne({ user: req.user._id, date: { $lt: photo.date } }).sort({ date: -1, createdAt: -1 }).lean();
+
+    const parts = [];
+    if (previous) {
+      parts.push({ text: `Ảnh trước, ngày ${previous.date}: ${await metricLine(req.user._id, previous.date)}.${previous.note ? ` Ghi chú: ${previous.note}` : ''}` });
+      parts.push(await imagePart(previous.image));
+    }
+    parts.push({ text: `Ảnh ${previous ? 'mới' : 'đầu tiên'}, ngày ${photo.date}: ${await metricLine(req.user._id, photo.date)}.${photo.note ? ` Ghi chú: ${photo.note}` : ''}` });
+    parts.push(await imagePart(photo.image));
+    parts.push({ text: previous ? 'Hãy nhận xét ảnh mới và so sánh với ảnh trước.' : 'Hãy nhận xét ảnh này làm mốc ban đầu.' });
+
+    const review = await generateGemini({ // photos: Groq has no free vision model that works
+      system: PHOTO_SYSTEM + await buildUserContext(req.user),
+      contents: [{ role: 'user', parts }],
+      maxOutputTokens: 2048,
+    });
+    photo.review = String(review).trim();
+    await photo.save();
+    return res.status(200).json({ review: photo.review });
+  } catch (err) {
+    return handleError(res, err, 'reviewBodyPhoto');
+  }
+};
+
+module.exports = { reviewBodyPhoto, chat, parseMeal, generateRoutine, generateMealPlan, handleError };

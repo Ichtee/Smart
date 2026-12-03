@@ -126,7 +126,7 @@ export default function MusicPage() {
   };
 
   return (
-    <AppShell title="Thư viện nhạc" icon={<Music className="size-6 text-primary" aria-hidden />} subtitle="Playlist cho buổi tập">
+    <AppShell title="Thư viện nhạc" icon={<Music className="size-5 text-muted-foreground" aria-hidden />} subtitle="Playlist cho buổi tập">
       <div className="mx-auto w-full max-w-[900px] space-y-6">
         <p className="text-sm font-semibold text-muted-foreground">Dán link YouTube hoặc SoundCloud để lưu bài, gom thành playlist rồi phát khi tập.</p>
         {music.current && <p className="text-xs font-semibold text-primary">Đang phát: {music.current.title}</p>}
@@ -151,7 +151,7 @@ export default function MusicPage() {
                 <p className="text-sm font-bold truncate">{preview.title}</p>
                 <p className="text-xs text-muted-foreground truncate">{preview.author}</p>
               </div>
-              <button type="button" onClick={addToLibrary} disabled={busy !== ''} className="px-4 py-2 rounded-full bg-success text-slate-950 text-xs font-bold disabled:opacity-50 cursor-pointer disabled:cursor-not-allowed">
+              <button type="button" onClick={addToLibrary} disabled={busy !== ''} className="px-4 py-2 rounded-full bg-success text-primary-foreground text-xs font-bold disabled:opacity-50 cursor-pointer disabled:cursor-not-allowed">
                 {busy === 'add' ? 'Đang thêm…' : 'Thêm vào thư viện'}
               </button>
             </div>

@@ -13,7 +13,7 @@ test.describe('water goal follows body weight', () => {
     await completeProfile(heavy, { weight: 70 });
     await uiLogin(page, heavy.username, heavy.password);
     await nav(page, 'Dinh dưỡng');
-    await expect(page.getByText('ml / 2450 ml')).toBeVisible();
+    await expect(page.getByText('/ 2450 ml', { exact: true })).toBeVisible();
 
     const light = await createActiveUser();
     await completeProfile(light, { weight: 50 });
@@ -21,7 +21,7 @@ test.describe('water goal follows body weight', () => {
     await page.context().clearCookies();
     await uiLogin(page, light.username, light.password);
     await nav(page, 'Dinh dưỡng');
-    await expect(page.getByText('ml / 2000 ml')).toBeVisible();
+    await expect(page.getByText('/ 2000 ml', { exact: true })).toBeVisible();
   });
 });
 

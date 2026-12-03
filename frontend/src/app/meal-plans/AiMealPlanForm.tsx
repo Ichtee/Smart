@@ -18,7 +18,7 @@ interface Props {
 
 const MIN_BUDGET = 10000;
 const MAX_BUDGET = 2000000;
-const label = 'text-xs font-semibold text-muted-foreground uppercase tracking-wider';
+const label = 'text-sm font-medium text-muted-foreground';
 const input = 'min-h-11 w-full rounded-xl border border-border bg-background px-3 text-sm';
 
 export default function AiMealPlanForm({ targetCalories, proteinG, onGenerated, onCancel }: Props) {
@@ -52,8 +52,8 @@ export default function AiMealPlanForm({ targetCalories, proteinG, onGenerated, 
   };
 
   return (
-    <section aria-label="Tạo thực đơn bằng AI" className="bg-card border border-border rounded-3xl p-4 sm:p-6 space-y-4">
-      <h2 className="text-lg font-black flex items-center gap-2">
+    <section aria-label="Tạo thực đơn bằng AI" className="bg-card border border-border rounded-2xl p-4 sm:p-6 space-y-4">
+      <h2 className="text-lg font-bold flex items-center gap-2">
         <Sparkles className="size-5 text-primary" aria-hidden /> Tạo thực đơn bằng AI
       </h2>
       <p className="text-xs font-semibold text-muted-foreground">Mục tiêu: {targetCalories} kcal · {proteinG} g protein (theo hồ sơ)</p>

@@ -9,47 +9,36 @@ interface NutritionDateBarProps {
   todayStr: string;
 }
 
+const stepButton = 'inline-flex size-10 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground cursor-pointer';
+
+/** Day picker in the header: previous / date / next, and a way back to today when another day is open. */
 export default function NutritionDateBar({
   changeDateByDays,
   selectedDate,
   setSelectedDate,
   todayStr,
 }: NutritionDateBarProps) {
+  const isToday = selectedDate === todayStr;
   return (
-    <div className="flex items-center gap-2 bg-card border border-slate-800 p-1.5 rounded-2xl self-start">
-      <button
-        onClick={() => changeDateByDays(-1)}
-        aria-label="Xem ngày trước"
-        className="inline-flex size-11 items-center justify-center bg-inset hover:bg-slate-800 text-slate-300 rounded-xl transition-all cursor-pointer"
-        title="Xem ngày trước"
-      >
+    <div className="flex items-center gap-1 self-start rounded-xl border border-border bg-inset p-1">
+      <button onClick={() => changeDateByDays(-1)} aria-label="Xem ngày trước" title="Xem ngày trước" className={stepButton}>
         <ChevronLeft className="size-5" aria-hidden />
       </button>
-      <div className="flex items-center gap-2 px-2">
-        <input
-          type="date"
-          value={selectedDate}
-          onChange={(e) => e.target.value && setSelectedDate(e.target.value)}
-          className="bg-inset text-primary text-xs font-bold px-3 py-1.5 rounded-xl border border-slate-800 focus:outline-none focus:border-primary cursor-pointer"
-        />
-        {selectedDate === todayStr && (
-          <span className="bg-primary/20 text-primary text-xs font-black px-2 py-0.5 rounded-md border border-primary/30">
-            Hôm nay
-          </span>
-        )}
-      </div>
-      <button
-        onClick={() => changeDateByDays(1)}
-        aria-label="Xem ngày sau"
-        className="inline-flex size-11 items-center justify-center bg-inset hover:bg-slate-800 text-slate-300 rounded-xl transition-all cursor-pointer"
-        title="Xem ngày sau"
-      >
+      <input
+        type="date"
+        value={selectedDate}
+        aria-label="Chọn ngày"
+        onChange={(e) => e.target.value && setSelectedDate(e.target.value)}
+        className="min-h-10 rounded-lg bg-transparent px-2 text-sm font-semibold text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
+      />
+      {isToday && <span className="whitespace-nowrap px-1 text-xs font-medium text-muted-foreground">Hôm nay</span>}
+      <button onClick={() => changeDateByDays(1)} aria-label="Xem ngày sau" title="Xem ngày sau" className={stepButton}>
         <ChevronRight className="size-5" aria-hidden />
       </button>
-      {selectedDate !== todayStr && (
+      {!isToday && (
         <button
           onClick={() => setSelectedDate(todayStr)}
-          className="px-2.5 py-1.5 bg-primary text-slate-950 rounded-xl text-xs font-extrabold hover:bg-primary transition-all shadow-md shadow-primary/20"
+          className="min-h-10 whitespace-nowrap rounded-lg bg-secondary px-3 text-xs font-semibold text-foreground transition-colors hover:bg-muted cursor-pointer"
         >
           Về hôm nay
         </button>

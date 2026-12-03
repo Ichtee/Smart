@@ -135,7 +135,7 @@ export default function UserManagement() {
         <p className="text-zinc-400 mt-2">Theo dõi và quản lý tài khoản người dùng trong hệ thống.</p>
       </div>
 
-      <div className="bg-card/90 backdrop-blur-xl border border-slate-800/80 rounded-3xl p-6 shadow-2xl flex flex-col flex-1 min-h-0">
+      <div className="bg-card border border-border rounded-2xl p-6 flex flex-col flex-1 min-h-0">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-6 gap-4">
           <h2 className="text-xl font-bold text-white">Tổng số tài khoản ({filteredUsers.length})</h2>
           
@@ -145,7 +145,7 @@ export default function UserManagement() {
               placeholder="Tìm kiếm tên, email, username..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="bg-inset border border-slate-800 rounded-xl px-4 py-2 text-sm text-white focus:outline-none focus:border-primary transition-colors w-full sm:w-[300px]"
+              className="bg-inset border border-border rounded-xl px-4 py-2 text-sm text-white focus:outline-none focus:border-primary transition-colors w-full sm:w-[300px]"
             />
           </div>
         </div>
@@ -168,7 +168,7 @@ export default function UserManagement() {
               <tbody className="block space-y-3 md:table-row-group md:space-y-0">
                 {filteredUsers.length > 0 ? (
                   filteredUsers.map((user) => (
-                    <tr key={user._id} className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-2xl border border-slate-800/80 p-3 md:table-row md:rounded-none md:border-0 md:border-b md:p-0 hover:bg-surface-elevated/50 transition-colors group">
+                    <tr key={user._id} className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-2xl border border-border p-3 md:table-row md:rounded-none md:border-0 md:border-b md:p-0 hover:bg-surface-elevated/50 transition-colors group">
                       <td className="w-full p-1 md:w-auto md:p-4">
                         <div className="flex items-center gap-3">
                           <div className={`w-10 h-10 rounded-2xl flex items-center justify-center font-bold text-sm uppercase ${user.role === 'admin' ? 'bg-destructive/20 text-destructive border border-destructive/30' : 'bg-primary/20 text-primary border border-primary/30'}`}>
@@ -247,9 +247,9 @@ export default function UserManagement() {
       {selectedUser && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={() => setSelectedUser(null)}></div>
-          <div className="relative bg-card border border-slate-800 rounded-3xl p-6 md:p-8 shadow-2xl w-full max-w-lg">
+          <div className="relative bg-card border border-border rounded-2xl p-6 md:p-8 w-full max-w-lg">
             
-            <div className="flex justify-between items-start mb-6 border-b border-slate-800 pb-4">
+            <div className="flex justify-between items-start mb-6 border-b border-border pb-4">
               <div>
                 <h3 className="text-2xl font-bold text-white">{selectedUser.name}</h3>
                 <p className="text-slate-400 text-sm mt-1">@{selectedUser.username || 'n/a'}</p>
@@ -319,10 +319,10 @@ export default function UserManagement() {
               : popup.type === 'error' 
                 ? 'border-destructive/50 shadow-destructive/10' 
                 : 'border-warning/50 shadow-warning/10'
-          } rounded-3xl p-6 sm:p-8 shadow-2xl max-w-md w-full flex flex-col items-center text-center space-y-4 animate-in zoom-in-95 duration-200`}>
+          } rounded-2xl p-6 sm:p-8 max-w-md w-full flex flex-col items-center text-center space-y-4 animate-in zoom-in-95 duration-200`}>
             
             {/* Icon Badge */}
-            <div className={`w-16 h-16 rounded-2xl flex items-center justify-center text-3xl shadow-lg border ${
+            <div className={`w-16 h-16 rounded-2xl flex items-center justify-center text-3xl border ${
               popup.type === 'success'
                 ? 'bg-success-soft/80 text-success border-success/40 shadow-success-soft/40'
                 : popup.type === 'error'
@@ -334,7 +334,7 @@ export default function UserManagement() {
 
             {/* Title & Message */}
             <div className="space-y-2">
-              <h3 className="text-xl font-black text-white">{popup.title}</h3>
+              <h3 className="text-xl font-bold text-white">{popup.title}</h3>
               <p className="text-xs text-slate-300 leading-relaxed font-medium">{popup.message}</p>
             </div>
 
@@ -344,7 +344,7 @@ export default function UserManagement() {
                 <>
                   <button
                     onClick={() => setPopup(null)}
-                    className="flex-1 py-3 bg-surface-elevated hover:bg-slate-800 text-slate-300 font-bold text-xs rounded-xl border border-slate-700 transition"
+                    className="flex-1 py-3 bg-surface-elevated hover:bg-slate-800 text-slate-300 font-bold text-xs rounded-xl border border-border transition"
                   >
                     Hủy
                   </button>
@@ -352,7 +352,7 @@ export default function UserManagement() {
                     onClick={() => {
                       if (popup.onConfirm) popup.onConfirm();
                     }}
-                    className="flex-1 py-3 bg-destructive hover:bg-destructive text-white font-black text-xs rounded-xl shadow-lg shadow-destructive-soft/40 transition active:scale-95 uppercase tracking-wider"
+                    className="flex-1 py-3 bg-destructive hover:bg-destructive text-white font-bold text-xs rounded-xl shadow-destructive-soft/40 transition active:scale-95 uppercase tracking-wider"
                   >
                     {popup.confirmText || 'Xác nhận'}
                   </button>
@@ -360,9 +360,9 @@ export default function UserManagement() {
               ) : (
                 <button
                   onClick={() => setPopup(null)}
-                  className={`w-full py-3 font-black text-xs rounded-xl transition shadow-lg active:scale-95 uppercase tracking-wider ${
+                  className={`w-full py-3 font-bold text-xs rounded-xl transition active:scale-95 uppercase tracking-wider ${
                     popup.type === 'success'
-                      ? 'bg-primary hover:bg-primary text-slate-950 shadow-primary/20'
+                      ? 'bg-primary hover:bg-primary text-slate-950'
                       : 'bg-destructive hover:bg-destructive text-white shadow-destructive/20'
                   }`}
                 >

@@ -40,13 +40,13 @@ export default function AiRoutineForm({ onGenerated, onCancel }: Props) {
   };
 
   return (
-    <section aria-label="Tạo lịch tập bằng AI" className="bg-card border border-border rounded-3xl p-5 sm:p-6 space-y-4">
-      <h2 className="text-lg font-black flex items-center gap-2">
+    <section aria-label="Tạo lịch tập bằng AI" className="bg-card border border-border rounded-2xl p-5 sm:p-6 space-y-4">
+      <h2 className="text-lg font-bold flex items-center gap-2">
         <Sparkles className="size-5 text-primary" /> Tạo lịch tập bằng AI
       </h2>
 
       <div className="space-y-2">
-        <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Số buổi tập mỗi tuần</p>
+        <p className="eyebrow">Số buổi tập mỗi tuần</p>
         <div className="flex flex-wrap gap-2">
           {DAY_OPTIONS.map(n => (
             <button
@@ -64,7 +64,7 @@ export default function AiRoutineForm({ onGenerated, onCancel }: Props) {
       </div>
 
       <label className="block space-y-2">
-        <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Dụng cụ</span>
+        <span className="eyebrow">Dụng cụ</span>
         <select
           aria-label="Dụng cụ"
           value={equipment}
@@ -76,7 +76,7 @@ export default function AiRoutineForm({ onGenerated, onCancel }: Props) {
       </label>
 
       <label className="block space-y-2">
-        <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Ghi chú (tùy chọn)</span>
+        <span className="eyebrow">Ghi chú (tùy chọn)</span>
         <textarea
           aria-label="Ghi chú"
           value={notes}

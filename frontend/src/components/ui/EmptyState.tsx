@@ -15,7 +15,7 @@ const CTA = 'mt-4 inline-flex min-h-11 items-center justify-center rounded-xl bg
 export default function EmptyState({ icon, title, hint, action, className = '' }: Props) {
   return (
     <div className={`flex flex-col items-center justify-center rounded-2xl border border-dashed border-border px-6 py-10 text-center ${className}`}>
-      {icon && <div className="mb-3 flex size-14 items-center justify-center rounded-full bg-primary/10 text-primary">{icon}</div>}
+      {icon && <div className="mb-3 flex size-14 items-center justify-center rounded-full bg-secondary text-muted-foreground">{icon}</div>}
       <p className="text-lg font-bold">{title}</p>
       {hint && <p className="mt-1 max-w-sm text-sm text-muted-foreground">{hint}</p>}
       {action && (action.href

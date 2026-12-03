@@ -50,7 +50,7 @@ export default function RecordsPage() {
 
   if (isLoading && !data) {
     return (
-      <AppShell title="Tập luyện" section="training" icon={<Trophy className="size-6 text-primary" aria-hidden />} subtitle="Kỷ lục cá nhân">
+      <AppShell title="Tập luyện" section="training" icon={<Trophy className="size-5 text-muted-foreground" aria-hidden />} subtitle="Kỷ lục cá nhân">
         <PageSkeleton rows={3} />
       </AppShell>
     );
@@ -60,7 +60,7 @@ export default function RecordsPage() {
   const shown = records.filter(r => r.name.toLowerCase().includes(query.trim().toLowerCase()));
 
   return (
-    <AppShell title="Tập luyện" section="training" icon={<Trophy className="size-6 text-primary" aria-hidden />} subtitle="Kỷ lục cá nhân">
+    <AppShell title="Tập luyện" section="training" icon={<Trophy className="size-5 text-muted-foreground" aria-hidden />} subtitle="Kỷ lục cá nhân">
       <p className="text-sm font-semibold text-muted-foreground">Mức tạ nặng nhất bạn đã hoàn thành ở mỗi bài tập. Nhập mức tạ cho từng hiệp trong trang Tập luyện để theo dõi tiến bộ sức mạnh.</p>
       {error && !isUnauthorizedError(error) && (
         <div role="alert" className="p-4 rounded-2xl border bg-destructive/10 border-destructive/30 text-destructive text-xs font-semibold flex items-center justify-between gap-3">
@@ -92,21 +92,21 @@ export default function RecordsPage() {
 
       <div className="grid grid-cols-1 gap-3 sm:gap-6 md:grid-cols-2 xl:grid-cols-3">
         {shown.map(r => (
-          <section key={r.name} aria-label={r.name} className="bg-card border border-border rounded-2xl sm:rounded-3xl p-3 sm:p-6 space-y-2 sm:space-y-3" data-testid="record-card">
+          <section key={r.name} aria-label={r.name} className="bg-card border border-border rounded-2xl p-3 sm:p-6 space-y-2 sm:space-y-3" data-testid="record-card">
             <div className="flex items-start justify-between gap-3">
-              <h2 className="text-lg font-black">{r.name}</h2>
+              <h2 className="text-lg font-bold">{r.name}</h2>
               <span className="text-xs font-bold text-muted-foreground">{r.sessions.length} buổi</span>
             </div>
             <div className="flex items-end justify-between gap-3 sm:block sm:space-y-3">
             <div className="grid flex-1 grid-cols-2 gap-3 text-sm">
               <div>
-                <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Kỷ lục</p>
-                <p className="text-2xl font-black text-warning">{r.best.weight} kg</p>
+                <p className="eyebrow">Kỷ lục</p>
+                <p className="text-2xl font-bold text-warning">{r.best.weight} kg</p>
                 <p className="text-xs text-muted-foreground">{r.best.date}</p>
               </div>
               <div>
-                <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Gần nhất</p>
-                <p className="text-2xl font-black">{r.last.weight} kg</p>
+                <p className="eyebrow">Gần nhất</p>
+                <p className="text-2xl font-bold">{r.last.weight} kg</p>
                 <p className="text-xs text-muted-foreground">{r.last.date}</p>
               </div>
             </div>

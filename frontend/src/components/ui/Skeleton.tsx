@@ -8,7 +8,7 @@ export function PageSkeleton({ rows = 3 }: { rows?: number }) {
   return (
     <div role="status" aria-label="Đang tải" className="space-y-4">
       <Skeleton className="h-10 w-56" />
-      {Array.from({ length: rows }, (_, i) => <Skeleton key={i} className="h-32 w-full rounded-3xl" />)}
+      {Array.from({ length: rows }, (_, i) => <Skeleton key={i} className="h-32 w-full rounded-2xl" />)}
     </div>
   );
 }

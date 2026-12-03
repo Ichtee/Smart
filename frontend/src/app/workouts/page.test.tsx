@@ -112,7 +112,7 @@ const setup = async () => {
   await screen.findByText(/^1\.\s*Squat/);
   const exerciseTicks = () => screen.getAllByRole('button').filter(b => b.getAttribute('title') === 'Đánh dấu hoàn thành');
   const lockedTicks = () => screen.queryAllByTitle('Vui lòng bấm LƯU ở trên để bắt đầu tập');
-  const save = () => user.click(screen.getByRole('button', { name: /LƯU & BẮT ĐẦU TẬP/ }));
+  const save = () => user.click(screen.getByRole('button', { name: /Lưu & bắt đầu tập/ }));
   const setTick = (n: number) => screen.getAllByRole('button').filter(b => (b.getAttribute('title') || '').startsWith('Đánh dấu hoàn thành Hiệp'))[n];
   const saveAndWait = async () => {
     const before = server.posts.length;
@@ -130,7 +130,7 @@ describe('Workouts: loading the plan', () => {
     await setup();
     expect(screen.getByRole('combobox')).toHaveValue('ppl');
     expect(screen.getByText(/Thứ 4 \(Legs\)/)).toBeInTheDocument();
-    expect(screen.getByText('📌 HÔM NAY').closest('button')).toHaveTextContent('Thứ 4');
+    expect(screen.getByText('Hôm nay', { selector: 'button span' }).closest('button')).toHaveTextContent('Thứ 4');
 
     expect(screen.getByText(/^1\.\s*Squat/)).toBeInTheDocument();
     expect(screen.getByText(/^2\.\s*Leg Press/)).toBeInTheDocument();
@@ -147,13 +147,13 @@ describe('Workouts: loading the plan', () => {
     expect(exerciseTicks()).toHaveLength(0);
     expect(lockedTicks()).toHaveLength(2);
     expect(screen.getByText('Chọn bài...')).toBeInTheDocument();
-    expect(screen.getByText('0 Ngày')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /LƯU & BẮT ĐẦU TẬP/ })).toBeInTheDocument();
+    expect(screen.getByText('0 ngày')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Lưu & bắt đầu tập/ })).toBeInTheDocument();
   });
 
   test('every day of the routine is a tab, in Monday..Sunday order', async () => {
     await setup();
-    const tabs = screen.getAllByRole('button').filter(b => /^(HÔM NAY\s*)?Thứ [2-7]|Chủ nhật/.test((b.textContent || '').replace('📌 ', '')));
+    const tabs = screen.getAllByRole('button').filter(b => /^(Hôm nay\s*)?(Thứ [2-7]|Chủ nhật)/.test(b.textContent || ''));
     expect(tabs.map(t => (t.textContent || '').match(/Thứ \d|Chủ nhật/)![0])).toEqual(['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Chủ nhật']);
   });
 
@@ -253,7 +253,7 @@ describe('Workouts: loading problems', () => {
     expect(await screen.findByText(/Không tải được nhật ký ngày 2026-10-07/)).toBeInTheDocument();
     expect(screen.queryByText(/^1\.\s*Squat/)).not.toBeInTheDocument(); // the template is NOT shown as if it were the log
 
-    await user.click(screen.getByRole('button', { name: /LƯU & BẮT ĐẦU TẬP/ }));
+    await user.click(screen.getByRole('button', { name: /Lưu & bắt đầu tập/ }));
     expect(await screen.findByText(/Chưa tải được nhật ký ngày này/)).toBeInTheDocument();
     expect(server.posts).toHaveLength(0); // nothing is sent: it could overwrite the real log
   });
@@ -274,7 +274,7 @@ describe('Workouts: loading problems', () => {
 
     test('the old (locked) plan is still visible and the banner explains the day is blocked', async () => {
       const { exerciseTicks } = await goStale();
-      expect(screen.getByText(/ĐÃ CHỐT LỊCH/)).toBeInTheDocument();
+      expect(screen.getByText('Đã chốt lịch')).toBeInTheDocument();
       expect(exerciseTicks()).toHaveLength(2);
     });
 
@@ -300,7 +300,7 @@ describe('Workouts: loading problems', () => {
       await user.click(screen.getByRole('button', { name: /Sửa lại/ }));
       expect(await screen.findByText(/Chưa tải được nhật ký ngày này/)).toBeInTheDocument();
       expect(server.posts.length).toBe(before);
-      expect(screen.getByText(/ĐÃ CHỐT LỊCH/)).toBeInTheDocument(); // still locked locally too
+      expect(screen.getByText('Đã chốt lịch')).toBeInTheDocument(); // still locked locally too
     });
 
     test('after a successful retry the day works again', async () => {
@@ -346,7 +346,7 @@ describe('Workouts: saving the plan', () => {
   test('then the plan is locked in ("ĐÃ CHỐT LỊCH"), editing controls disappear and ticking is possible', async () => {
     const { saveAndWait, exerciseTicks, lockedTicks } = await setup();
     await saveAndWait();
-    expect(await screen.findByText(/ĐÃ CHỐT LỊCH/)).toBeInTheDocument();
+    expect(await screen.findByText('Đã chốt lịch')).toBeInTheDocument();
     expect(screen.getByText(/Đã chốt lịch tập thành công/)).toBeInTheDocument();
     expect(exerciseTicks()).toHaveLength(2);
     expect(lockedTicks()).toHaveLength(0);
@@ -376,7 +376,7 @@ describe('Workouts: saving the plan', () => {
     await save();
     expect(await screen.findByText(/Chưa lưu được lên máy chủ/)).toBeInTheDocument();
     expect(server.posts).toHaveLength(0);
-    expect(screen.getByText(/ĐÃ CHỐT LỊCH/)).toBeInTheDocument(); // the UI does not pretend it failed to lock
+    expect(screen.getByText('Đã chốt lịch')).toBeInTheDocument(); // the UI does not pretend it failed to lock
 
     server.failPost = false;
     await user.click(screen.getByRole('button', { name: 'Thử lại' }));
@@ -392,7 +392,7 @@ describe('Workouts: saving the plan', () => {
     await user.click(await screen.findByRole('button', { name: /Sửa lại/ }));
     await waitFor(() => expect(server.posts.length).toBe(before + 1));
     expect(lastPost().isSaved).toBe(false);
-    expect(screen.getByRole('button', { name: /LƯU & BẮT ĐẦU TẬP/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Lưu & bắt đầu tập/ })).toBeInTheDocument();
   });
 });
 
@@ -526,11 +526,11 @@ describe('Workouts: ticking exercises and sets', () => {
   test('after a confirmed save the streak is re-read from the server', async () => {
     const { user, saveAndWait, exerciseTicks } = await setup();
     await saveAndWait();
-    expect(screen.getByText('0 Ngày')).toBeInTheDocument();
+    expect(screen.getByText('0 ngày')).toBeInTheDocument();
 
     server.streak = { streakDates: ['2026-10-07'], current: 1, longest: 1, total: 1 };
     await user.click(exerciseTicks()[0]);
-    expect(await screen.findByText('1 Ngày')).toBeInTheDocument();
+    expect(await screen.findByText('1 ngày')).toBeInTheDocument();
   });
 
   test('a failed tick is reported and not shown as saved', async () => {
@@ -539,7 +539,7 @@ describe('Workouts: ticking exercises and sets', () => {
     server.failPost = true;
     await user.click(exerciseTicks()[0]);
     expect(await screen.findByText(/Chưa lưu được lên máy chủ/)).toBeInTheDocument();
-    expect(screen.getByText('0 Ngày')).toBeInTheDocument(); // streak not bumped by an unsaved tick
+    expect(screen.getByText('0 ngày')).toBeInTheDocument(); // streak not bumped by an unsaved tick
   });
 
   test('ticks on a FUTURE day are refused: a day cannot be completed in advance', async () => {
@@ -579,7 +579,7 @@ describe('Workouts: restoring a saved day from the server', () => {
   test('shows exactly the saved exercises with their saved parameters, locked, with progress', async () => {
     server.logs['2026-10-07'] = savedLegs();
     const { exerciseTicks } = await setup();
-    expect(screen.getByText(/ĐÃ CHỐT LỊCH/)).toBeInTheDocument();
+    expect(screen.getByText('Đã chốt lịch')).toBeInTheDocument();
     expect(screen.queryByText(/Leg Press/, { selector: 'span.font-extrabold, h4, h3' })).not.toBeInTheDocument(); // not the template
     expect(exerciseTicks()).toHaveLength(1);
     expect(screen.getByText('100%')).toBeInTheDocument();
@@ -609,7 +609,7 @@ describe('Workouts: restoring a saved day from the server', () => {
     server.logs['2026-10-07'] = savedLegs({ routineId: 'fullbody' });
     await setup();
     expect(screen.getByText(/^2\.\s*Leg Press/)).toBeInTheDocument();
-    expect(screen.queryByText(/ĐÃ CHỐT LỊCH/)).not.toBeInTheDocument();
+    expect(screen.queryByText('Đã chốt lịch')).not.toBeInTheDocument();
   });
 
   test('a log of another routine on this date is announced, and saving over it asks first', async () => {
@@ -633,7 +633,7 @@ describe('Workouts: restoring a saved day from the server', () => {
     server.logs['2026-10-07'] = savedLegs({ isSaved: false });
     await setup();
     expect(screen.getByText(/^2\.\s*Leg Press/)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /LƯU & BẮT ĐẦU TẬP/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Lưu & bắt đầu tập/ })).toBeInTheDocument();
   });
 
   test('each tab loads its own date', async () => {
@@ -642,7 +642,7 @@ describe('Workouts: restoring a saved day from the server', () => {
     await user.click(tab('Thứ 3'));
     await screen.findByText(/^1\.\s*Barbell Row/);
     expect(fetchMock.mock.calls.some(([u]) => String(u).includes('/api/workouts?date=2026-10-06'))).toBe(true);
-    expect(screen.getByText(/ĐÃ CHỐT LỊCH/)).toBeInTheDocument();
+    expect(screen.getByText('Đã chốt lịch')).toBeInTheDocument();
   });
 });
 
@@ -699,11 +699,11 @@ describe('Workouts: editing the plan before saving', () => {
   test('an exercise can be added from the library; already-added ones say so', async () => {
     const { user, saveAndWait } = await setup();
     expect(screen.getAllByRole('button', { name: 'Đã thêm' })).toHaveLength(2); // squat + leg press
-    const addButtons = screen.getAllByRole('button', { name: '+ Thêm bài này' });
+    const addButtons = screen.getAllByRole('button', { name: 'Thêm bài này' });
     expect(addButtons.length).toBe(6);
 
     const curlRow = screen.getAllByText('Biceps Curl')[0].closest('div.flex.items-center.justify-between, div')!;
-    await user.click(within(curlRow.parentElement!).getAllByRole('button', { name: '+ Thêm bài này' })[0]);
+    await user.click(within(curlRow.parentElement!).getAllByRole('button', { name: 'Thêm bài này' })[0]);
     expect(await screen.findByText(/^3\.\s*Biceps Curl/)).toBeInTheDocument();
 
     await saveAndWait();
@@ -742,7 +742,7 @@ describe('Workouts: editing the plan before saving', () => {
     const dialog = within(screen.getByRole('dialog', { name: 'Thư viện bài tập' }));
     expect(dialog.getByPlaceholderText(/Tìm tên bài tập/)).toBeInTheDocument();
 
-    await user.click(dialog.getAllByRole('button', { name: '+ Thêm bài này' })[0]);
+    await user.click(dialog.getAllByRole('button', { name: 'Thêm bài này' })[0]);
     expect(await screen.findByText(/^3\.\s/)).toBeInTheDocument();
 
     await user.keyboard('{Escape}');
@@ -752,7 +752,7 @@ describe('Workouts: editing the plan before saving', () => {
   test('once the plan is locked, the library is locked too', async () => {
     const { saveAndWait } = await setup();
     await saveAndWait();
-    expect(screen.queryAllByRole('button', { name: '+ Thêm bài này' })).toHaveLength(0);
+    expect(screen.queryAllByRole('button', { name: 'Thêm bài này' })).toHaveLength(0);
     expect(screen.getAllByRole('button', { name: 'Đã chốt' }).length).toBeGreaterThan(0);
     expect(screen.queryByRole('button', { name: /Khôi phục lịch gốc/ })).not.toBeInTheDocument();
   });
@@ -762,33 +762,33 @@ describe('Workouts: editing the plan before saving', () => {
 describe('Workouts: muscle targets and the body model', () => {
   test('shows a counter per muscle group: done / target', async () => {
     await setup();
-    expect(pageText()).toMatch(/Đùi trước \(Quads\)\s*2\/2 Bài ✓/);
+    expect(pageText()).toMatch(/Đùi trước \(Quads\)\s*2\/2 bài\s*đủ/);
   });
 
   test('choosing more exercises for a muscle than the plan suggests shows a warning, and it goes away again', async () => {
     const { user, tab } = await setup();
     await user.click(tab('Thứ 5')); // "Upper": a single chest exercise planned
     await screen.findByText(/Thứ 5 \(Upper\)/);
-    expect(pageText()).toMatch(/Ngực \(Chest\)\s*1\/1 Bài ✓/);
-    expect(screen.queryByText(/CẢNH BÁO VƯỢT QUÁ/)).not.toBeInTheDocument();
+    expect(pageText()).toMatch(/Ngực \(Chest\)\s*1\/1 bài\s*đủ/);
+    expect(screen.queryByText(/Vượt quá lịch tập đề xuất/)).not.toBeInTheDocument();
 
     const inclineRow = screen.getAllByText('Incline Press')[0].closest('div')!.parentElement!;
-    await user.click(within(inclineRow).getAllByRole('button', { name: '+ Thêm bài này' })[0]);
+    await user.click(within(inclineRow).getAllByRole('button', { name: 'Thêm bài này' })[0]);
 
-    expect(await screen.findByText(/CẢNH BÁO VƯỢT QUÁ LỊCH TẬP ĐỀ XUẤT/)).toBeInTheDocument();
+    expect(await screen.findByText(/Vượt quá lịch tập đề xuất/)).toBeInTheDocument();
     expect(pageText()).toContain('Ngực (Chest) (2/1)');
-    expect(pageText()).toMatch(/Ngực \(Chest\)\s*2\/1 Bài/);
+    expect(pageText()).toMatch(/Ngực \(Chest\)\s*2\/1 bài/);
 
     await user.click(screen.getAllByRole('button', { name: /Xóa/ })[1]); // remove it again
-    await waitFor(() => expect(screen.queryByText(/CẢNH BÁO VƯỢT QUÁ/)).not.toBeInTheDocument());
+    await waitFor(() => expect(screen.queryByText(/Vượt quá lịch tập đề xuất/)).not.toBeInTheDocument());
   });
 
   test('a muscle that is not in the plan at all gets a counter as soon as an exercise for it is added', async () => {
     const { user } = await setup();
-    expect(pageText()).not.toMatch(/Tay trước \(Biceps\)\s*\d\/\d Bài/); // no counter yet (the name only appears in the library)
+    expect(pageText()).not.toMatch(/Tay trước \(Biceps\)\s*\d\/\d bài/); // no counter yet (the name only appears in the library)
     const curlRow = screen.getAllByText('Biceps Curl')[0].closest('div')!.parentElement!;
-    await user.click(within(curlRow).getAllByRole('button', { name: '+ Thêm bài này' })[0]);
-    expect(pageText()).toMatch(/Tay trước \(Biceps\)\s*1\/1 Bài/);
+    await user.click(within(curlRow).getAllByRole('button', { name: 'Thêm bài này' })[0]);
+    expect(pageText()).toMatch(/Tay trước \(Biceps\)\s*1\/1 bài/);
   });
 
   test('the model highlights the muscles trained today', async () => {
@@ -842,7 +842,7 @@ describe('Workouts: routines and tabs', () => {
     const { user } = await setup();
     await user.selectOptions(screen.getByRole('combobox'), 'none');
     await waitFor(() => expect(server.puts.length).toBe(1));
-    expect(screen.queryByText('📌 HÔM NAY')).not.toBeInTheDocument();
+    expect(screen.queryByText('Hôm nay', { selector: 'button span' })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Thứ 2/ })).not.toBeInTheDocument();
   });
 
@@ -857,7 +857,7 @@ describe('Workouts: exercise details', () => {
   test('"Chi tiết" opens a modal with the exercise and a YouTube search fallback when there is no video', async () => {
     const { user } = await setup();
     await user.click(screen.getAllByText(/Chi tiết/)[0]);
-    expect(await screen.findByText('Chi Tiết Bài Tập')).toBeInTheDocument();
+    expect(await screen.findByText('Chi tiết bài tập')).toBeInTheDocument();
     expect(document.querySelector('iframe')).toBeNull();
     expect(screen.getByRole('link', { name: /Xem thêm/ })).toHaveAttribute('href', 'https://www.youtube.com/results?search_query=Squat');
   });
@@ -866,7 +866,7 @@ describe('Workouts: exercise details', () => {
     server.exercises = EXERCISES.map(e => (e._id === 'e-squat' ? { ...e, videoUrl: 'https://youtu.be/dQw4w9WgXcQ' } : e));
     const { user } = await setup();
     await user.click(screen.getAllByText(/Chi tiết/)[0]);
-    await screen.findByText('Chi Tiết Bài Tập');
+    await screen.findByText('Chi tiết bài tập');
     expect(document.querySelector('iframe')?.getAttribute('src')).toContain('youtube.com/embed/dQw4w9WgXcQ');
   });
 });

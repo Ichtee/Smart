@@ -176,7 +176,7 @@ export default function Profile() {
   return (
     <AppShell
       title="Hồ sơ"
-      icon={<User className="size-6 text-primary" />}
+      icon={<User className="size-5 text-muted-foreground" />}
       subtitle="Quản lý thông tin và các chỉ số hình thể của bạn để có lộ trình tập luyện tốt nhất."
     >
         {message.text && (
@@ -188,15 +188,15 @@ export default function Profile() {
 
         <div className="grid grid-cols-1 gap-4 xl:min-h-[34rem] xl:flex-1 xl:grid-cols-12">
           <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4 xl:contents">
-            <div className="bg-card border border-border rounded-3xl p-4 sm:p-5 space-y-4 xl:col-span-4 xl:min-h-0 xl:overflow-y-auto">
+            <div className="bg-card border border-border rounded-2xl p-4 sm:p-5 space-y-4 xl:col-span-4 xl:min-h-0 xl:overflow-y-auto">
               <div>
                 <h2 className="text-lg font-bold text-foreground mb-4 flex items-center gap-2">
-                  <span className="size-8 rounded-xl bg-primary/20 text-primary flex items-center justify-center text-sm font-black">1</span>
+                  <span className="size-8 rounded-xl bg-primary/20 text-primary flex items-center justify-center text-sm font-bold">1</span>
                   Thông tin tài khoản
                 </h2>
                 <div className="grid grid-cols-2 gap-3 sm:gap-6">
                   <div>
-                    <label htmlFor="profile-name" className="block text-xs sm:text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">Họ và tên</label>
+                    <label htmlFor="profile-name" className="eyebrow block mb-2">Họ và tên</label>
                     <input
                       id="profile-name"
                       type="text"
@@ -209,7 +209,7 @@ export default function Profile() {
                     />
                   </div>
                   <div>
-                    <label className="block text-xs sm:text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">Tên đăng nhập</label>
+                    <label className="eyebrow block mb-2">Tên đăng nhập</label>
                     <input
                       type="text"
                       value={formData.username}
@@ -218,7 +218,7 @@ export default function Profile() {
                     />
                   </div>
                   <div className="col-span-2">
-                    <label className="block text-xs sm:text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">Email</label>
+                    <label className="eyebrow block mb-2">Email</label>
                     <input
                       type="email"
                       value={formData.email}
@@ -233,12 +233,12 @@ export default function Profile() {
 
               <div>
                 <h2 className="text-lg font-bold text-foreground mb-4 flex items-center gap-2">
-                  <span className="size-8 rounded-xl bg-primary/20 text-primary flex items-center justify-center text-sm font-black">2</span>
+                  <span className="size-8 rounded-xl bg-primary/20 text-primary flex items-center justify-center text-sm font-bold">2</span>
                   Chỉ số hình thể
                 </h2>
                 <div className="grid grid-cols-2 gap-3 sm:gap-6">
                   <div>
-                    <label htmlFor="profile-gender" className="block text-xs sm:text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">Giới tính</label>
+                    <label htmlFor="profile-gender" className="eyebrow block mb-2">Giới tính</label>
                     <select
                       id="profile-gender"
                       name="gender"
@@ -253,7 +253,7 @@ export default function Profile() {
                     </select>
                   </div>
                   <div>
-                    <label htmlFor="profile-age" className="block text-xs sm:text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">Tuổi</label>
+                    <label htmlFor="profile-age" className="eyebrow block mb-2">Tuổi</label>
                     <input
                       id="profile-age"
                       type="number"
@@ -268,7 +268,7 @@ export default function Profile() {
                     />
                   </div>
                   <div>
-                    <label htmlFor="profile-height" className="block text-xs sm:text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">Chiều cao (cm)</label>
+                    <label htmlFor="profile-height" className="eyebrow block mb-2">Chiều cao (cm)</label>
                     <input
                       id="profile-height"
                       type="number"
@@ -283,7 +283,7 @@ export default function Profile() {
                     />
                   </div>
                   <div>
-                    <label htmlFor="profile-weight" className="block text-xs sm:text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">Cân nặng (kg)</label>
+                    <label htmlFor="profile-weight" className="eyebrow block mb-2">Cân nặng (kg)</label>
                     <input
                       id="profile-weight"
                       type="number"
@@ -300,7 +300,7 @@ export default function Profile() {
                 </div>
               </div>
             </div>
-            <div className="bg-card border border-border rounded-3xl p-4 sm:p-5 space-y-4 xl:col-span-4 xl:min-h-0 xl:overflow-y-auto">
+            <div className="bg-card border border-border rounded-2xl p-4 sm:p-5 space-y-4 xl:col-span-4 xl:min-h-0 xl:overflow-y-auto">
               <div>
                     <GoalPlanFields
                       idPrefix="profile"
@@ -309,7 +309,7 @@ export default function Profile() {
                       value={{ goal: formData.goal, goalPace: formData.goalPace, targetWeight: String(formData.targetWeight) }}
                       onChange={v => setFormData({ ...formData, ...v })}
                       profile={{ ...formData, activityLevel: profile?.activityLevel, bodyFat: profile?.bodyFat }}
-                      labelClassName="block text-xs sm:text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2"
+                      labelClassName="block text-sm font-medium text-muted-foreground mb-1.5"
                       selectClassName="w-full bg-background border border-input rounded-2xl px-3.5 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm text-foreground focus:outline-none focus:border-primary transition-colors"
                       inputClassName="w-full bg-background border border-input rounded-2xl px-3.5 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm text-foreground focus:outline-none focus:border-primary transition-colors"
                     />
@@ -318,7 +318,7 @@ export default function Profile() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-8 py-3.5 bg-primary hover:brightness-110 text-primary-foreground font-bold text-xs rounded-full shadow-lg glow-primary transition-all flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                  className="px-8 py-3.5 bg-primary hover:brightness-110 text-primary-foreground font-bold text-xs rounded-full glow-primary transition-all flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                 >
                   {saving ? (
                     <>
@@ -336,28 +336,27 @@ export default function Profile() {
             </div>
           </form>
           <div className="flex flex-col gap-4 xl:col-span-4 xl:min-h-0 xl:overflow-y-auto">
-            <div className="bg-card border border-border rounded-3xl p-4 sm:p-5 relative overflow-hidden group hover:border-primary/30 transition-colors duration-500 sticky top-6">
-              <div className="pointer-events-none absolute inset-0 bg-hero-glow opacity-50" />
+            <div className="bg-card border border-border rounded-2xl p-4 sm:p-5 relative overflow-hidden sticky top-6">
 
               <div className="relative z-10 flex flex-col items-center">
-                <div className="size-16 rounded-full bg-primary/20 p-1 mb-3 shadow-xl border border-primary/40">
-                  <div className="w-full h-full bg-background rounded-full flex items-center justify-center text-2xl font-extrabold text-foreground uppercase">
+                <div className="size-16 rounded-full mb-3">
+                  <div className="w-full h-full bg-primary/15 rounded-full flex items-center justify-center text-2xl font-bold text-primary uppercase">
                     {formData.name ? formData.name.charAt(0) : '?'}
                   </div>
                 </div>
 
                 <h3 className="text-xl font-bold text-foreground mb-1">{formData.name || 'Người dùng'}</h3>
-                <p className="text-primary text-xs font-semibold mb-4 uppercase tracking-wider">Thành viên Smart</p>
+                <p className="eyebrow mb-4">Thành viên Smart</p>
 
-                <div className="w-full bg-background rounded-2xl p-4 border border-border">
-                  <h4 className="text-muted-foreground text-xs font-semibold mb-4 uppercase tracking-wider text-center">Chỉ số BMI</h4>
+                <div className="w-full bg-inset rounded-xl p-4">
+                  <h4 className="eyebrow mb-4 text-center">Chỉ số BMI</h4>
 
                   {bmi > 0 ? (
                     <div className="flex flex-col items-center">
-                      <div className={`text-4xl font-mono font-black ${bmiColor} mb-2`}>
+                      <div className={`font-display text-5xl font-bold ${bmiColor} mb-2`}>
                         {bmi.toFixed(1)}
                       </div>
-                      <div className={`px-4 py-1.5 rounded-full bg-secondary text-xs font-bold ${bmiColor} border border-border`}>
+                      <div className={`px-3 py-1 rounded-lg bg-secondary text-sm font-semibold ${bmiColor}`}>
                         {bmiCategory}
                       </div>
                     </div>
@@ -369,14 +368,14 @@ export default function Profile() {
                 </div>
 
                 {formData.goal && (
-                  <div className="w-full mt-3 bg-background rounded-2xl p-3 border border-border flex items-center justify-between">
-                    <span className="text-muted-foreground text-xs font-semibold uppercase tracking-wider">Mục tiêu</span>
-                    <span className="text-primary font-bold text-sm">{formData.goal}{goalHasPace(formData.goal) ? ` · ${formData.goalPace}` : ''}</span>
+                  <div className="w-full mt-3 bg-inset rounded-xl p-3 flex items-center justify-between">
+                    <span className="eyebrow">Mục tiêu</span>
+                    <span className="text-foreground font-semibold text-sm">{formData.goal}{goalHasPace(formData.goal) ? ` · ${formData.goalPace}` : ''}</span>
                   </div>
                 )}
 
                 <div className="w-full mt-3 bg-background rounded-2xl p-3 border border-border flex items-center justify-between gap-3" data-testid="profile-bodyfat">
-                  <span className="text-muted-foreground text-xs font-semibold uppercase tracking-wider">Tỷ lệ mỡ</span>
+                  <span className="eyebrow">Tỷ lệ mỡ</span>
                   {profile?.bodyFat != null ? (
                     <span className="font-bold text-sm">{profile.bodyFat}%</span>
                   ) : (

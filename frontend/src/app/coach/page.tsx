@@ -49,7 +49,7 @@ export default function CoachPage() {
   };
 
   return (
-    <AppShell title="Trợ lý AI" icon={<Sparkles className="size-6 text-primary" aria-hidden />} subtitle="Hỏi về tập luyện và dinh dưỡng">
+    <AppShell title="Trợ lý AI" icon={<Sparkles className="size-5 text-muted-foreground" aria-hidden />} subtitle="Hỏi về tập luyện và dinh dưỡng">
       <div className="mx-auto flex w-full max-w-[800px] flex-1 flex-col gap-4">
         <p className="text-sm font-semibold text-muted-foreground">Hỏi về tập luyện và dinh dưỡng. Trợ lý biết hồ sơ và nhật ký 7 ngày gần đây của bạn.</p>
         <div ref={listRef} className="flex-1 min-h-[40vh] max-h-[60vh] overflow-y-auto space-y-3" aria-live="polite">
@@ -113,7 +113,7 @@ export default function CoachPage() {
             <Send className="size-5" />
           </button>
         </div>
-        <p className="text-[11px] text-muted-foreground font-semibold">AI có thể sai. Không thay thế tư vấn y tế.</p>
+        <p className="text-xs text-muted-foreground font-semibold">AI có thể sai. Không thay thế tư vấn y tế.</p>
       </div>
     </AppShell>
   );

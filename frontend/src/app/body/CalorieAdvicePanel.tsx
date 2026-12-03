@@ -52,7 +52,7 @@ export default function CalorieAdvicePanel({ metrics, profile }: { metrics: Body
   const nextTarget = calcTargetCalories({ ...profile, calorieAdjustment: advice.newAdjustment });
 
   return (
-    <section aria-labelledby="calorie-advice-title" className="bg-card border border-border rounded-3xl p-5 sm:p-8 space-y-4">
+    <section aria-labelledby="calorie-advice-title" className="bg-card border border-border rounded-2xl p-5 sm:p-8 space-y-4">
       <h2 id="calorie-advice-title" className="text-lg font-bold flex items-center gap-2"><Flame className="size-5 text-primary" /> Gợi ý điều chỉnh calo</h2>
 
       {error && <div role="alert" className="p-3 rounded-2xl border bg-destructive/10 border-destructive/30 text-destructive text-xs font-semibold">{error}</div>}
@@ -60,7 +60,7 @@ export default function CalorieAdvicePanel({ metrics, profile }: { metrics: Body
       {trend ? (
         <p className="text-sm" data-testid="trend-text">
           Xu hướng {trend.entries} số đo gần nhất ({trend.spanDays} ngày):{' '}
-          <span className="font-black">{signed(trend.perWeek)} kg/tuần</span>. Mục tiêu của bạn{profile.goalPace && ['Giảm mỡ', 'Tăng cơ', 'Tăng cân'].includes(profile.goal || '') ? ` (tốc độ ${profile.goalPace.toLowerCase()})` : ''} nằm trong khoảng {signed(band.min)} đến {signed(band.max)} kg/tuần.
+          <span className="font-bold">{signed(trend.perWeek)} kg/tuần</span>. Mục tiêu của bạn{profile.goalPace && ['Giảm mỡ', 'Tăng cơ', 'Tăng cân'].includes(profile.goal || '') ? ` (tốc độ ${profile.goalPace.toLowerCase()})` : ''} nằm trong khoảng {signed(band.min)} đến {signed(band.max)} kg/tuần.
         </p>
       ) : (
         <p className="text-sm text-muted-foreground">

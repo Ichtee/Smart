@@ -22,7 +22,7 @@ const SHELL = {
   title: 'Dinh dưỡng',
   section: 'nutrition',
   subtitle: 'Thực đơn',
-  icon: <CalendarDays className="size-6 text-primary" aria-hidden />,
+  icon: <CalendarDays className="size-5 text-muted-foreground" aria-hidden />,
 } as const;
 
 // the server accepts targets from 1000 to 6000 kcal
@@ -159,7 +159,7 @@ export default function MealPlansPage() {
           }}
         />
       ) : (
-        <section aria-label="Tạo thực đơn bằng AI" className="bg-card border border-border rounded-3xl p-4 sm:p-6 space-y-3">
+        <section aria-label="Tạo thực đơn bằng AI" className="bg-card border border-border rounded-2xl p-4 sm:p-6 space-y-3">
           <p className="text-sm font-semibold">Hoàn thiện hồ sơ (tuổi, chiều cao, cân nặng) để tính mục tiêu calo trước khi tạo thực đơn.</p>
           <div className="flex gap-2">
             <Link href="/profile" className="inline-flex min-h-11 items-center rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground">Mở hồ sơ</Link>
@@ -185,9 +185,9 @@ export default function MealPlansPage() {
               <li key={p.id} className="bg-card border border-border rounded-2xl p-4 space-y-3" data-testid="my-meal-plan">
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                   <div className="min-w-0">
-                    <p className="font-black text-lg break-words">
+                    <p className="font-bold text-lg break-words">
                       {p.name}
-                      {profile?.activeMealPlanId === p.id && <span className="ml-2 text-xs font-bold text-primary uppercase">Đang dùng</span>}
+                      {profile?.activeMealPlanId === p.id && <span className="eyebrow ml-2">Đang dùng</span>}
                     </p>
                     <p className="text-xs text-muted-foreground">{planSummary(p)}</p>
                   </div>
@@ -207,11 +207,11 @@ export default function MealPlansPage() {
 
       {draft && (
         <section aria-label="Soạn thực đơn" className="space-y-4">
-          <div className="bg-card border border-border rounded-3xl p-4 sm:p-6 space-y-2">
-            <label htmlFor="plan-name" className="block text-xs font-semibold text-muted-foreground uppercase tracking-wider">Tên thực đơn</label>
+          <div className="bg-card border border-border rounded-2xl p-4 sm:p-6 space-y-2">
+            <label htmlFor="plan-name" className="eyebrow block">Tên thực đơn</label>
             <input id="plan-name" className={field} maxLength={100} value={draft.name} onChange={e => setDraft({ ...draft, name: e.target.value })} />
           </div>
-          <div className="bg-card border border-border rounded-3xl p-4 sm:p-6">
+          <div className="bg-card border border-border rounded-2xl p-4 sm:p-6">
             <MealPlanView plan={draft} editable onChange={days => setDraft({ ...draft, days })} />
           </div>
           <div className="flex items-center gap-3">

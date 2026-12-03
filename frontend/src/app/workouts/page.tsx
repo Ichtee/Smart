@@ -608,7 +608,7 @@ export default function Workouts() {
       return;
     }
     if (!isWorkoutSaved) {
-      setNoticeMessage('Vui lòng nhấn "💾 LƯU & BẮT ĐẦU TẬP" ở trên để chốt danh sách bài tập trước!');
+      setNoticeMessage('Vui lòng nhấn "Lưu & bắt đầu tập" ở trên để chốt danh sách bài tập trước!');
       setTimeout(() => setNoticeMessage(''), 4000);
       return;
     }
@@ -671,7 +671,7 @@ export default function Workouts() {
       return;
     }
     if (!isWorkoutSaved) {
-      setNoticeMessage('Vui lòng nhấn "💾 LƯU & BẮT ĐẦU TẬP" ở trên để chốt danh sách bài tập trước!');
+      setNoticeMessage('Vui lòng nhấn "Lưu & bắt đầu tập" ở trên để chốt danh sách bài tập trước!');
       setTimeout(() => setNoticeMessage(''), 4000);
       return;
     }
@@ -865,8 +865,8 @@ export default function Workouts() {
     <AppShell
       title="Tập luyện"
       section="training"
-      icon={<Zap className="size-6 text-primary" aria-hidden />}
-      subtitle="Hệ thống Quản lý & Luyện tập Thông minh"
+      icon={<Zap className="size-5 text-muted-foreground" aria-hidden />}
+
       actions={
         <WorkoutTopBar
           activeRoutineId={activeRoutineId}
@@ -877,18 +877,18 @@ export default function Workouts() {
     >
         {/* Fetch Error / Cold Start Retry Banner */}
         {fetchError && (
-          <div className="bg-destructive/10 border border-destructive/40 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-destructive shadow-xl">
+          <div className="bg-destructive/10 border border-destructive/40 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-destructive">
             <div className="flex items-center gap-3">
               <AlertTriangle className="size-6 shrink-0" aria-hidden />
               <div>
-                <p className="font-extrabold text-white">Không thể kết nối tới máy chủ!</p>
+                <p className="font-bold text-white">Không thể kết nối tới máy chủ!</p>
                 <p className="text-slate-400 text-xs">Server Render có thể đang khởi động nguội hoặc mạng di động vừa ngắt kết nối.</p>
               </div>
             </div>
             <button
               onClick={fetchInitialData}
               disabled={isFetching}
-              className="w-full sm:w-auto px-4 py-2 bg-primary hover:bg-primary text-slate-950 font-black rounded-xl text-xs transition shadow-md shrink-0 active:scale-95"
+              className="w-full sm:w-auto px-4 py-2 bg-primary text-primary-foreground font-bold rounded-xl text-xs transition shrink-0 active:scale-95"
             >
               {isFetching ? 'Đang kết nối lại...' : <><RotateCw className="mr-1.5 inline size-3.5 align-[-2px]" aria-hidden />Thử lại ngay</>}
             </button>
@@ -896,11 +896,11 @@ export default function Workouts() {
         )}
 
         {dayBlocked && (
-          <div className="bg-destructive/10 border border-destructive/40 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-destructive shadow-xl">
-            <p className="font-extrabold text-white">Không tải được nhật ký ngày {activeTabDateStr}. Chỉnh sửa đã bị khóa để tránh ghi đè dữ liệu đã lưu.</p>
+          <div className="bg-destructive/10 border border-destructive/40 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-destructive">
+            <p className="font-bold text-white">Không tải được nhật ký ngày {activeTabDateStr}. Chỉnh sửa đã bị khóa để tránh ghi đè dữ liệu đã lưu.</p>
             <button
               onClick={() => { setDayLoadErrorDate(null); setDayRetryTick(t => t + 1); }}
-              className="w-full sm:w-auto px-4 py-2 bg-primary hover:bg-primary text-slate-950 font-black rounded-xl text-xs transition shadow-md shrink-0 active:scale-95"
+              className="w-full sm:w-auto px-4 py-2 bg-primary text-primary-foreground font-bold rounded-xl text-xs transition shrink-0 active:scale-95"
             >
               <RotateCw className="mr-1.5 inline size-3.5 align-[-2px]" aria-hidden />Thử lại
             </button>
@@ -947,7 +947,7 @@ export default function Workouts() {
           {/* Right Panel: Exercise Details & Checklist */}
           <div className="contents">
 
-            <div className="bg-card/90 backdrop-blur-xl border border-slate-800/80 rounded-2xl sm:rounded-3xl p-4 sm:p-5 shadow-2xl space-y-3 xl:col-span-5 xl:flex xl:min-h-0 xl:flex-col">
+            <div className="bg-card border border-border rounded-2xl p-4 sm:p-5 space-y-3 xl:col-span-5 xl:flex xl:min-h-0 xl:flex-col">
 
               {/* Header with Save / Locked Action / Reset */}
               <WorkoutActionBar
@@ -960,7 +960,7 @@ export default function Workouts() {
 
               {/* Inline Notice Message Banner */}
               {noticeMessage && (
-                <div className="bg-warning/10 border border-warning/40 rounded-2xl p-3.5 flex items-center gap-3 text-xs text-warning shadow-md">
+                <div className="bg-warning/10 border border-warning/40 rounded-2xl p-3.5 flex items-center gap-3 text-xs text-warning">
                   <Lightbulb className="size-5 shrink-0" aria-hidden />
                   <span className="font-bold">{noticeMessage}</span>
                 </div>
@@ -978,10 +978,10 @@ export default function Workouts() {
 
               {/* Dynamic Over-Target Warning Banner */}
               {exceededTargetMuscles.length > 0 && (
-                <div className="bg-destructive/10 border border-destructive/40 rounded-2xl p-3.5 flex items-start gap-3 text-xs text-destructive shadow-lg">
+                <div className="bg-destructive/10 border border-destructive/40 rounded-2xl p-3.5 flex items-start gap-3 text-xs text-destructive">
                   <AlertTriangle className="size-5 shrink-0" aria-hidden />
                   <div>
-                    <p className="font-black text-destructive uppercase tracking-wider">CẢNH BÁO VƯỢT QUÁ LỊCH TẬP ĐỀ XUẤT!</p>
+                    <p className="font-semibold text-destructive">Vượt quá lịch tập đề xuất</p>
                     <p className="mt-1 leading-relaxed">
                       Bạn đã chọn vượt quá số bài so với mục tiêu đề xuất cho các nhóm cơ:{' '}
                       <strong className="text-white underline">

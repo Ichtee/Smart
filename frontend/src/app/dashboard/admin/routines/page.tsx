@@ -51,7 +51,7 @@ function SearchableExerciseSelect({
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full bg-zinc-950 border border-slate-700 hover:border-success rounded-xl px-3 py-2 text-xs text-white flex items-center justify-between gap-2 text-left transition-colors shadow-sm"
+        className="w-full bg-zinc-950 border border-border hover:border-success rounded-xl px-3 py-2 text-xs text-white flex items-center justify-between gap-2 text-left transition-colors"
       >
         <span className="truncate font-bold text-success">
           {value ? `${value} (${musclesMap[selectedExercise?.muscle || ''] || selectedExercise?.muscle || 'Thư viện'})` : '🔍 -- Tìm & Chọn bài tập --'}
@@ -69,7 +69,7 @@ function SearchableExerciseSelect({
               placeholder="Gõ để tìm tên bài tập, dụng cụ, nhóm cơ..."
               value={search}
               onChange={e => setSearch(e.target.value)}
-              className="w-full pl-8 pr-3 py-1.5 bg-inset border border-slate-700 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-primary"
+              className="w-full pl-8 pr-3 py-1.5 bg-inset border border-border rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-primary"
             />
           </div>
 
@@ -152,7 +152,7 @@ function QuickAddExerciseBar({
             setSearch(e.target.value);
             setIsOpen(true);
           }}
-          className="w-full pl-9 pr-32 py-2.5 bg-inset border border-primary/50 focus:border-primary rounded-xl text-xs text-white placeholder-slate-400 focus:outline-none shadow-lg transition-all"
+          className="w-full pl-9 pr-32 py-2.5 bg-inset border border-primary/50 focus:border-primary rounded-xl text-xs text-white placeholder-slate-400 focus:outline-none transition-all"
         />
         {search && (
           <button
@@ -166,7 +166,7 @@ function QuickAddExerciseBar({
         <button
           type="button"
           onClick={() => setIsOpen(!isOpen)}
-          className="absolute inset-y-1.5 right-1.5 px-3 bg-primary hover:bg-primary text-slate-950 font-black text-xs rounded-lg transition-colors flex items-center gap-1 shadow-md"
+          className="absolute inset-y-1.5 right-1.5 px-3 bg-primary text-primary-foreground font-bold text-xs rounded-lg transition-colors flex items-center gap-1 shadow-md"
         >
           <span>📚</span> Xem Thư Viện
         </button>
@@ -492,7 +492,7 @@ export default function RoutineManagement() {
         <p className="text-zinc-400 mt-2">Tạo và chỉnh sửa các lịch tập mẫu (Templates) để cung cấp cho người dùng hệ thống.</p>
       </div>
 
-      <div className="bg-card/90 backdrop-blur-xl border border-slate-800/80 rounded-3xl p-6 shadow-2xl flex flex-col flex-1 min-h-0">
+      <div className="bg-card border border-border rounded-2xl p-6 flex flex-col flex-1 min-h-0">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-6 gap-4">
           <h2 className="text-xl font-bold text-white">Danh sách Lịch tập ({filteredRoutines.length})</h2>
           
@@ -502,11 +502,11 @@ export default function RoutineManagement() {
               placeholder="Tìm kiếm mã hoặc tên..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="bg-inset border border-slate-800 rounded-xl px-4 py-2 text-sm text-white focus:outline-none focus:border-primary transition-colors w-full sm:w-[250px]"
+              className="bg-inset border border-border rounded-xl px-4 py-2 text-sm text-white focus:outline-none focus:border-primary transition-colors w-full sm:w-[250px]"
             />
             <button 
               onClick={handleOpenAdd}
-              className="px-4 py-2 bg-primary text-slate-950 font-extrabold rounded-xl hover:bg-primary transition-colors whitespace-nowrap text-sm shadow-md shadow-primary/20"
+              className="px-4 py-2 bg-primary text-primary-foreground font-bold rounded-xl transition-colors whitespace-nowrap text-sm"
             >
               + Thêm Mới
             </button>
@@ -529,7 +529,7 @@ export default function RoutineManagement() {
               <tbody>
                 {filteredRoutines.length > 0 ? (
                   filteredRoutines.map((routine) => (
-                    <tr key={routine.id} className="border-b border-slate-800/80 hover:bg-surface-elevated/50 transition-colors group">
+                    <tr key={routine.id} className="border-b border-border hover:bg-surface-elevated/50 transition-colors group">
                       <td className="p-4">
                         <span className="bg-primary-soft text-primary border border-primary/30 px-3 py-1 rounded-full text-xs font-mono font-bold">
                           {routine.id}
@@ -576,9 +576,9 @@ export default function RoutineManagement() {
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={() => !saving && setIsModalOpen(false)}></div>
-          <div className="relative bg-card border border-slate-800 rounded-3xl p-6 md:p-8 shadow-2xl w-full max-w-4xl max-h-[90vh] flex flex-col">
+          <div className="relative bg-card border border-border rounded-2xl p-6 md:p-8 w-full max-w-4xl max-h-[90vh] flex flex-col">
             
-            <div className="flex justify-between items-start mb-6 border-b border-slate-800 pb-4 shrink-0">
+            <div className="flex justify-between items-start mb-6 border-b border-border pb-4 shrink-0">
               <div>
                 <h3 className="text-2xl font-bold text-white">{isEditing ? 'Sửa Lịch tập' : 'Thêm Lịch tập Mẫu'}</h3>
                 <p className="text-slate-400 text-sm mt-1">Dễ dàng xây dựng cấu trúc lịch tập với Visual Builder.</p>
@@ -599,7 +599,7 @@ export default function RoutineManagement() {
                       value={formData.id}
                       onChange={(e) => setFormData({...formData, id: e.target.value})}
                       placeholder="VD: ppl_6_days"
-                      className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-destructive disabled:opacity-50"
+                      className="w-full bg-zinc-900 border border-border rounded-xl px-4 py-3 text-white focus:outline-none focus:border-destructive disabled:opacity-50"
                     />
                   </div>
                   <div>
@@ -610,7 +610,7 @@ export default function RoutineManagement() {
                       value={formData.name}
                       onChange={(e) => setFormData({...formData, name: e.target.value})}
                       placeholder="VD: Push Pull Legs 6 Ngày"
-                      className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-destructive"
+                      className="w-full bg-zinc-900 border border-border rounded-xl px-4 py-3 text-white focus:outline-none focus:border-destructive"
                     />
                   </div>
                 </div>
@@ -629,14 +629,14 @@ export default function RoutineManagement() {
                   </div>
 
                   {formData.schedule.map((dayObj, dayIndex) => (
-                    <div key={dayIndex} className="bg-zinc-950 border border-zinc-800 rounded-2xl p-4 md:p-6 space-y-4">
+                    <div key={dayIndex} className="bg-zinc-950 border border-border rounded-2xl p-4 md:p-6 space-y-4">
                       
                       <div className="flex flex-col md:flex-row gap-4 items-start md:items-center justify-between">
                         <div className="flex gap-4 flex-1">
                           <select 
                             value={dayObj.day}
                             onChange={(e) => updateDay(dayIndex, 'day', e.target.value)}
-                            className="bg-zinc-900 border border-zinc-800 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-destructive w-1/3"
+                            className="bg-zinc-900 border border-border rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-destructive w-1/3"
                             required
                           >
                             <option value="" disabled>-- Chọn Thứ --</option>
@@ -656,7 +656,7 @@ export default function RoutineManagement() {
                             placeholder="Tên buổi tập (VD: Push Day)"
                             value={dayObj.name}
                             onChange={(e) => updateDay(dayIndex, 'name', e.target.value)}
-                            className="bg-zinc-900 border border-zinc-800 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-destructive flex-1"
+                            className="bg-zinc-900 border border-border rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-destructive flex-1"
                             required
                           />
                         </div>
@@ -672,7 +672,7 @@ export default function RoutineManagement() {
                       {/* Auto-Calculated Target Muscle Groups */}
                       <div className="pl-4 border-l-2 border-primary/30 space-y-2">
                         <div className="flex items-center justify-between">
-                          <p className="text-xs font-bold text-primary uppercase tracking-wider flex items-center gap-1.5">
+                          <p className="eyebrow flex items-center gap-1.5">
                             <span>🎯</span> Target Nhóm Cơ (Tự Động Tính Theo Bài Tập)
                           </p>
                           <span className="text-xs text-primary font-bold bg-primary-soft/60 border border-primary/30 px-2 py-0.5 rounded-md">
@@ -686,9 +686,9 @@ export default function RoutineManagement() {
                             return (
                               <div className="flex flex-wrap gap-2 pt-1">
                                 {autoTargets.map(tgt => (
-                                  <div key={tgt.id} className="px-3 py-1.5 bg-inset border border-primary/30 rounded-xl text-xs flex items-center gap-2 shadow-sm">
-                                    <span className="text-white font-extrabold">{tgt.label}</span>
-                                    <span className="px-2 py-0.5 bg-primary-soft text-primary border border-primary/40 rounded-full font-black text-xs">
+                                  <div key={tgt.id} className="px-3 py-1.5 bg-inset border border-primary/30 rounded-xl text-xs flex items-center gap-2">
+                                    <span className="text-white font-bold">{tgt.label}</span>
+                                    <span className="px-2 py-0.5 bg-primary-soft text-primary border border-primary/40 rounded-full font-bold text-xs">
                                       {tgt.count} bài
                                     </span>
                                   </div>
@@ -707,7 +707,7 @@ export default function RoutineManagement() {
                       {/* Prescribed Exercises from Catalog */}
                       <div className="pl-4 border-l-2 border-success/30 space-y-3 pt-2">
                         <div className="flex justify-between items-center flex-wrap gap-2">
-                          <p className="text-xs font-bold text-success uppercase tracking-wider">Danh Sách Bài Tập Mẫu (Kèm chỉ định từ Thư viện)</p>
+                          <p className="eyebrow text-success">Danh Sách Bài Tập Mẫu (Kèm chỉ định từ Thư viện)</p>
                           <span className="text-xs text-slate-400">Đã đồng bộ với Thư viện bài tập</span>
                         </div>
 
@@ -737,7 +737,7 @@ export default function RoutineManagement() {
                                   min="1"
                                   value={exObj.sets || 3}
                                   onChange={(e) => updateExerciseInDay(dayIndex, exIndex, 'sets', parseInt(e.target.value) || 1)}
-                                  className="w-12 bg-zinc-950 border border-zinc-800 rounded-lg px-2 py-1 text-center text-white font-bold"
+                                  className="w-12 bg-zinc-950 border border-border rounded-lg px-2 py-1 text-center text-white font-bold"
                                 />
 
                                 <span className="text-slate-400">Reps:</span>
@@ -745,7 +745,7 @@ export default function RoutineManagement() {
                                   type="text"
                                   value={exObj.repsRange || '10'}
                                   onChange={(e) => updateExerciseInDay(dayIndex, exIndex, 'repsRange', e.target.value)}
-                                  className="w-16 bg-zinc-950 border border-zinc-800 rounded-lg px-2 py-1 text-center text-white font-bold"
+                                  className="w-16 bg-zinc-950 border border-border rounded-lg px-2 py-1 text-center text-white font-bold"
                                 />
 
                                 <span className="text-warning font-semibold">RIR:</span>
@@ -753,7 +753,7 @@ export default function RoutineManagement() {
                                   type="text"
                                   value={exObj.rir || '1'}
                                   onChange={(e) => updateExerciseInDay(dayIndex, exIndex, 'rir', e.target.value)}
-                                  className="w-12 bg-zinc-950 border border-zinc-800 rounded-lg px-2 py-1 text-center text-white font-bold"
+                                  className="w-12 bg-zinc-950 border border-border rounded-lg px-2 py-1 text-center text-white font-bold"
                                 />
 
                                 <button
@@ -781,7 +781,7 @@ export default function RoutineManagement() {
                   ))}
 
                   {formData.schedule.length === 0 && (
-                    <div className="text-center p-8 border border-dashed border-zinc-800 rounded-2xl text-zinc-500">
+                    <div className="text-center p-8 border border-dashed border-border rounded-2xl text-zinc-500">
                       Chưa có ngày tập nào. Hãy bấm &quot;+ Thêm Ngày Mới&quot; để bắt đầu.
                     </div>
                   )}
@@ -791,7 +791,7 @@ export default function RoutineManagement() {
               </form>
             </div>
 
-            <div className="flex gap-3 justify-end items-center pt-4 border-t border-slate-800 shrink-0">
+            <div className="flex gap-3 justify-end items-center pt-4 border-t border-border shrink-0">
               <button 
                 type="button"
                 disabled={saving}
@@ -804,7 +804,7 @@ export default function RoutineManagement() {
                 type="submit"
                 form="routine-form"
                 disabled={saving}
-                className="px-6 py-2.5 bg-primary hover:bg-primary text-slate-950 font-extrabold rounded-xl transition-colors disabled:opacity-50 shadow-md shadow-primary/20"
+                className="px-6 py-2.5 bg-primary text-primary-foreground font-bold rounded-xl transition-colors disabled:opacity-50"
               >
                 {saving ? 'Đang lưu...' : (isEditing ? 'Cập nhật' : 'Lưu Lịch Tập')}
               </button>

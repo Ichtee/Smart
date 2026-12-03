@@ -125,12 +125,13 @@ export default function BodyPage() {
 
   const changeText = summary?.change == null ? '—' : `${summary.change > 0 ? '+' : ''}${summary.change} kg`;
   const inputClass = 'w-full bg-background border border-input rounded-2xl px-4 py-2 text-sm text-foreground focus:outline-none focus:border-primary transition-colors';
-  const labelClass = 'block text-xs sm:text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2';
+  const labelClass = 'block text-sm font-medium text-muted-foreground mb-1.5';
 
   return (
     <AppShell
       title="Cơ thể"
-      icon={<Scale className="size-6 text-primary" />}
+      section="body"
+      icon={<Scale className="size-5 text-muted-foreground" />}
       subtitle="Ghi cân nặng theo ngày để theo dõi tiến độ. Cân nặng mới nhất sẽ được dùng để tính lại mục tiêu calo của bạn."
     >
 {error && !isUnauthorizedError(error) && (
@@ -151,20 +152,20 @@ export default function BodyPage() {
 <div className="flex flex-col gap-4 xl:col-span-4 xl:min-h-0 xl:overflow-y-auto">
 <div className="grid grid-cols-3 gap-3">
             <div className="bg-card border border-border rounded-2xl p-3 sm:p-4">
-              <p className={labelClass}>Hiện tại</p>
-              <p className="text-xl sm:text-2xl font-black">{summary ? `${summary.latest.weight} kg` : '—'}</p>
+              <p className="eyebrow">Hiện tại</p>
+              <p className="mt-0.5 whitespace-nowrap font-display text-2xl font-bold sm:text-3xl">{summary ? `${summary.latest.weight} kg` : '—'}</p>
             </div>
             <div className="bg-card border border-border rounded-2xl p-3 sm:p-4">
-              <p className={labelClass}>Thay đổi</p>
-              <p className="text-xl sm:text-2xl font-black" data-testid="weight-change">{changeText}</p>
+              <p className="eyebrow">Thay đổi</p>
+              <p className="mt-0.5 whitespace-nowrap font-display text-2xl font-bold sm:text-3xl" data-testid="weight-change">{changeText}</p>
             </div>
             <div className="bg-card border border-border rounded-2xl p-3 sm:p-4">
-              <p className={labelClass}>Thấp / Cao nhất</p>
-              <p className="text-xl sm:text-2xl font-black">{summary ? `${summary.min} / ${summary.max}` : '—'}</p>
+              <p className="eyebrow">Thấp / cao nhất</p>
+              <p className="mt-0.5 whitespace-nowrap font-display text-2xl font-bold sm:text-3xl">{summary ? `${summary.min} / ${summary.max}` : '—'}</p>
             </div>
           </div>
 
-<form onSubmit={handleSubmit} noValidate className="bg-card border border-border rounded-3xl p-4 sm:p-5 space-y-3">
+<form onSubmit={handleSubmit} noValidate className="bg-card border border-border rounded-2xl p-4 sm:p-5 space-y-3">
             <h2 className="text-lg font-bold">Ghi số đo</h2>
             <div className="grid grid-cols-2 gap-3">
               <div>
@@ -227,7 +228,7 @@ export default function BodyPage() {
 </div>
 
 <div className="flex flex-col gap-4 xl:col-span-5 xl:min-h-0 xl:overflow-y-auto">
-<div className="bg-card border border-border rounded-3xl p-4 sm:p-5">
+<div className="bg-card border border-border rounded-2xl p-4 sm:p-5">
             <h2 className="text-lg font-bold mb-4">Cân nặng theo thời gian</h2>
             <BodyChart metrics={metrics} />
           </div>
@@ -238,17 +239,17 @@ export default function BodyPage() {
 </div>
 
 {history.length > 0 && (
-            <div className="bg-card border border-border rounded-3xl p-4 sm:p-5 xl:col-span-3 xl:flex xl:min-h-0 xl:flex-col">
+            <div className="bg-card border border-border rounded-2xl p-4 sm:p-5 xl:col-span-3 xl:flex xl:min-h-0 xl:flex-col">
               <h2 className="text-lg font-bold mb-4">Lịch sử</h2>
               <ul className="divide-y divide-border xl:min-h-0 xl:flex-1 xl:overflow-y-auto">
                 {history.map(m => (
                   <li key={m.date} className="flex items-center justify-between py-2 text-sm" data-testid="history-row">
                     <span className="font-semibold">{formatDateVi(m.date)}</span>
                     <span className="flex items-center gap-4">
-                      <span className="font-black">{m.weight} kg</span>
+                      <span className="font-bold">{m.weight} kg</span>
                       {m.bodyFat != null && <span className="text-muted-foreground">{m.bodyFat}% mỡ</span>}
                       {m.waist != null && <span className="text-muted-foreground">eo {m.waist} cm</span>}
-                      <button type="button" onClick={() => handleDelete(m.date)} aria-label={`Xóa số đo ngày ${m.date}`} className="p-2 -m-2 text-destructive hover:opacity-80 cursor-pointer">
+                      <button type="button" onClick={() => handleDelete(m.date)} aria-label={`Xóa số đo ngày ${m.date}`} className="inline-flex size-10 -my-2 items-center justify-center rounded-lg text-muted-foreground hover:bg-destructive/10 hover:text-destructive cursor-pointer">
                         <Trash2 className="size-4" />
                       </button>
                     </span>

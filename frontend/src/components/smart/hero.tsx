@@ -14,7 +14,7 @@ export function Hero() {
           Hệ thống Quản lý & Luyện tập Thông minh
         </div>
 
-        <h1 className="mx-auto mt-8 max-w-[18ch] text-balance text-4xl font-extrabold tracking-tight text-foreground md:text-6xl lg:text-7xl">
+        <h1 className="mx-auto mt-8 max-w-[18ch] text-balance text-4xl font-bold tracking-tight text-foreground md:text-6xl lg:text-7xl">
           Đạt vóc dáng mơ ước với sự{" "}
           <span className="text-primary">chính xác</span>
         </h1>
@@ -41,7 +41,7 @@ export function Hero() {
           </a>
         </div>
 
-        <div className="relative mx-auto mt-16 max-w-5xl overflow-hidden rounded-2xl border border-border bg-card shadow-2xl">
+        <div className="relative mx-auto mt-16 max-w-5xl overflow-hidden rounded-2xl border border-border bg-card">
           <Image
             src={dashboardImage}
             alt="Giao diện ứng dụng Smart với lịch tập, nhật ký ăn uống và thống kê tiến độ"

@@ -7,6 +7,7 @@ const WorkoutLog = require('../models/WorkoutLog');
 const NutritionLog = require('../models/NutritionLog');
 const Food = require('../models/Food');
 const BodyMetric = require('../models/BodyMetric');
+const BodyPhoto = require('../models/BodyPhoto');
 const Routine = require('../models/Routine');
 const MealPlan = require('../models/MealPlan');
 const { recordWeight } = require('../utils/bodyMetrics');
@@ -22,6 +23,7 @@ const removeAccountAndData = async (userId) => {
     WorkoutLog.deleteMany({ user: userId }),
     NutritionLog.deleteMany({ user: userId }),
     BodyMetric.deleteMany({ user: userId }),
+    BodyPhoto.deleteMany({ user: userId }),
     Routine.deleteMany({ owner: userId }),
     MealPlan.deleteMany({ owner: userId }),
     Food.deleteMany({ user: userId, isCustom: true }),
@@ -795,7 +797,7 @@ const resetPassword = async (req, res) => {
 const exportMyData = async (req, res) => {
   try {
     const userId = req.user._id;
-    const [profile, workouts, nutrition, bodyMetrics, routines, customFoods, mealPlans] = await Promise.all([
+    const [profile, workouts, nutrition, bodyMetrics, routines, customFoods, mealPlans, bodyPhotos] = await Promise.all([
       User.findById(userId).select(SECRET_FIELDS + ' -tokenVersion').lean(),
       WorkoutLog.find({ user: userId }).sort({ date: 1 }).select('-__v -user').lean(),
       NutritionLog.find({ user: userId }).sort({ date: 1 }).select('-__v -user').lean(),
@@ -803,9 +805,10 @@ const exportMyData = async (req, res) => {
       Routine.find({ owner: userId }).select('-__v -owner').lean(),
       Food.find({ user: userId, isCustom: true }).select('-__v -user').lean(),
       MealPlan.find({ owner: userId }).select('-__v -owner').lean(),
+      BodyPhoto.find({ user: userId }).sort({ date: 1 }).select('-__v -user -thumb').lean(),
     ]);
     res.setHeader('Content-Disposition', 'attachment; filename="my-fitness-data.json"');
-    res.json({ exportedAt: new Date().toISOString(), profile, workouts, nutrition, bodyMetrics, routines, customFoods, mealPlans });
+    res.json({ exportedAt: new Date().toISOString(), profile, workouts, nutrition, bodyMetrics, routines, customFoods, mealPlans, bodyPhotos });
   } catch (error) {
     console.error('exportMyData error:', error);
     res.status(500).json({ message: 'Server error' });

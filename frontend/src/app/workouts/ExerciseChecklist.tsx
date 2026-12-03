@@ -32,7 +32,7 @@ interface ExerciseChecklistProps {
 }
 
 // 44px touch targets: usable with sweaty hands in the gym
-const STEP_BTN = 'size-8 sm:size-11 rounded-xl bg-surface-elevated hover:bg-slate-700 text-primary font-black flex items-center justify-center border border-slate-700 active:scale-95 cursor-pointer';
+const STEP_BTN = 'size-8 sm:size-11 rounded-xl bg-surface-elevated hover:bg-slate-700 text-primary font-bold flex items-center justify-center border border-slate-700 active:scale-95 cursor-pointer';
 const CHIP = 'bg-inset px-2.5 py-1 rounded-xl border border-slate-800 text-sm';
 
 export default function ExerciseChecklist({
@@ -68,8 +68,8 @@ export default function ExerciseChecklist({
   return (
     <>
       <div className="space-y-3 sm:space-y-4">
-        <div className="flex justify-between items-center flex-wrap gap-2 border-b border-slate-800/80 pb-2">
-          <p className="text-sm font-bold text-primary uppercase tracking-wider">
+        <div className="flex justify-between items-center flex-wrap gap-2 border-b border-border pb-2">
+          <p className="eyebrow">
             Các bài đã chọn ({activeSelectedExercises.length})
           </p>
           <span className="text-sm text-slate-400 font-semibold hidden sm:inline">
@@ -90,7 +90,7 @@ export default function ExerciseChecklist({
         {activeSelectedExercises.length > 0 ? (
           activeSelectedExercises.map((ex, i) => (
             <div key={ex.id} className="flex flex-col gap-2">
-              <div className={`relative p-3.5 sm:p-4 rounded-2xl bg-inset border transition-all flex items-start justify-between gap-3 sm:gap-4 shadow-lg group ${ex.completed ? 'border-success/50' : 'border-slate-800/90 hover:border-primary/40'}`}>
+              <div className={`relative p-3.5 sm:p-4 rounded-2xl bg-inset border transition-all flex items-start justify-between gap-3 sm:gap-4 group ${ex.completed ? 'border-success/50' : 'border-slate-800/90 hover:border-primary/40'}`}>
 
                 <div className="flex-1 space-y-2 min-w-0">
                   <div className="flex items-start justify-between flex-wrap gap-2 pr-14 sm:pr-0">
@@ -104,12 +104,12 @@ export default function ExerciseChecklist({
                         <Info className="size-4" aria-hidden="true" /> Chi tiết
                       </span>
                       {ex.requiresWarmup && (
-                        <span className="px-2 py-0.5 bg-warning-soft/80 text-warning border border-warning/40 rounded-full text-xs font-extrabold inline-flex items-center gap-1" title={ex.warmupNotes || 'Cần khởi động'}>
+                        <span className="px-2 py-0.5 bg-warning-soft/80 text-warning border border-warning/40 rounded-full text-xs font-bold inline-flex items-center gap-1" title={ex.warmupNotes || 'Cần khởi động'}>
                           <Flame className="size-3.5" aria-hidden="true" /> Khởi Động
                         </span>
                       )}
                       {ex.isOptional && (
-                        <span className="px-2 py-0.5 bg-purple-950/80 text-purple-300 border border-purple-500/40 rounded-full text-xs font-extrabold inline-flex items-center gap-1">
+                        <span className="px-2 py-0.5 bg-purple-950/80 text-purple-300 border border-purple-500/40 rounded-full text-xs font-bold inline-flex items-center gap-1">
                           <Lightbulb className="size-3.5" aria-hidden="true" /> Tùy Chọn
                         </span>
                       )}
@@ -127,7 +127,7 @@ export default function ExerciseChecklist({
                   <div className="flex flex-wrap items-center gap-2 text-sm">
                     {/* Sets adjustment */}
                     {!isWorkoutSaved ? (
-                      <div className="flex items-center gap-0.5 sm:gap-2 bg-inset px-1 sm:px-2 py-1.5 rounded-xl border border-slate-800">
+                      <div className="flex items-center gap-0.5 sm:gap-2 bg-inset px-1 sm:px-2 py-1.5 rounded-xl border border-border">
                         <span className="text-slate-400 font-semibold text-xs sm:text-sm">Hiệp:</span>
                         <button
                           aria-label={`Giảm số hiệp của ${ex.name}`}
@@ -143,7 +143,7 @@ export default function ExerciseChecklist({
                             const clean = e.target.value.replace(/[^0-9]/g, '');
                             updateExerciseSets(ex.id, parseInt(clean) || 1);
                           }}
-                          className="w-5 sm:w-9 bg-transparent text-primary font-black text-center focus:outline-none text-base"
+                          className="w-5 sm:w-9 bg-transparent text-primary font-bold text-center focus:outline-none text-base"
                         />
                         <button
                           aria-label={`Tăng số hiệp của ${ex.name}`}
@@ -159,7 +159,7 @@ export default function ExerciseChecklist({
 
                     {/* Reps adjustment */}
                     {!isWorkoutSaved ? (
-                      <div className="flex items-center gap-0.5 sm:gap-2 bg-inset px-1 sm:px-2 py-1.5 rounded-xl border border-slate-800">
+                      <div className="flex items-center gap-0.5 sm:gap-2 bg-inset px-1 sm:px-2 py-1.5 rounded-xl border border-border">
                         <span className="text-slate-400 font-semibold text-xs sm:text-sm">Lần:</span>
                         <button
                           aria-label={`Giảm số lần của ${ex.name}`}
@@ -182,7 +182,7 @@ export default function ExerciseChecklist({
                               return updated;
                             });
                           }}
-                          className="w-8 sm:w-12 bg-transparent text-primary font-black text-center focus:outline-none text-base"
+                          className="w-8 sm:w-12 bg-transparent text-primary font-bold text-center focus:outline-none text-base"
                         />
                         <button
                           aria-label={`Tăng số lần của ${ex.name}`}
@@ -215,7 +215,7 @@ export default function ExerciseChecklist({
 
                   {/* Warmup or technique notes */}
                   {(ex.warmupNotes || ex.notes) && (
-                    <div className="text-sm text-slate-300 bg-inset p-3 rounded-xl border border-slate-800/80 space-y-1">
+                    <div className="text-sm text-slate-300 bg-inset p-3 rounded-xl border border-border space-y-1">
                       {ex.warmupNotes && (
                         <p className="text-warning font-semibold flex items-start gap-1.5"><Flame className="size-4 mt-0.5 shrink-0" aria-hidden="true" /> Khởi động: {ex.warmupNotes}</p>
                       )}
@@ -226,12 +226,12 @@ export default function ExerciseChecklist({
                   )}
 
                   {/* ═══ SET BREAKDOWN LIST ═══ */}
-                  <div className="w-full mt-2 pt-2 border-t border-slate-800/80 space-y-1">
+                  <div className="w-full mt-2 pt-2 border-t border-border space-y-1">
                     <button
                       type="button"
                       aria-expanded={!!openSets[ex.id]}
                       onClick={() => setOpenSets(prev => ({ ...prev, [ex.id]: !prev[ex.id] }))}
-                      className="w-full min-h-11 flex items-center justify-between gap-2 text-xs sm:text-sm font-bold text-slate-400 normal-case sm:uppercase tracking-wide sm:tracking-wider cursor-pointer"
+                      className="w-full min-h-11 flex items-center justify-between gap-2 text-xs sm:text-sm font-bold text-slate-400 cursor-pointer"
                     >
                       <span className="text-primary inline-flex items-center gap-1.5">
                         <ChevronDown className={`size-4 transition-transform ${openSets[ex.id] ? 'rotate-180' : ''}`} aria-hidden="true" />
@@ -257,7 +257,7 @@ export default function ExerciseChecklist({
                             }`}
                           >
                             {/* Set name */}
-                            <div className="flex items-center gap-2 font-extrabold min-w-0">
+                            <div className="flex items-center gap-2 font-bold min-w-0">
                               <span className={`min-w-8 h-8 px-1 rounded-lg flex items-center justify-center text-sm shrink-0 font-display font-bold ${
                                 isSetDone ? 'bg-success text-slate-950' : 'bg-surface-elevated text-primary border border-primary/30'
                               }`}>
@@ -288,7 +288,7 @@ export default function ExerciseChecklist({
                                 }))}
                                 onFocus={(e) => { weightOnFocus.current = e.currentTarget.value; }}
                                 onBlur={(e) => { if (e.currentTarget.value !== weightOnFocus.current) persistSetWeights(); }}
-                                className="w-20 h-11 bg-inset border border-slate-700 rounded-xl px-2 text-base text-center font-bold text-foreground focus:outline-none focus:border-primary disabled:opacity-40"
+                                className="w-20 h-11 bg-inset border border-border rounded-xl px-2 text-base text-center font-bold text-foreground focus:outline-none focus:border-primary disabled:opacity-40"
                               />
 
                               {/* Set Checkbox Button */}
@@ -297,7 +297,7 @@ export default function ExerciseChecklist({
                                 onClick={() => toggleCompleteSet(ex.id, setIdx, ex.sets, ex.name)}
                                 disabled={!isWorkoutSaved}
                                 title={!isWorkoutSaved ? 'Vui lòng nhấn LƯU ở trên để bắt đầu tập' : `Đánh dấu hoàn thành Hiệp ${setIdx + 1}`}
-                                className={`min-h-11 min-w-24 px-3 rounded-xl border text-sm font-black transition-all flex items-center justify-center gap-2 shadow-sm active:scale-95 ${
+                                className={`min-h-11 min-w-24 px-3 rounded-xl border text-sm font-bold transition-all flex items-center justify-center gap-2 active:scale-95 ${
                                   isSetDone
                                     ? 'bg-success border-success text-slate-950 shadow-success/20 cursor-pointer'
                                     : isWorkoutSaved
@@ -348,7 +348,7 @@ export default function ExerciseChecklist({
             </div>
           ))
         ) : (
-          <p className="text-sm text-slate-400 italic py-4 border-t border-slate-800/80">Chưa có bài tập nào được chọn.</p>
+          <p className="text-sm text-slate-400 italic py-4 border-t border-border">Chưa có bài tập nào được chọn.</p>
         )}
       </div>
 
@@ -357,7 +357,7 @@ export default function ExerciseChecklist({
         <div
           role="timer"
           aria-label="Đồng hồ nghỉ"
-          className="fixed inset-x-3 bottom-20 z-40 mx-auto flex max-w-xl items-center gap-3 rounded-3xl border border-primary/50 bg-popover p-3 shadow-2xl shadow-black/40 animate-[toast-in_.2s_ease-out] sm:p-4 md:bottom-6 md:left-auto md:right-6 md:mx-0 md:w-[440px]"
+          className="fixed inset-x-3 bottom-20 z-40 mx-auto flex max-w-xl items-center gap-3 rounded-2xl border border-primary/50 bg-popover p-3 shadow-2xl shadow-black/40 animate-[toast-in_.2s_ease-out] sm:p-4 md:bottom-6 md:left-auto md:right-6 md:mx-0 md:w-[440px]"
         >
           <ProgressRing value={restTimerSeconds} max={restTimerTotal || REST_DURATION} size={72} stroke={7} colorClass={timerTone}>
             <span className={`font-display text-2xl font-bold leading-none tabular-nums ${timerTone} ${restTimerSeconds <= 10 && !restTimerPaused ? 'animate-pulse' : ''}`}>
@@ -365,7 +365,7 @@ export default function ExerciseChecklist({
             </span>
           </ProgressRing>
           <div className="min-w-0 flex-1">
-            <p className="text-sm font-extrabold text-slate-300 uppercase tracking-wider">Nghỉ giữa set/bài:</p>
+            <p className="eyebrow">Nghỉ giữa set/bài:</p>
             <p className="truncate text-sm font-semibold text-foreground">{timerExercise.name}</p>
             <p className="text-xs text-slate-400 font-semibold">
               {restTimerPaused ? 'Tạm dừng đếm ngược' : restTimerSeconds <= 0 ? 'Hết giờ nghỉ!' : 'Nghỉ giữa các set/bài...'}
@@ -374,9 +374,9 @@ export default function ExerciseChecklist({
           <div className="flex shrink-0 flex-col gap-2 sm:flex-row">
             <button
               onClick={toggleRestTimerPause}
-              className={`min-h-11 px-3 rounded-xl text-sm font-extrabold transition-all active:scale-95 inline-flex items-center justify-center gap-1.5 cursor-pointer ${
+              className={`min-h-11 px-3 rounded-xl text-sm font-bold transition-all active:scale-95 inline-flex items-center justify-center gap-1.5 cursor-pointer ${
                 restTimerPaused
-                  ? 'bg-primary text-primary-foreground shadow-md shadow-primary/20'
+                  ? 'bg-primary text-primary-foreground'
                   : 'bg-warning/20 text-warning border border-warning/40 hover:bg-warning/30'
               }`}
             >
@@ -384,7 +384,7 @@ export default function ExerciseChecklist({
             </button>
             <button
               onClick={skipRestTimer}
-              className="min-h-11 px-3 rounded-xl bg-surface-elevated hover:bg-slate-800 text-slate-300 text-sm font-extrabold border border-slate-700 transition-all active:scale-95 inline-flex items-center justify-center gap-1.5 cursor-pointer"
+              className="min-h-11 px-3 rounded-xl bg-surface-elevated hover:bg-slate-800 text-slate-300 text-sm font-bold border border-border transition-all active:scale-95 inline-flex items-center justify-center gap-1.5 cursor-pointer"
             >
               <SkipForward className="size-4" aria-hidden="true" /> Bỏ qua
             </button>

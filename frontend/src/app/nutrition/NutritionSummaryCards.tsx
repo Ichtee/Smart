@@ -1,6 +1,8 @@
 'use client';
 import type { Dispatch, SetStateAction } from 'react';
-import { Search } from 'lucide-react';
+import { Droplets, Minus, Plus, Search } from 'lucide-react';
+import ProgressRing from '@/components/ui/ProgressRing';
+import ProgressBar from '@/components/ui/ProgressBar';
 
 interface NutritionSummaryCardsProps {
   calorieDeficit: number;
@@ -17,6 +19,9 @@ interface NutritionSummaryCardsProps {
   waterGlasses: number;
 }
 
+const iconButton = 'inline-flex size-11 shrink-0 items-center justify-center rounded-xl transition-colors active:scale-95 cursor-pointer';
+
+/** Today's calories (eaten vs target, what is left, the plan against TDEE) and the water tracker. */
 export default function NutritionSummaryCards({
   calorieDeficit,
   caloriesConsumed,
@@ -25,151 +30,99 @@ export default function NutritionSummaryCards({
   setMlPerGlass,
   setShowDetailModal,
   targetCalories,
-  targetWaterGlasses,
   waterGoalMl,
   tdee,
   updateWater,
   waterGlasses,
 }: NutritionSummaryCardsProps) {
-  const waterPercent = targetWaterGlasses > 0 ? Math.min(100, Math.round((waterGlasses / targetWaterGlasses) * 100)) : 0;
+  const over = caloriesRemaining < 0;
+  const waterMl = waterGlasses * mlPerGlass;
   return (
-    <>
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:contents">
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:contents">
 
-        {/* Calorie Circle Card */}
-        <div className="xl:col-span-4 bg-card/90 backdrop-blur-xl border border-slate-800/80 rounded-2xl sm:rounded-3xl p-4 sm:p-5 shadow-2xl flex flex-col items-center justify-between group hover:border-primary/30 transition-all">
-          <div className="flex items-center justify-between w-full mb-3 sm:mb-3">
-            <h2 className="text-primary font-extrabold uppercase tracking-wider text-xs sm:text-xs">Mục tiêu Calo</h2>
-            <button
-              onClick={() => setShowDetailModal(true)}
-              aria-label="Xem chi tiết"
-              className="min-h-11 px-3 bg-inset hover:bg-slate-800 text-primary border border-primary/30 rounded-xl text-xs font-bold transition-all flex items-center gap-1 shadow-sm cursor-pointer"
-            >
-              <Search className="size-3.5" aria-hidden /> <span className="hidden sm:inline">Xem chi tiết</span>
-            </button>
-          </div>
+      <section aria-label="Calo hôm nay" className="flex flex-col gap-4 rounded-2xl border border-border bg-card p-4 sm:p-5 xl:col-span-4">
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="text-lg font-bold">Calo hôm nay</h2>
+          <button
+            onClick={() => setShowDetailModal(true)}
+            aria-label="Xem chi tiết"
+            className="inline-flex min-h-10 items-center gap-1.5 rounded-lg px-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground cursor-pointer"
+          >
+            <Search className="size-4" aria-hidden /> <span className="hidden sm:inline">Chi tiết</span>
+          </button>
+        </div>
 
-          <div className="flex w-full items-center gap-4 sm:flex-col sm:gap-0">
-          <div className="relative size-28 shrink-0 sm:size-40 xl:size-32 flex items-center justify-center">
-            <svg className="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
-              <circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" className="text-slate-800/80" strokeWidth="7" />
-              <circle
-                cx="50" cy="50" r="45" fill="none" stroke="currentColor"
-                className="text-primary drop-shadow-[0_0_12px_var(--glow-strong)] transition-all duration-1000"
-                strokeWidth="7"
-                strokeDasharray="283"
-                strokeDashoffset={targetCalories > 0 ? 283 - (283 * (Math.min(caloriesConsumed, targetCalories) / targetCalories)) : 283}
-                strokeLinecap="round"
-              />
-            </svg>
-            <div className="absolute inset-0 flex flex-col items-center justify-center">
-              <span className="text-xl sm:text-3xl xl:text-2xl font-black text-white drop-shadow-md">{targetCalories}</span>
-              <span className="text-slate-400 text-xs sm:text-xs xl:text-[10px] font-bold uppercase tracking-wider xl:tracking-normal mt-0.5">Kcal / Ngày</span>
-            </div>
-          </div>
-
-          <div className="min-w-0 flex-1 sm:w-full">
-          {/* TDEE and Deficit Info */}
-          <div className="w-full sm:mt-3 bg-inset rounded-xl sm:rounded-2xl p-2.5 sm:p-3.5 border border-slate-800 text-center text-xs sm:text-xs flex items-center justify-center gap-2 sm:gap-3 flex-wrap">
-            <span className="text-slate-400 font-semibold">TDEE: <strong className="text-white font-extrabold">{tdee} kcal</strong></span>
-            <span className="text-slate-700 hidden sm:inline">|</span>
-            {calorieDeficit < 0 ? (
-              <span className="text-destructive font-bold">Thâm hụt {Math.abs(calorieDeficit)} kcal</span>
-            ) : calorieDeficit > 0 ? (
-              <span className="text-primary font-bold">Tăng {calorieDeficit} kcal</span>
-            ) : (
-              <span className="text-slate-400 font-bold">Giữ cân</span>
-            )}
-          </div>
-
-          <div className="w-full mt-3 sm:mt-3 grid grid-cols-2 gap-2 sm:gap-3 text-center">
-            <div className="bg-inset p-2.5 sm:p-2 rounded-xl sm:rounded-2xl border border-slate-800">
-              <div className="text-slate-400 text-xs sm:text-xs font-bold uppercase tracking-wider mb-0.5">Đã nạp</div>
-              <div className="text-sm sm:text-xl font-black text-primary">{caloriesConsumed}</div>
-            </div>
-            <div className="bg-success-soft/30 p-2.5 sm:p-2 rounded-xl sm:rounded-2xl border border-success/20">
-              <div className="text-success text-xs sm:text-xs font-bold uppercase tracking-wider mb-0.5">Còn lại</div>
-              <div className="text-sm sm:text-xl font-black text-success">{caloriesRemaining}</div>
-            </div>
-          </div>
-          </div>
+        <div className="flex items-center gap-4">
+          <ProgressRing value={caloriesConsumed} max={targetCalories} label="Calo đã nạp" size={112} stroke={9} colorClass={over ? 'text-warning' : 'text-primary'}>
+            <span className="font-display text-2xl font-bold leading-none">{caloriesConsumed}</span>
+            <span className="text-xs text-muted-foreground">đã nạp</span>
+          </ProgressRing>
+          <div className="min-w-0">
+            <p className="eyebrow">{over ? 'Vượt mục tiêu' : 'Còn lại'}</p>
+            <p className={`font-display text-4xl font-bold leading-tight ${over ? 'text-warning' : ''}`}>
+              {Math.abs(caloriesRemaining)}<span className="ml-1 text-base font-semibold text-muted-foreground">kcal</span>
+            </p>
+            <p className="text-sm text-muted-foreground">Mục tiêu {targetCalories} kcal</p>
           </div>
         </div>
 
-        {/* Water Tracker Card */}
-        <div className="xl:col-span-3 bg-card/90 backdrop-blur-xl border border-slate-800/80 rounded-2xl sm:rounded-3xl p-4 sm:p-5 shadow-2xl flex flex-col items-center justify-between group hover:border-primary/30 transition-all">
-          <h2 className="text-primary font-extrabold uppercase tracking-wider text-xs sm:text-xs mb-3 sm:mb-3">Lượng nước</h2>
+        <p className="mt-auto flex flex-wrap items-center gap-x-2 gap-y-1 rounded-xl bg-inset px-3 py-2.5 text-sm text-muted-foreground">
+          <span>TDEE <strong className="font-semibold text-foreground">{tdee} kcal</strong></span>
+          <span aria-hidden="true">·</span>
+          {calorieDeficit < 0 ? (
+            <span className="font-semibold text-foreground">Thâm hụt {Math.abs(calorieDeficit)} kcal</span>
+          ) : calorieDeficit > 0 ? (
+            <span className="font-semibold text-foreground">Tăng {calorieDeficit} kcal</span>
+          ) : (
+            <span className="font-semibold text-foreground">Giữ cân</span>
+          )}
+        </p>
+      </section>
 
-          <div className="w-full sm:hidden">
-            <div className="mb-1.5 flex items-baseline justify-between">
-              <span className="text-lg font-black text-white">{waterGlasses * mlPerGlass} ml</span>
-              <span className="text-xs font-bold text-slate-400">/ {waterGoalMl} ml</span>
-            </div>
-            <div role="progressbar" aria-label="Tiến độ uống nước" aria-valuemin={0} aria-valuemax={100} aria-valuenow={waterPercent} className="h-2.5 w-full overflow-hidden rounded-full bg-inset">
-              <div className="h-full rounded-full bg-primary transition-all duration-500" style={{ width: `${waterPercent}%` }} />
-            </div>
-          </div>
-
-          <div className="relative hidden size-40 xl:size-32 items-center justify-center sm:flex">
-            <svg className="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
-              <circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" className="text-slate-800/80" strokeWidth="7" />
-              <circle
-                cx="50" cy="50" r="45" fill="none" stroke="currentColor"
-                className="text-primary drop-shadow-[0_0_12px_var(--glow-strong)] transition-all duration-1000"
-                strokeWidth="7"
-                strokeDasharray="283"
-                strokeDashoffset={targetWaterGlasses > 0 ? 283 - (283 * (Math.min(waterGlasses, targetWaterGlasses) / targetWaterGlasses)) : 283}
-                strokeLinecap="round"
-              />
-            </svg>
-            <div className="absolute inset-0 flex flex-col items-center justify-center">
-              <span className="text-xl sm:text-3xl xl:text-2xl font-black text-white drop-shadow-md">{waterGlasses * mlPerGlass}</span>
-              <span className="text-slate-400 text-xs sm:text-xs xl:text-[10px] font-bold uppercase tracking-wider xl:tracking-normal mt-0.5">ml / {waterGoalMl} ml</span>
-            </div>
-          </div>
-
-          <div className="flex flex-col items-center w-full mt-4 sm:mt-3 space-y-2 sm:space-y-2">
-            <div className="flex w-full items-center justify-center gap-3 sm:w-auto sm:gap-4 xl:gap-2">
-              <button
-                onClick={() => updateWater(-1)}
-                aria-label="Giảm một cốc nước"
-                className="size-11 sm:size-10 rounded-xl sm:rounded-2xl bg-inset border border-slate-800 flex items-center justify-center text-lg sm:text-2xl font-black hover:bg-surface-elevated transition-colors text-slate-300 active:scale-95 cursor-pointer"
-              >-</button>
-
-              <div className="flex flex-1 flex-col items-center sm:flex-none">
-                <div className="text-lg sm:text-2xl font-black text-white">{waterGlasses} <span className="text-xs sm:text-sm font-semibold text-slate-400">cốc</span></div>
-                <div className="flex items-center gap-1 bg-inset px-2 sm:px-3 py-0.5 sm:py-1 rounded-xl border border-slate-800 mt-1">
-                  <input
-                    type="number"
-                    value={mlPerGlass}
-                    min={50}
-                    max={1000}
-                    inputMode="numeric"
-                    onChange={(e) => {
-                      const val = Number(e.target.value);
-                      if (val >= 0 && val <= 1000) setMlPerGlass(val || 0);
-                    }}
-                    onBlur={() => {
-                      if (mlPerGlass < 50) setMlPerGlass(50);
-                      if (mlPerGlass > 1000) setMlPerGlass(1000);
-                    }}
-                    onKeyDown={(e) => { if (['e', 'E', '-', '+'].includes(e.key)) e.preventDefault(); }}
-                    className="w-12 sm:w-14 bg-transparent text-primary font-black text-center text-xs sm:text-xs focus:outline-none"
-                  />
-                  <span className="text-xs sm:text-xs text-slate-400 font-bold">ml/cốc</span>
-                </div>
-              </div>
-
-              <button
-                onClick={() => updateWater(1)}
-                aria-label="Thêm một cốc nước"
-                className="size-11 sm:size-10 rounded-xl sm:rounded-2xl bg-primary text-slate-950 font-black flex items-center justify-center text-lg sm:text-2xl hover:bg-primary transition-colors shadow-lg shadow-primary/20 active:scale-95 cursor-pointer"
-              >+</button>
-            </div>
-          </div>
+      <section aria-label="Nước uống" className="flex flex-col gap-4 rounded-2xl border border-border bg-card p-4 sm:p-5 xl:col-span-3">
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="flex items-center gap-2 text-lg font-bold"><Droplets className="size-5 text-fat" aria-hidden="true" />Nước uống</h2>
+          <span className="text-sm text-muted-foreground">{waterGlasses} cốc</span>
         </div>
 
-      </div>
-    </>
+        <div>
+          <p className="font-display text-4xl font-bold leading-tight">
+            {waterMl}<span className="ml-1 text-base font-semibold text-muted-foreground">/ {waterGoalMl} ml</span>
+          </p>
+          <ProgressBar value={waterMl} max={waterGoalMl} label="Tiến độ uống nước" colorClass="bg-fat" className="mt-2" />
+        </div>
+
+        <div className="mt-auto flex items-center gap-2">
+          <button onClick={() => updateWater(-1)} aria-label="Giảm một cốc nước" className={`${iconButton} bg-secondary text-foreground hover:bg-muted`}>
+            <Minus className="size-5" aria-hidden="true" />
+          </button>
+          <label className="flex min-h-11 flex-1 items-center justify-center gap-1 rounded-xl bg-inset px-3 text-sm text-muted-foreground">
+            <span className="sr-only">Dung tích một cốc (ml)</span>
+            <input
+              type="number"
+              value={mlPerGlass}
+              min={50}
+              max={1000}
+              inputMode="numeric"
+              onChange={(e) => {
+                const val = Number(e.target.value);
+                if (val >= 0 && val <= 1000) setMlPerGlass(val || 0);
+              }}
+              onBlur={() => {
+                if (mlPerGlass < 50) setMlPerGlass(50);
+                if (mlPerGlass > 1000) setMlPerGlass(1000);
+              }}
+              onKeyDown={(e) => { if (['e', 'E', '-', '+'].includes(e.key)) e.preventDefault(); }}
+              className="w-14 bg-transparent text-center font-semibold text-foreground focus:outline-none"
+            />
+            ml/cốc
+          </label>
+          <button onClick={() => updateWater(1)} aria-label="Thêm một cốc nước" className={`${iconButton} bg-fat/15 text-fat hover:bg-fat/25`}>
+            <Plus className="size-5" aria-hidden="true" />
+          </button>
+        </div>
+      </section>
+
+    </div>
   );
 }

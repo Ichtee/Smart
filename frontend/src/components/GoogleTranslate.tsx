@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useState, useRef } from 'react';
+import { ChevronDown, Globe, Search } from 'lucide-react';
 
 interface Language {
   code: string;
@@ -164,30 +165,30 @@ export default function GoogleTranslate() {
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        title={selectedLang.name} className="flex items-center gap-2 bg-card border border-slate-800 hover:border-primary/50 rounded-xl px-3 py-1.5 shadow-sm text-xs font-bold text-primary transition-all"
+        title={selectedLang.name} aria-label={`Ngôn ngữ: ${selectedLang.name}`}
+        aria-expanded={isOpen}
+        className="flex min-h-10 items-center gap-1.5 rounded-xl px-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground cursor-pointer"
       >
-        <span className="text-sm">🌐</span>
-        <span>{selectedLang.flag}<span className="hidden sm:inline"> {selectedLang.name}</span></span>
-        <span className="text-xs text-slate-400">▼</span>
+        <Globe className="size-4" aria-hidden />
+        <span className="uppercase">{selectedLang.flag}<span className="hidden normal-case sm:inline"> {selectedLang.name}</span></span>
+        <ChevronDown className="size-3.5" aria-hidden />
       </button>
 
       {/* Searchable Dropdown Modal Overlay */}
       {isOpen && (
-        <div className="absolute right-0 mt-2 w-64 bg-card/95 backdrop-blur-xl border border-primary/30 rounded-2xl shadow-2xl z-50 overflow-hidden animate-in fade-in duration-150">
+        <div className="absolute right-0 mt-2 w-64 bg-popover border border-border rounded-2xl shadow-2xl z-50 overflow-hidden animate-in fade-in duration-150">
           
           {/* Search Bar Input Header */}
-          <div className="p-2.5 border-b border-slate-800 bg-inset">
+          <div className="p-2.5 border-b border-border bg-inset">
             <div className="relative">
-              <span className="absolute inset-y-0 left-3 flex items-center text-xs text-slate-400">
-                🔍
-              </span>
+              <Search className="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" aria-hidden />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Tìm kiếm ngôn ngữ..."
                 autoFocus
-                className="w-full bg-surface-elevated text-xs text-white placeholder-slate-400 pl-8 pr-3 py-2 rounded-xl border border-slate-700 focus:outline-none focus:border-primary font-medium"
+                className="w-full bg-surface-elevated text-xs text-white placeholder-slate-400 pl-8 pr-3 py-2 rounded-xl border border-border focus:outline-none focus:border-primary font-medium"
               />
             </div>
           </div>
@@ -203,7 +204,7 @@ export default function GoogleTranslate() {
                     onClick={() => handleSelectLanguage(lang)}
                     className={`w-full text-left px-3 py-2 rounded-xl text-xs font-semibold flex items-center justify-between transition-colors ${
                       isSelected
-                        ? 'bg-primary text-slate-950 font-extrabold'
+                        ? 'bg-primary text-slate-950 font-bold'
                         : 'text-slate-200 hover:bg-surface-elevated hover:text-primary'
                     }`}
                   >
@@ -211,7 +212,7 @@ export default function GoogleTranslate() {
                       <span className="text-sm">{lang.flag}</span>
                       <span>{lang.name}</span>
                     </span>
-                    <span className={`text-xs ${isSelected ? 'text-slate-950 font-black' : 'text-slate-400'}`}>
+                    <span className={`text-xs ${isSelected ? 'text-slate-950 font-bold' : 'text-slate-400'}`}>
                       {lang.native}
                     </span>
                   </button>

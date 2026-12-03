@@ -24,7 +24,7 @@ export default function TodayPlanCard({ plan, day, canApply, onApply, defaultOpe
   const meals = MEAL_CATEGORIES.filter(meal => (day.meals[meal] ?? []).length > 0);
 
   return (
-    <section className="bg-card/90 border border-slate-800/80 rounded-2xl sm:rounded-3xl px-4 py-2 sm:px-5 shadow-2xl space-y-3">
+    <section className="bg-card border border-border rounded-2xl px-4 py-2 sm:px-5 space-y-3">
       <div className="flex items-center gap-2">
         <button
           type="button"
@@ -50,7 +50,7 @@ export default function TodayPlanCard({ plan, day, canApply, onApply, defaultOpe
           aria-label="Thêm cả ngày vào nhật ký"
           disabled={!canApply}
           onClick={() => onApply()}
-          className="inline-flex min-h-11 shrink-0 items-center gap-1 whitespace-nowrap rounded-xl bg-primary px-2.5 text-xs font-black text-primary-foreground disabled:opacity-50 cursor-pointer disabled:cursor-not-allowed"
+          className="inline-flex min-h-11 shrink-0 items-center gap-1 whitespace-nowrap rounded-xl bg-primary px-2.5 text-xs font-bold text-primary-foreground disabled:opacity-50 cursor-pointer disabled:cursor-not-allowed"
         >
           <Plus className="size-4" aria-hidden /> Thêm cả ngày
         </button>
@@ -59,9 +59,9 @@ export default function TodayPlanCard({ plan, day, canApply, onApply, defaultOpe
       {open && (
         <ul className="space-y-2 pb-2">
           {meals.map(meal => (
-            <li key={meal} className="flex items-center justify-between gap-3 rounded-xl border border-slate-800/60 bg-inset px-3 py-2">
+            <li key={meal} className="flex items-center justify-between gap-3 rounded-xl border border-border bg-inset px-3 py-2">
               <div className="min-w-0">
-                <p className="text-xs font-bold uppercase tracking-wider text-primary">{meal}</p>
+                <p className="eyebrow">{meal}</p>
                 <ul className="text-xs text-slate-300">
                   {day.meals[meal].map(item => (
                     <li key={item.id} className="break-words">

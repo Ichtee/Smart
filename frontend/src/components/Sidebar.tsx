@@ -5,7 +5,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { LogoMark } from './smart/logo';
 import ThemeToggle from './ThemeToggle';
 import ThemeColorPicker from './ThemeColorPicker';
-import { Palette, LayoutGrid, Sparkles, Music, Scale, User, LogOut, Menu, X, type LucideIcon } from 'lucide-react';
+import { Palette, LayoutGrid, Sparkles, Music, User, LogOut, Menu, X, type LucideIcon } from 'lucide-react';
 import { SECTIONS, sectionOf, type SectionId } from './sections';
 import { API_URL } from '@/utils/api';
 import { clearApiCache, useProfile } from '@/hooks/useApi';
@@ -17,7 +17,7 @@ const sectionItem = (section: SectionId): NavItem => ({ label: SECTIONS[section]
 const GROUPS: { title: string | null; items: NavItem[] }[] = [
   { title: null, items: [{ label: 'Tổng quan', href: '/dashboard', icon: LayoutGrid }, { label: 'Trợ lý AI', href: '/coach', icon: Sparkles }] },
   { title: 'Tập luyện', items: [sectionItem('training'), { label: 'Thư viện nhạc', href: '/music', icon: Music }] },
-  { title: 'Sức khỏe', items: [sectionItem('nutrition'), { label: 'Cơ thể', href: '/body', icon: Scale }] },
+  { title: 'Sức khỏe', items: [sectionItem('nutrition'), sectionItem('body')] },
 ];
 // the profile sits in the account card at the bottom of the desktop sidebar
 const PROFILE_ITEM: NavItem = { label: 'Hồ sơ', href: '/profile', icon: User };
@@ -73,8 +73,8 @@ export default function Sidebar() {
       <div className="hidden md:block w-60 shrink-0 h-screen" />
 
       {/* Desktop Left Vertical Sidebar (Fixed to Viewport) */}
-      <aside className="hidden md:flex flex-col w-60 border-r border-border bg-card/60 backdrop-blur-2xl px-4 py-5 fixed top-0 bottom-0 left-0 h-screen z-40 select-none overflow-y-auto">
-        <div className="flex items-center gap-2.5 px-3 pb-5 mb-4 border-b border-border">
+      <aside className="hidden md:flex flex-col w-60 border-r border-border bg-background px-4 py-5 fixed top-0 bottom-0 left-0 h-screen z-40 select-none overflow-y-auto">
+        <div className="flex items-center gap-2.5 px-3 pb-5 mb-4">
           <ThemeColorPicker className="rounded-xl"><LogoMark size="lg" /></ThemeColorPicker>
           <Link href="/dashboard" className="text-2xl font-semibold tracking-tight text-foreground">Smart</Link>
         </div>
@@ -83,7 +83,7 @@ export default function Sidebar() {
           {GROUPS.map((group, gi) => (
             <div key={gi}>
               {group.title && (
-                <p className="px-3 mb-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground/70">{group.title}</p>
+                <p className="px-3 mb-2 text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground/70">{group.title}</p>
               )}
               <div className="space-y-0.5">
                 {group.items.map((item) => {
@@ -96,11 +96,11 @@ export default function Sidebar() {
                       aria-current={isActive ? 'page' : undefined}
                       className={`relative flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-colors duration-150 cursor-pointer ${
                         isActive
-                          ? 'bg-primary/10 text-primary before:absolute before:-left-4 before:top-2 before:bottom-2 before:w-1 before:rounded-r-full before:bg-primary'
+                          ? 'bg-surface-elevated text-foreground before:absolute before:-left-4 before:top-2 before:bottom-2 before:w-1 before:rounded-r-full before:bg-primary'
                           : 'text-muted-foreground hover:text-foreground hover:bg-surface-elevated'
                       }`}
                     >
-                      <Icon className="size-[18px] shrink-0" strokeWidth={isActive ? 2.25 : 2} />
+                      <Icon className={`size-[18px] shrink-0 ${isActive ? 'text-primary' : ''}`} strokeWidth={isActive ? 2.25 : 2} />
                       <span>{item.label}</span>
                     </Link>
                   );
@@ -138,7 +138,7 @@ export default function Sidebar() {
       </aside>
 
       {/* Mobile: bottom bar with the 4 main pages + "Thêm" */}
-      <nav aria-label="Điều hướng nhanh" className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-card/95 backdrop-blur-xl border-t border-border px-2 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] flex items-stretch justify-around">
+      <nav aria-label="Điều hướng nhanh" className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-card backdrop-blur-xl border-t border-border px-2 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] flex items-stretch justify-around">
         {MOBILE_ITEMS.map((item) => {
           const isActive = isActiveItem(item);
           const Icon = item.icon;

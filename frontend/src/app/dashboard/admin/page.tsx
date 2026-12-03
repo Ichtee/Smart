@@ -36,38 +36,38 @@ export default function AdminDashboard() {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Stats Card: Users */}
-          <div className="bg-card/90 backdrop-blur-xl border border-slate-800/80 rounded-3xl p-6 shadow-2xl relative overflow-hidden group">
+          <div className="bg-card border border-border rounded-2xl p-6 relative overflow-hidden group">
             <div className="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-full blur-3xl -mr-10 -mt-10 transition-transform group-hover:scale-150 duration-500" />
             <div className="relative z-10 flex items-center justify-between">
               <div>
-                <p className="text-slate-400 font-bold text-xs uppercase tracking-wider mb-1">Tổng người dùng</p>
-                <h3 className="text-5xl font-black text-white">{stats.users}</h3>
+                <p className="eyebrow mb-1">Tổng người dùng</p>
+                <h3 className="text-5xl font-bold text-white">{stats.users}</h3>
               </div>
               <div className="w-16 h-16 rounded-2xl bg-primary/20 text-primary flex items-center justify-center text-3xl border border-primary/30">
                 <Users className="size-8" aria-hidden />
               </div>
             </div>
-            <div className="mt-6 pt-4 border-t border-slate-800">
-              <button onClick={() => router.push('/dashboard/admin/users')} className="text-primary text-xs font-bold hover:text-primary transition-colors uppercase tracking-wider">
+            <div className="mt-6 pt-4 border-t border-border">
+              <button onClick={() => router.push('/dashboard/admin/users')} className="eyebrow hover:text-primary transition-colors">
                 Xem chi tiết →
               </button>
             </div>
           </div>
 
           {/* Stats Card: Exercises */}
-          <div className="bg-card/90 backdrop-blur-xl border border-slate-800/80 rounded-3xl p-6 shadow-2xl relative overflow-hidden group">
+          <div className="bg-card border border-border rounded-2xl p-6 relative overflow-hidden group">
             <div className="absolute top-0 right-0 w-32 h-32 bg-success/10 rounded-full blur-3xl -mr-10 -mt-10 transition-transform group-hover:scale-150 duration-500" />
             <div className="relative z-10 flex items-center justify-between">
               <div>
-                <p className="text-slate-400 font-bold text-xs uppercase tracking-wider mb-1">Thư viện bài tập</p>
-                <h3 className="text-5xl font-black text-white">{stats.exercises}</h3>
+                <p className="eyebrow mb-1">Thư viện bài tập</p>
+                <h3 className="text-5xl font-bold text-white">{stats.exercises}</h3>
               </div>
               <div className="w-16 h-16 rounded-2xl bg-success/20 text-success flex items-center justify-center text-3xl border border-success/30">
                 <Dumbbell className="size-8" aria-hidden />
               </div>
             </div>
-            <div className="mt-6 pt-4 border-t border-slate-800">
-              <button onClick={() => router.push('/dashboard/admin/exercises')} className="text-success text-xs font-bold hover:text-success transition-colors uppercase tracking-wider">
+            <div className="mt-6 pt-4 border-t border-border">
+              <button onClick={() => router.push('/dashboard/admin/exercises')} className="eyebrow text-success hover:text-success transition-colors">
                 Xem chi tiết →
               </button>
             </div>

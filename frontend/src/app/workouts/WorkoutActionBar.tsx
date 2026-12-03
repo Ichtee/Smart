@@ -1,5 +1,5 @@
 'use client';
-import { CalendarDays } from 'lucide-react';
+import { Lock, Pencil, Play, RotateCcw } from 'lucide-react';
 import type { RoutineDay } from '@/types/domain';
 
 interface WorkoutActionBarProps {
@@ -10,6 +10,9 @@ interface WorkoutActionBarProps {
   isWorkoutSaved: boolean;
 }
 
+const secondary = 'inline-flex min-h-10 items-center justify-center gap-1.5 rounded-lg px-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground cursor-pointer';
+
+/** The day's title, and the one action that matters now: lock the plan in, or unlock it to edit. */
 export default function WorkoutActionBar({
   currentTabWorkout,
   handleResetToTemplate,
@@ -18,48 +21,37 @@ export default function WorkoutActionBar({
   isWorkoutSaved,
 }: WorkoutActionBarProps) {
   return (
-    <>
-      <div className="flex items-center justify-between border-b border-slate-800/80 pb-3 sm:pb-4 flex-wrap gap-3">
-        <h2 className="text-base sm:text-lg font-bold text-white flex items-center gap-2">
-          <CalendarDays className="size-5" aria-hidden /> <span className="hidden sm:inline">Danh sách bài tập - </span>
-          <span className="text-primary">
-            {currentTabWorkout?.day} ({currentTabWorkout?.name})
-          </span>
-        </h2>
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <h2 className="min-w-0 text-lg font-bold">
+        <span className="hidden sm:inline">Bài tập · </span>
+        <span>{currentTabWorkout?.day} ({currentTabWorkout?.name})</span>
+      </h2>
 
-        <div className="flex items-center gap-2 flex-wrap w-full sm:w-auto justify-end">
-          {!isWorkoutSaved && currentTabWorkout?.exercises && currentTabWorkout.exercises.length > 0 && (
-            <button
-              onClick={handleResetToTemplate}
-              title="Khôi phục danh sách bài tập về lịch gốc mặc định"
-              className="px-3 py-1.5 bg-surface-elevated hover:bg-slate-800 text-slate-300 text-xs font-bold rounded-xl border border-slate-700 transition flex-1 sm:flex-none text-center"
-            >
-              🔄 Khôi phục lịch gốc
-            </button>
-          )}
+      <div className="flex w-full flex-wrap items-center justify-end gap-2 sm:w-auto">
+        {!isWorkoutSaved && currentTabWorkout?.exercises && currentTabWorkout.exercises.length > 0 && (
+          <button onClick={handleResetToTemplate} title="Khôi phục danh sách bài tập về lịch gốc mặc định" className={secondary}>
+            <RotateCcw className="size-4" aria-hidden /> Khôi phục lịch gốc
+          </button>
+        )}
 
-          {isWorkoutSaved ? (
-            <div className="flex items-center gap-2 w-full sm:w-auto justify-between sm:justify-start">
-              <span className="px-3 py-1.5 bg-success-soft/80 border border-success/40 text-success text-xs font-extrabold rounded-xl shadow-md">
-                🔒 ĐÃ CHỐT LỊCH
-              </span>
-              <button
-                onClick={handleUnlockWorkout}
-                className="px-3 py-1.5 bg-surface-elevated hover:bg-slate-800 text-slate-300 text-xs font-bold rounded-xl border border-slate-700 transition"
-              >
-                ✏️ Sửa lại
-              </button>
-            </div>
-          ) : (
-            <button
-              onClick={handleSaveWorkout}
-              className="w-full sm:w-auto px-4 py-2.5 bg-primary hover:bg-primary text-slate-950 text-xs font-black rounded-xl shadow-lg shadow-primary/20 transition active:scale-95 text-center"
-            >
-              💾 LƯU & BẮT ĐẦU TẬP
+        {isWorkoutSaved ? (
+          <>
+            <span className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-success/10 px-3 text-sm font-semibold text-success">
+              <Lock className="size-4" aria-hidden /> Đã chốt lịch
+            </span>
+            <button onClick={handleUnlockWorkout} className={secondary}>
+              <Pencil className="size-4" aria-hidden /> Sửa lại
             </button>
-          )}
-        </div>
+          </>
+        ) : (
+          <button
+            onClick={handleSaveWorkout}
+            className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground transition hover:brightness-110 active:scale-[0.98] cursor-pointer sm:w-auto"
+          >
+            <Play className="size-4 fill-current" aria-hidden /> Lưu & bắt đầu tập
+          </button>
+        )}
       </div>
-    </>
+    </div>
   );
 }

@@ -232,22 +232,23 @@ describe('Dashboard: calendar', () => {
   test('shows the current month with today marked and workout days ticked', async () => {
     const { day } = await setup();
     expect(screen.getByText('tháng 10 năm 2026')).toBeInTheDocument();
-    expect(day(5)).toHaveTextContent('✓'); // trained
-    expect(day(7)).toHaveTextContent('✓'); // today, and trained
-    expect(day(6)).not.toHaveTextContent('✓');
+    expect(day(5)).toHaveTextContent('đã tập'); // trained
+    expect(day(7)).toHaveTextContent('đã tập'); // today, and trained
+    expect(day(6)).not.toHaveTextContent('đã tập');
   });
 
-  test('today is marked with the target icon when it has not been trained yet', async () => {
+  test('today is marked as the current date even when it has not been trained yet', async () => {
     handlers['GET /api/workouts/streak'] = () => json({ streakDates: [], current: 0, longest: 0, total: 0 });
     const { day } = await setup();
-    expect(day(7)).toHaveTextContent('🎯');
+    expect(day(7)).toHaveAttribute('aria-current', 'date');
+    expect(day(6)).not.toHaveAttribute('aria-current');
   });
 
   test('days with logged food show their calories, and a photo marker when there is a picture', async () => {
     const { day } = await setup();
     await waitFor(() => expect(day(5)).toHaveTextContent('450 kcal'));
-    expect(day(5)).toHaveTextContent('📷');
-    expect(day(6)).toHaveTextContent('-');
+    expect(day(5)).toHaveTextContent('có ảnh');
+    expect(day(6)).not.toHaveTextContent('kcal');
   });
 
   test('on a phone a day with food shows a dot and the kcal text waits for wider screens', async () => {
@@ -310,9 +311,9 @@ describe('Dashboard: day detail', () => {
     await user.click(day(5));
 
     expect(await screen.findByText(/Chi tiết nhật ký ngày/)).toHaveTextContent('2026-10-05');
-    expect(screen.getByText('✓ Đã hoàn thành buổi tập')).toBeInTheDocument();
-    expect(text()).toContain('Lịch tập (Routine) Push Pull Legs');
-    expect(text()).toContain('Buổi tập (Day) Thứ 2: Push');
+    expect(screen.getByText('Đã hoàn thành buổi tập')).toBeInTheDocument();
+    expect(text()).toContain('Lịch tập Push Pull Legs');
+    expect(text()).toContain('Buổi tập Thứ 2: Push');
 
     // only COMPLETED exercises are listed
     expect(screen.getByText('1. Bench Press')).toBeInTheDocument();
@@ -322,10 +323,10 @@ describe('Dashboard: day detail', () => {
     await waitFor(() => expect(screen.getByText('Phở bò')).toBeInTheDocument());
     expect(calls('GET', '/api/nutrition').some(u => u.searchParams.get('date') === '2026-10-05')).toBe(true);
     expect(screen.getByText('Ức gà')).toBeInTheDocument();
-    expect(text()).toContain('🍳 Bữa Sáng450 kcal');
-    expect(text()).toContain('🥩 Bữa Tối420 kcal'); // 220 + 200
+    expect(text()).toContain('Bữa Sáng450 kcal');
+    expect(text()).toContain('Bữa Tối420 kcal'); // 220 + 200
     expect(text()).toContain('Nước uống: 1000 ml (4 ly)');
-    expect(screen.queryByText(/🍱 Bữa Trưa/)).not.toBeInTheDocument(); // empty categories are hidden
+    expect(screen.queryByText('Bữa Trưa')).not.toBeInTheDocument(); // empty categories are hidden
   });
 
   test('a day without data says so instead of showing an empty box', async () => {

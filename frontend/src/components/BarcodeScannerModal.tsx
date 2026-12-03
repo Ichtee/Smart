@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState, useRef } from 'react';
 import { Html5Qrcode } from 'html5-qrcode';
+import { Lightbulb, ScanBarcode, X } from 'lucide-react';
 import { parseOffNutriments } from '@/utils/openFoodFacts';
 
 interface BarcodeScannerModalProps {
@@ -171,27 +172,28 @@ export default function BarcodeScannerModal({
       />
 
       {/* Modal Container */}
-      <div className="relative w-full max-w-md bg-card border border-primary/30 rounded-3xl p-6 shadow-2xl z-10 text-white space-y-5 animate-in fade-in zoom-in duration-200">
+      <div className="relative w-full max-w-md bg-card border border-border rounded-2xl p-6 z-10 text-foreground space-y-5 animate-in fade-in zoom-in duration-200">
         
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+        <div className="flex items-center justify-between border-b border-border pb-3">
           <div className="flex items-center space-x-2">
-            <span className="text-xl">📷</span>
-            <h3 className="text-base font-bold text-white uppercase tracking-wider">Quét Mã Vạch Thực Phẩm</h3>
+            <ScanBarcode className="size-5 text-muted-foreground" aria-hidden />
+            <h3 className="text-lg font-bold text-foreground">Quét mã vạch thực phẩm</h3>
           </div>
           <button
             onClick={async () => {
               await stopScannerIfRunning();
               onClose();
             }}
-            className="text-slate-400 hover:text-white p-1 rounded-lg transition"
+            aria-label="Đóng"
+            className="inline-flex size-10 items-center justify-center rounded-lg text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors cursor-pointer"
           >
-            ✕
+            <X className="size-5" aria-hidden />
           </button>
         </div>
 
         {/* Camera Scanner Box */}
-        <div className="relative bg-black rounded-2xl overflow-hidden border border-slate-800 min-h-[220px] flex items-center justify-center">
+        <div className="relative bg-black rounded-2xl overflow-hidden border border-border min-h-[220px] flex items-center justify-center">
           <div id="barcode-reader-div" className="w-full h-full" />
 
           {loading && (
@@ -209,8 +211,8 @@ export default function BarcodeScannerModal({
         </div>
 
         {/* Instructions */}
-        <p className="text-xs text-slate-400 text-center">
-          💡 Đưa mã vạch của sản phẩm (hộp sữa, gói mì, hũ whey, đồ đóng hộp) vào giữa khung ngắm để tự động nhận diện.
+        <p className="text-sm text-muted-foreground text-center flex items-start justify-center gap-2">
+          <Lightbulb className="size-4 shrink-0 mt-0.5" aria-hidden /> Đưa mã vạch của sản phẩm (hộp sữa, gói mì, hũ whey, đồ đóng hộp) vào giữa khung ngắm để tự động nhận diện.
         </p>
 
         {/* Error message */}
@@ -221,7 +223,7 @@ export default function BarcodeScannerModal({
         )}
 
         {/* Manual Barcode Input Fallback */}
-        <form onSubmit={handleManualSubmit} className="space-y-2 pt-2 border-t border-slate-800">
+        <form onSubmit={handleManualSubmit} className="space-y-2 pt-2 border-t border-border">
           <label className="text-xs font-semibold text-slate-300 block">
             Hoặc nhập mã số mã vạch thủ công:
           </label>
@@ -231,12 +233,12 @@ export default function BarcodeScannerModal({
               placeholder="VD: 8934563123456"
               value={manualBarcode}
               onChange={(e) => setManualBarcode(e.target.value)}
-              className="flex-1 bg-inset border border-slate-700 focus:border-primary rounded-xl px-3 py-2 text-xs text-white outline-none"
+              className="flex-1 bg-inset border border-border focus:border-primary rounded-xl px-3 py-2 text-xs text-white outline-none"
             />
             <button
               type="submit"
               disabled={loading || !manualBarcode.trim()}
-              className="bg-primary hover:bg-primary/80 disabled:opacity-50 text-slate-950 font-bold px-4 py-2 rounded-xl text-xs transition"
+              className="bg-primary hover:bg-primary/80 disabled:opacity-50 text-primary-foreground font-bold px-4 py-2 rounded-xl text-xs transition"
             >
               Tra cứu
             </button>

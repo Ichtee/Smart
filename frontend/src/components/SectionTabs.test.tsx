@@ -43,6 +43,8 @@ describe('sectionOf', () => {
     expect(sectionOf('/workouts')).toBe('training');
     expect(sectionOf('/nutrition')).toBe('nutrition');
     expect(sectionOf('/meal-plans')).toBe('nutrition');
-    expect(sectionOf('/body')).toBeNull();
+    expect(sectionOf('/body')).toBe('body');
+    expect(sectionOf('/body/photos')).toBe('body');
+    expect(sectionOf('/profile')).toBeNull();
   });
 });

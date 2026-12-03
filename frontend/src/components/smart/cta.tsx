@@ -13,11 +13,11 @@ export function CTA() {
   return (
     <section id="cta" className="border-t border-border">
       <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
-        <div className="relative overflow-hidden rounded-3xl border border-border bg-card px-8 py-16 text-center md:px-16 md:py-20">
+        <div className="relative overflow-hidden rounded-2xl border border-border bg-card px-8 py-16 text-center md:px-16 md:py-20">
           <div className="pointer-events-none absolute inset-0 bg-cta-glow" />
 
           <div className="relative">
-            <h2 className="mx-auto max-w-[16ch] text-balance text-3xl font-extrabold tracking-tight text-foreground md:text-5xl">
+            <h2 className="mx-auto max-w-[16ch] text-balance text-3xl font-bold tracking-tight text-foreground md:text-5xl">
               Bắt đầu hành trình của bạn hôm nay
             </h2>
             <p className="mx-auto mt-5 max-w-[44ch] text-balance text-lg text-muted-foreground">

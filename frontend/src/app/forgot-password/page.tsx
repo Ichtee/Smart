@@ -46,7 +46,7 @@ export default function ForgotPassword() {
       {/* Smart Glow */}
       <div className="pointer-events-none absolute inset-0 bg-hero-glow" />
 
-      <div className="bg-card border border-border p-8 md:p-10 rounded-3xl shadow-2xl w-full max-w-md relative z-10">
+      <div className="bg-card border border-border p-8 md:p-10 rounded-2xl w-full max-w-md relative z-10">
 
         <div className="flex flex-col items-center text-center mb-8">
           <Link href="/">
@@ -80,7 +80,7 @@ export default function ForgotPassword() {
 
             <form onSubmit={handleSubmit} className="space-y-5">
               <div>
-                <label htmlFor="forgot-email" className="block text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">
+                <label htmlFor="forgot-email" className="eyebrow block mb-2">
                   Địa chỉ Email
                 </label>
                 <input
@@ -97,7 +97,7 @@ export default function ForgotPassword() {
               <button
                 type="submit"
                 disabled={status === 'loading'}
-                className="group w-full py-3.5 rounded-full bg-primary hover:brightness-110 disabled:opacity-50 text-primary-foreground font-semibold text-sm transition-all shadow-lg glow-primary flex items-center justify-center gap-2 cursor-pointer mt-2"
+                className="group w-full py-3.5 rounded-full bg-primary hover:brightness-110 disabled:opacity-50 text-primary-foreground font-semibold text-sm transition-all glow-primary flex items-center justify-center gap-2 cursor-pointer mt-2"
               >
                 {status === 'loading' ? 'Đang gửi...' : 'Gửi link đặt lại mật khẩu'}
                 {status !== 'loading' && <Send className="size-4 transition-transform group-hover:translate-x-0.5" />}

@@ -275,7 +275,7 @@ export default function Nutrition() {
     <AppShell
       title="Dinh dưỡng"
       section="nutrition"
-      icon={<Salad className="size-6 text-primary" aria-hidden />}
+      icon={<Salad className="size-5 text-muted-foreground" aria-hidden />}
       subtitle="Theo dõi và ghi chép chi tiết lượng Calo và Nước nạp vào cơ thể."
       actions={
         <NutritionDateBar
@@ -288,10 +288,10 @@ export default function Nutrition() {
     >
         {profileError && (
           <div className="bg-destructive/10 border border-destructive/40 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-destructive">
-            <p className="font-extrabold text-white">Không tải được hồ sơ, mục tiêu Calo đang dùng giá trị mặc định.</p>
+            <p className="font-bold text-white">Không tải được hồ sơ, mục tiêu Calo đang dùng giá trị mặc định.</p>
             <button
               onClick={() => { mutateProfile(); }}
-              className="px-4 py-2 bg-primary hover:bg-primary text-slate-950 font-black rounded-xl text-xs transition shrink-0 cursor-pointer"
+              className="px-4 py-2 bg-primary text-primary-foreground font-bold rounded-xl text-xs transition shrink-0 cursor-pointer"
             >
               <RotateCw className="mr-1.5 inline size-3.5 align-[-2px]" aria-hidden />Thử lại
             </button>
@@ -300,10 +300,10 @@ export default function Nutrition() {
 
         {dayLoadError && (
           <div className="bg-destructive/10 border border-destructive/40 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-destructive">
-            <p className="font-extrabold text-white">Không tải được nhật ký ngày {selectedDate}. Chỉnh sửa đã bị khóa để tránh ghi đè dữ liệu.</p>
+            <p className="font-bold text-white">Không tải được nhật ký ngày {selectedDate}. Chỉnh sửa đã bị khóa để tránh ghi đè dữ liệu.</p>
             <button
               onClick={() => { setDayLoadErrorDate(null); setDayRetryTick(t => t + 1); }}
-              className="px-4 py-2 bg-primary hover:bg-primary text-slate-950 font-black rounded-xl text-xs transition shrink-0 cursor-pointer"
+              className="px-4 py-2 bg-primary text-primary-foreground font-bold rounded-xl text-xs transition shrink-0 cursor-pointer"
             >
               <RotateCw className="mr-1.5 inline size-3.5 align-[-2px]" aria-hidden />Thử lại
             </button>
@@ -354,7 +354,7 @@ export default function Nutrition() {
         <button
           type="button"
           onClick={() => setActiveMealCategory(mealForHour(new Date().getHours()))}
-          className="fixed bottom-[calc(5rem+env(safe-area-inset-bottom,0px))] left-4 right-20 z-40 inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-primary text-sm font-black text-primary-foreground shadow-lg shadow-primary/30 cursor-pointer md:hidden"
+          className="fixed bottom-[calc(5rem+env(safe-area-inset-bottom,0px))] left-4 right-20 z-40 inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-primary text-sm font-bold text-primary-foreground cursor-pointer md:hidden"
         >
           <Plus className="size-5" aria-hidden /> Thêm món
         </button>

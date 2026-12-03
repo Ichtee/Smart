@@ -24,9 +24,9 @@ export default function AddTracksModal({ playlist, tracks, onAdd, onClose }: Pro
         aria-label={`Thêm bài vào ${playlist.name}`}
         onClick={e => e.stopPropagation()}
         onKeyDown={e => e.key === 'Escape' && onClose()}
-        className="flex max-h-[80vh] w-full max-w-lg flex-col gap-3 rounded-3xl border border-border bg-card p-5 shadow-2xl"
+        className="flex max-h-[80vh] w-full max-w-lg flex-col gap-3 rounded-2xl border border-border bg-card p-5"
       >
-        <h2 className="text-lg font-black">Thêm bài vào “{playlist.name}”</h2>
+        <h2 className="text-lg font-bold">Thêm bài vào “{playlist.name}”</h2>
         <label className="flex items-center gap-2 rounded-xl border border-border bg-background px-3 py-2">
           <Search className="size-4 text-muted-foreground" aria-hidden />
           <input
@@ -69,7 +69,7 @@ export default function AddTracksModal({ playlist, tracks, onAdd, onClose }: Pro
         </ul>
 
         <div className="flex justify-end">
-          <button type="button" onClick={onClose} className="min-h-11 cursor-pointer rounded-xl bg-primary px-5 text-sm font-black text-primary-foreground">Xong</button>
+          <button type="button" onClick={onClose} className="min-h-11 cursor-pointer rounded-xl bg-primary px-5 text-sm font-bold text-primary-foreground">Xong</button>
         </div>
       </div>
     </div>

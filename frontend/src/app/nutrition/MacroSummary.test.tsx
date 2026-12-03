@@ -17,12 +17,12 @@ describe('MacroSummary', () => {
     expect(screen.getByRole('progressbar', { name: 'Chất béo hôm nay' })).toHaveAttribute('aria-valuenow', '7');
   });
 
-  test('each macro has its own color so the rings are told apart', () => {
-    const { container } = render(<MacroSummary targetCalories={2000} meals={meals([])} />);
-    const arcs = [...container.querySelectorAll('circle')].filter((_, i) => i % 2 === 1).map(c => c.getAttribute('class')!);
-    expect(arcs[0]).toContain('text-protein');
-    expect(arcs[1]).toContain('text-carb');
-    expect(arcs[2]).toContain('text-fat');
+  test('each macro has its own color so the bars are told apart', () => {
+    render(<MacroSummary targetCalories={2000} meals={meals([])} />);
+    const fill = (name: string) => screen.getByRole('progressbar', { name }).firstElementChild!.className;
+    expect(fill('Protein hôm nay')).toContain('bg-protein');
+    expect(fill('Carb hôm nay')).toContain('bg-carb');
+    expect(fill('Chất béo hôm nay')).toContain('bg-fat');
   });
 
   test('an empty day shows zeros, never NaN', () => {

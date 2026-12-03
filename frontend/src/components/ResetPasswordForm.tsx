@@ -69,7 +69,7 @@ export default function ResetPasswordForm({ token: tokenFromUrl = '' }: { token?
   const mismatch = confirm !== '' && confirm !== password;
 
   return (
-    <div className="bg-card border border-border p-8 md:p-10 rounded-3xl shadow-2xl w-full max-w-md relative z-10">
+    <div className="bg-card border border-border p-8 md:p-10 rounded-2xl w-full max-w-md relative z-10">
       <div className="flex flex-col items-center text-center mb-8">
         <Link href="/">
           <Logo size="lg" />
@@ -104,7 +104,7 @@ export default function ResetPasswordForm({ token: tokenFromUrl = '' }: { token?
           <form onSubmit={handleSubmit} className="space-y-5" noValidate>
             {!tokenFromUrl && (
               <div>
-                <label htmlFor="reset-token" className="block text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">
+                <label htmlFor="reset-token" className="eyebrow block mb-2">
                   Mã Token đặt lại mật khẩu
                 </label>
                 <input
@@ -119,7 +119,7 @@ export default function ResetPasswordForm({ token: tokenFromUrl = '' }: { token?
             )}
 
             <div>
-              <label htmlFor="reset-password" className="block text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">
+              <label htmlFor="reset-password" className="eyebrow block mb-2">
                 Mật khẩu mới
               </label>
               <input
@@ -133,7 +133,7 @@ export default function ResetPasswordForm({ token: tokenFromUrl = '' }: { token?
               />
             </div>
             <div>
-              <label htmlFor="reset-confirm" className="block text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">
+              <label htmlFor="reset-confirm" className="eyebrow block mb-2">
                 Xác nhận mật khẩu
               </label>
               <input
@@ -153,7 +153,7 @@ export default function ResetPasswordForm({ token: tokenFromUrl = '' }: { token?
             <button
               type="submit"
               disabled={status === 'loading'}
-              className="group w-full py-3.5 rounded-full bg-primary hover:brightness-110 disabled:opacity-50 text-primary-foreground font-semibold text-sm transition-all shadow-lg glow-primary flex items-center justify-center gap-2 cursor-pointer"
+              className="group w-full py-3.5 rounded-full bg-primary hover:brightness-110 disabled:opacity-50 text-primary-foreground font-semibold text-sm transition-all glow-primary flex items-center justify-center gap-2 cursor-pointer"
             >
               {status === 'loading' ? 'Đang lưu...' : 'Đặt lại mật khẩu'}
               {status !== 'loading' && <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />}

@@ -1,6 +1,6 @@
 'use client';
 import type { Dispatch, SetStateAction } from 'react';
-import { AlertTriangle } from 'lucide-react';
+import { AlertTriangle, Check } from 'lucide-react';
 import { normalizeMuscleId, MUSCLE_NAMES_VI } from './utils';
 import type { RoutineDay } from '@/types/domain';
 import type { ActiveExercise } from './types';
@@ -27,7 +27,7 @@ export default function MuscleTargetsBar({
   return (
     <>
       <div>
-        <p className="text-xs sm:text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2.5">Lọc thư viện bài tập theo nhóm cơ:</p>
+        <p className="eyebrow mb-2">Nhóm cơ hôm nay · chọn để lọc thư viện</p>
         {effectiveTargets.length > 0 && activeRoutineId !== 'none' ? (
           <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 md:flex-wrap md:overflow-visible">
             {effectiveTargets.map((target, index) => {
@@ -41,26 +41,17 @@ export default function MuscleTargetsBar({
                 <button
                   key={`${target.id}-${index}`}
                   onClick={() => setSelectedMuscle(selectedMuscle === normTargetId ? null : normTargetId)}
-                  className={`shrink-0 min-h-11 px-3 sm:px-3.5 text-xs font-bold rounded-xl transition-all border flex items-center gap-1.5 sm:gap-2 ${selectedMuscle === normTargetId
-                      ? 'bg-primary text-slate-950 border-primary shadow-lg shadow-primary/20'
-                      : isExceeded
-                        ? 'bg-destructive-soft/40 text-destructive border-destructive/50 hover:bg-destructive-soft/50'
-                        : isMatched
-                          ? 'bg-success-soft/40 text-success border-success/40 hover:bg-success-soft/50'
-                          : 'bg-surface-elevated text-slate-300 border-slate-800 hover:border-slate-700 hover:text-white'
+                  aria-pressed={selectedMuscle === normTargetId}
+                  className={`relative flex min-h-10 shrink-0 items-center gap-2 rounded-lg px-3 text-sm font-medium transition-colors cursor-pointer ${selectedMuscle === normTargetId
+                      ? 'bg-primary/15 text-foreground ring-1 ring-primary/50'
+                      : 'bg-secondary text-foreground hover:bg-muted'
                     }`}
                 >
                   <span>{MUSCLE_NAMES_VI[normTargetId] || MUSCLE_NAMES_VI[target.id] || target.id}</span>
 
-                  <span className={`text-xs sm:text-xs px-1.5 sm:px-2 py-0.5 rounded-full font-black ${selectedMuscle === normTargetId
-                      ? 'bg-slate-950 text-primary'
-                      : isExceeded
-                        ? 'bg-destructive/30 text-destructive border border-destructive/50'
-                        : isMatched
-                          ? 'bg-success/30 text-success border border-success/40'
-                          : 'bg-inset text-slate-400'
-                    }`}>
-                    {currentCount}/{targetCount} Bài {isExceeded ? <AlertTriangle className="inline size-3 align-[-1px]" aria-label="Vượt mục tiêu" /> : isMatched ? '✓' : ''}
+                  <span className={`inline-flex items-center gap-1 text-xs font-semibold tabular-nums ${isExceeded ? 'text-destructive' : isMatched ? 'text-success' : 'text-muted-foreground'}`}>
+                    {currentCount}/{targetCount} bài
+                    {isExceeded ? <AlertTriangle className="size-3.5" aria-label="Vượt mục tiêu" /> : isMatched ? <><Check className="size-3.5" strokeWidth={3} aria-hidden /><span className="sr-only">đủ</span></> : null}
                   </span>
                 </button>
               );
@@ -68,9 +59,9 @@ export default function MuscleTargetsBar({
           </div>
         ) : (
           sortedSchedule[safeDayIndex]?.name === 'Nghỉ ngơi' ? (
-            <p className="text-success font-bold text-sm">Hôm nay là ngày nghỉ, hãy để cơ thể phục hồi nhé!</p>
+            <p className="text-sm text-muted-foreground">Hôm nay là ngày nghỉ, hãy để cơ thể phục hồi nhé!</p>
           ) : (
-            <p className="text-xs text-slate-400">Hôm nay không có nhóm cơ nào được lên lịch.</p>
+            <p className="text-sm text-muted-foreground">Hôm nay không có nhóm cơ nào được lên lịch.</p>
           )
         )}
       </div>

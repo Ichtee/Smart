@@ -112,18 +112,18 @@ export default function RoutinesPage() {
 
   if (isLoading && !routines) {
     return (
-      <AppShell title="Tập luyện" section="training" icon={<ClipboardList className="size-6 text-primary" aria-hidden />} subtitle="Lịch tập của tôi">
+      <AppShell title="Tập luyện" section="training" icon={<ClipboardList className="size-5 text-muted-foreground" aria-hidden />} subtitle="Lịch tập của tôi">
         <PageSkeleton rows={3} />
       </AppShell>
     );
   }
 
   const input = 'w-full bg-background border border-input rounded-xl px-3 py-2 text-sm text-foreground focus:outline-none focus:border-primary transition-colors';
-  const label = 'block text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-1.5';
+  const label = 'block text-sm font-medium text-muted-foreground mb-1.5';
   const lib = (library ?? []) as LibraryExercise[];
 
   return (
-    <AppShell title="Tập luyện" section="training" icon={<ClipboardList className="size-6 text-primary" aria-hidden />} subtitle="Lịch tập của tôi"
+    <AppShell title="Tập luyện" section="training" icon={<ClipboardList className="size-5 text-muted-foreground" aria-hidden />} subtitle="Lịch tập của tôi"
       actions={!draft && (
         <div className="flex flex-wrap gap-2">
           <button
@@ -182,9 +182,9 @@ export default function RoutinesPage() {
             {mine.map(r => (
               <li key={r.id} className="bg-card border border-border rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3" data-testid="my-routine">
                 <div>
-                  <p className="font-black text-lg">
+                  <p className="font-bold text-lg">
                     {r.name}
-                    {profile?.lastActiveRoutineId === r.id && <span className="ml-2 text-xs font-bold text-primary uppercase">Đang dùng</span>}
+                    {profile?.lastActiveRoutineId === r.id && <span className="eyebrow ml-2">Đang dùng</span>}
                   </p>
                   <p className="text-xs text-muted-foreground">{routineSummary(r)}</p>
                 </div>
@@ -202,7 +202,7 @@ export default function RoutinesPage() {
 
       {draft && (
         <form onSubmit={(e) => { e.preventDefault(); void handleSave(); }} noValidate className="space-y-6">
-          <div className="bg-card border border-border rounded-3xl p-5 sm:p-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="bg-card border border-border rounded-2xl p-5 sm:p-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label htmlFor="routine-name" className={label}>Tên lịch tập</label>
               <input id="routine-name" className={input} maxLength={100} value={draft.name} onChange={e => setDraft({ ...draft, name: e.target.value })} />
@@ -217,9 +217,9 @@ export default function RoutinesPage() {
             const q = (search[d.day] ?? '').trim().toLowerCase();
             const matches = q ? lib.filter(x => x.name.toLowerCase().includes(q)).slice(0, 6) : [];
             return (
-              <section key={d.day} aria-label={d.day} className="bg-card border border-border rounded-3xl p-5 sm:p-6 space-y-4">
+              <section key={d.day} aria-label={d.day} className="bg-card border border-border rounded-2xl p-5 sm:p-6 space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <h2 className="text-lg font-black">{d.day}</h2>
+                  <h2 className="text-lg font-bold">{d.day}</h2>
                   <div role="group" aria-label={`Loại ngày ${d.day}`} className="flex rounded-full bg-secondary p-1 text-xs font-bold">
                     {(Object.keys(MODE_LABELS) as DayMode[]).map(m => (
                       <button

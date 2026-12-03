@@ -1,5 +1,6 @@
 'use client';
 import type { Dispatch, SetStateAction } from 'react';
+import { Apple, ClipboardList, Moon, Sun, Sunrise } from 'lucide-react';
 import type { MealItem } from './types';
 
 interface NutritionDetailModalProps {
@@ -30,11 +31,11 @@ export default function NutritionDetailModal({
       {showDetailModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-black/80 backdrop-blur-md" onClick={() => setShowDetailModal(false)}></div>
-          <div className="relative bg-card border border-slate-800 rounded-3xl p-6 md:p-8 max-w-2xl w-full shadow-2xl z-10 max-h-[85vh] overflow-y-auto space-y-6">
-            <div className="flex justify-between items-center border-b border-slate-800 pb-4">
+          <div className="relative bg-card border border-border rounded-2xl p-6 md:p-8 max-w-2xl w-full z-10 max-h-[85vh] overflow-y-auto space-y-6">
+            <div className="flex justify-between items-center border-b border-border pb-4">
               <div>
-                <h3 className="text-xl font-bold text-white flex items-center gap-2">
-                  <span>📋</span> Báo cáo dinh dưỡng ngày: <span className="text-primary font-black">{selectedDate.split('-').reverse().join('/')}</span>
+                <h3 className="text-xl font-bold text-foreground flex items-center gap-2">
+                  <ClipboardList className="size-5 text-muted-foreground" aria-hidden /> Báo cáo dinh dưỡng ngày: <span className="font-bold">{selectedDate.split('-').reverse().join('/')}</span>
                 </h3>
                 <p className="text-xs text-slate-400 mt-1">Tổng quan Calo, Nước và các bữa ăn đã ghi nhận trong ngày.</p>
               </div>
@@ -43,39 +44,39 @@ export default function NutritionDetailModal({
 
             {/* Quick Stat Summary Cards */}
             <div className="grid grid-cols-3 gap-3 text-center text-xs">
-              <div className="bg-inset p-3 rounded-2xl border border-slate-800">
-                <div className="text-slate-400 text-xs font-bold uppercase">Tổng nạp</div>
-                <div className="text-lg font-black text-primary">{caloriesConsumed} kcal</div>
+              <div className="bg-inset p-3 rounded-2xl border border-border">
+                <div className="eyebrow">Tổng nạp</div>
+                <div className="text-lg font-bold text-primary">{caloriesConsumed} kcal</div>
               </div>
-              <div className="bg-inset p-3 rounded-2xl border border-slate-800">
-                <div className="text-slate-400 text-xs font-bold uppercase">Mục tiêu</div>
-                <div className="text-lg font-black text-white">{targetCalories} kcal</div>
+              <div className="bg-inset p-3 rounded-2xl border border-border">
+                <div className="eyebrow">Mục tiêu</div>
+                <div className="text-lg font-bold text-white">{targetCalories} kcal</div>
               </div>
-              <div className="bg-inset p-3 rounded-2xl border border-slate-800">
-                <div className="text-slate-400 text-xs font-bold uppercase">Lượng nước</div>
-                <div className="text-lg font-black text-primary">{waterGlasses * mlPerGlass} ml</div>
+              <div className="bg-inset p-3 rounded-2xl border border-border">
+                <div className="eyebrow">Lượng nước</div>
+                <div className="text-lg font-bold text-primary">{waterGlasses * mlPerGlass} ml</div>
               </div>
             </div>
 
             {/* Meal Breakdowns */}
             <div className="space-y-4">
-              <h4 className="text-xs font-extrabold uppercase tracking-wider text-slate-400">Chi tiết các bữa ăn:</h4>
+              <h4 className="eyebrow">Chi tiết các bữa ăn:</h4>
               {[
-                { name: 'Bữa Sáng', icon: '🍳' },
-                { name: 'Bữa Trưa', icon: '🍱' },
-                { name: 'Bữa Tối', icon: '🥩' },
-                { name: 'Ăn Vặt', icon: '🍎' }
+                { name: 'Bữa Sáng', icon: Sunrise },
+                { name: 'Bữa Trưa', icon: Sun },
+                { name: 'Bữa Tối', icon: Moon },
+                { name: 'Ăn Vặt', icon: Apple }
               ].map(cat => {
                 const list = meals[cat.name] || [];
                 const catCal = list.reduce((s, i) => s + i.calories, 0);
 
                 return (
-                  <div key={cat.name} className="bg-inset p-4 rounded-2xl border border-slate-800/80 space-y-3">
-                    <div className="flex items-center justify-between text-xs font-bold border-b border-slate-800 pb-2">
+                  <div key={cat.name} className="bg-inset p-4 rounded-2xl border border-border space-y-3">
+                    <div className="flex items-center justify-between text-xs font-bold border-b border-border pb-2">
                       <span className="text-white flex items-center gap-1.5">
-                        <span>{cat.icon}</span> {cat.name}
+                        <cat.icon className="size-4 text-muted-foreground" aria-hidden /> {cat.name}
                       </span>
-                      <span className="text-primary">{catCal} kcal</span>
+                      <span className="text-muted-foreground">{catCal} kcal</span>
                     </div>
 
                     {list.length > 0 ? (
@@ -88,7 +89,7 @@ export default function NutritionDetailModal({
                                   src={item.image}
                                   alt={item.name}
                                   onClick={() => setSelectedPreviewImage(item.image!)}
-                                  className="w-10 h-10 rounded-lg object-cover cursor-pointer border border-slate-700 hover:border-primary transition-all"
+                                  className="w-10 h-10 rounded-lg object-cover cursor-pointer border border-border hover:border-primary transition-all"
                                   title="Xem ảnh"
                                 />
                               )}

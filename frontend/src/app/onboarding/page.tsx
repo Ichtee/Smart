@@ -124,7 +124,7 @@ export default function Onboarding() {
       {/* Smart Glow */}
       <div className="pointer-events-none absolute inset-0 bg-hero-glow" />
 
-      <div className="w-full max-w-xl bg-card border border-border rounded-3xl p-8 shadow-2xl relative z-10">
+      <div className="w-full max-w-xl bg-card border border-border rounded-2xl p-8 relative z-10">
 
         <div className="flex flex-col items-center text-center mb-6">
           <Link href="/">
@@ -141,12 +141,12 @@ export default function Onboarding() {
 
         {step === 1 && (
           <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
-            <h2 className="text-2xl font-extrabold mb-2 text-foreground">Bắt đầu thiết lập!</h2>
+            <h2 className="text-2xl font-bold mb-2 text-foreground">Bắt đầu thiết lập!</h2>
             <p className="text-muted-foreground text-sm mb-8">Hãy cho Smart biết một vài thông tin cơ bản về bạn nhé.</p>
 
             <div className="space-y-6">
               <div>
-                <span id="onb-gender-label" className="block text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">Giới tính của bạn</span>
+                <span id="onb-gender-label" className="eyebrow block mb-2">Giới tính của bạn</span>
                 <div role="group" aria-labelledby="onb-gender-label" className="grid grid-cols-2 gap-4">
                   {['Nam', 'Nữ'].map(g => (
                     <button
@@ -166,7 +166,7 @@ export default function Onboarding() {
               </div>
 
               <div>
-                <label htmlFor="onb-age" className="block text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">Độ tuổi</label>
+                <label htmlFor="onb-age" className="eyebrow block mb-2">Độ tuổi</label>
                 <input
                   id="onb-age"
                   type="number"
@@ -186,12 +186,12 @@ export default function Onboarding() {
 
         {step === 2 && (
           <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
-            <h2 className="text-2xl font-extrabold mb-2 text-foreground">Chỉ số hình thể</h2>
+            <h2 className="text-2xl font-bold mb-2 text-foreground">Chỉ số hình thể</h2>
             <p className="text-muted-foreground text-sm mb-8">Điều này giúp hệ thống tính toán lượng Calo chính xác nhất.</p>
 
             <div className="space-y-6">
               <div>
-                <label htmlFor="onb-height" className="block text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">Chiều cao (cm)</label>
+                <label htmlFor="onb-height" className="eyebrow block mb-2">Chiều cao (cm)</label>
                 <input
                   id="onb-height"
                   type="number"
@@ -207,7 +207,7 @@ export default function Onboarding() {
               </div>
 
               <div>
-                <label htmlFor="onb-weight" className="block text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">Cân nặng (kg)</label>
+                <label htmlFor="onb-weight" className="eyebrow block mb-2">Cân nặng (kg)</label>
                 <input
                   id="onb-weight"
                   type="number"
@@ -223,7 +223,7 @@ export default function Onboarding() {
               </div>
 
               <div>
-                <label htmlFor="onb-bodyfat" className="block text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">Tỷ lệ mỡ (%) — tùy chọn</label>
+                <label htmlFor="onb-bodyfat" className="eyebrow block mb-2">Tỷ lệ mỡ (%) — tùy chọn</label>
                 <input
                   id="onb-bodyfat"
                   type="number"
@@ -243,12 +243,12 @@ export default function Onboarding() {
 
         {step === 3 && (
           <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
-            <h2 className="text-2xl font-extrabold mb-2 text-foreground">Mục tiêu của bạn</h2>
+            <h2 className="text-2xl font-bold mb-2 text-foreground">Mục tiêu của bạn</h2>
             <p className="text-muted-foreground text-sm mb-8">Bạn đang hướng tới điều gì cùng Smart?</p>
 
             <div className="space-y-6">
               <div>
-                <label htmlFor="onb-activity" className="block text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">Mức độ hoạt động (Tần suất vận động)</label>
+                <label htmlFor="onb-activity" className="eyebrow block mb-2">Mức độ hoạt động (Tần suất vận động)</label>
                 <select
                   id="onb-activity"
                   name="activityLevel"
@@ -269,7 +269,7 @@ export default function Onboarding() {
                 value={formData}
                 onChange={v => setFormData({ ...formData, goal: v.goal, goalPace: v.goalPace, targetWeight: v.targetWeight })}
                 profile={formData}
-                labelClassName="block text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2"
+                labelClassName="block text-sm font-medium text-muted-foreground mb-1.5"
                 selectClassName="w-full bg-background border border-input rounded-2xl px-4 py-3.5 text-foreground focus:outline-none focus:border-primary transition-colors text-base"
                 inputClassName="w-full bg-background border border-input rounded-2xl px-4 py-3.5 text-foreground focus:outline-none focus:border-primary transition-colors text-base"
               />
@@ -283,31 +283,31 @@ export default function Onboarding() {
               <div className="inline-flex items-center gap-2 rounded-full border border-border bg-secondary px-3 py-1 text-xs text-muted-foreground mb-3">
                 <Sparkles className="size-3.5 text-primary" /> Lộ trình tối ưu
               </div>
-              <h2 className="text-2xl font-extrabold mb-2 text-foreground">Kế hoạch dành cho bạn</h2>
+              <h2 className="text-2xl font-bold mb-2 text-foreground">Kế hoạch dành cho bạn</h2>
               <p className="text-muted-foreground text-sm">Dựa trên các chỉ số của bạn, đây là thông số tối ưu nhất.</p>
             </div>
 
             <div className="grid grid-cols-2 gap-4 mb-6">
               <div className="bg-background border border-border rounded-2xl p-5 text-center">
-                <div className="text-muted-foreground text-xs font-semibold mb-1 uppercase tracking-wider">Chỉ số BMI</div>
+                <div className="eyebrow mb-1">Chỉ số BMI</div>
                 <div className="text-3xl font-mono font-bold text-primary">
                   {bmi.toFixed(1)}
                 </div>
                 {bmi > 0 && <div className={`text-xs font-semibold mt-1 ${bmiCategory(bmi).color}`}>{bmiCategory(bmi).label}</div>}
               </div>
               <div className="bg-background border border-border rounded-2xl p-5 text-center">
-                <div className="text-muted-foreground text-xs font-semibold mb-1 uppercase tracking-wider">TDEE (Calo)</div>
+                <div className="eyebrow mb-1">TDEE (Calo)</div>
                 <div className="text-3xl font-mono font-bold text-foreground">
                   {plan?.tdee ?? 0}
                 </div>
               </div>
             </div>
 
-            <div className="bg-surface-elevated border border-primary/30 rounded-2xl p-6 text-center shadow-lg mb-8 relative overflow-hidden group">
+            <div className="bg-surface-elevated border border-primary/30 rounded-2xl p-6 text-center mb-8 relative overflow-hidden group">
               <div className="relative z-10">
-                <div className="text-primary text-xs font-semibold uppercase tracking-[0.2em] mb-2">Mục tiêu: {formData.goal}{plan?.pace ? ` · ${plan.pace}` : ''}</div>
+                <div className="eyebrow mb-2">Mục tiêu: {formData.goal}{plan?.pace ? ` · ${plan.pace}` : ''}</div>
                 <div className="text-xs text-muted-foreground mb-2">Lượng Calo khuyến nghị nạp mỗi ngày:</div>
-                <div className="text-5xl font-mono font-extrabold text-foreground" data-testid="onb-target">
+                <div className="text-5xl font-mono font-bold text-foreground" data-testid="onb-target">
                   {plan?.target ?? 0}
                 </div>
                 <div className="text-primary text-xs font-semibold mt-2">Kcal / Ngày</div>
@@ -348,7 +348,7 @@ export default function Onboarding() {
                 (step === 1 && (!formData.age || !formData.gender)) ||
                 (step === 2 && (!formData.height || !formData.weight))
               }
-              className="group flex-[2] py-3.5 rounded-full bg-primary text-primary-foreground font-semibold hover:brightness-110 transition-all shadow-lg glow-primary disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer flex items-center justify-center gap-1.5 text-sm"
+              className="group flex-[2] py-3.5 rounded-full bg-primary text-primary-foreground font-semibold hover:brightness-110 transition-all glow-primary disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer flex items-center justify-center gap-1.5 text-sm"
             >
               Tiếp tục <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
             </button>
@@ -356,7 +356,7 @@ export default function Onboarding() {
             <button
               onClick={handleComplete}
               disabled={saving}
-              className="flex-[2] py-3.5 rounded-full bg-primary text-primary-foreground font-semibold hover:brightness-110 transition-all shadow-lg glow-primary disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer text-sm"
+              className="flex-[2] py-3.5 rounded-full bg-primary text-primary-foreground font-semibold hover:brightness-110 transition-all glow-primary disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer text-sm"
             >
               {saving ? (
                 <>

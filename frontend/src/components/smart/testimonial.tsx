@@ -4,7 +4,7 @@ export function Testimonial() {
   return (
     <section id="testimonial" className="border-t border-border">
       <div className="mx-auto max-w-4xl px-6 py-20 text-center md:py-28">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+        <p className="eyebrow">
           Đánh giá từ người dùng
         </p>
 

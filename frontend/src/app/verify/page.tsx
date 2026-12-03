@@ -86,7 +86,7 @@ function VerifyContent() {
   };
 
   return (
-    <div className="bg-card border border-border p-8 md:p-10 rounded-3xl shadow-2xl w-full max-w-md text-center relative z-10">
+    <div className="bg-card border border-border p-8 md:p-10 rounded-2xl w-full max-w-md text-center relative z-10">
       <div className="flex flex-col items-center text-center mb-6">
         <Link href="/">
           <Logo size="lg" />
@@ -122,7 +122,7 @@ function VerifyContent() {
           )}
 
           <div>
-            <label htmlFor="new-password" className="block text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">Mật khẩu</label>
+            <label htmlFor="new-password" className="eyebrow block mb-2">Mật khẩu</label>
             <input
               id="new-password"
               type="password"
@@ -134,7 +134,7 @@ function VerifyContent() {
             />
           </div>
           <div>
-            <label htmlFor="confirm-password" className="block text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">Nhập lại mật khẩu</label>
+            <label htmlFor="confirm-password" className="eyebrow block mb-2">Nhập lại mật khẩu</label>
             <input
               id="confirm-password"
               type="password"
@@ -148,7 +148,7 @@ function VerifyContent() {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full py-3.5 rounded-full bg-primary hover:brightness-110 disabled:opacity-50 text-primary-foreground font-semibold text-sm transition-all shadow-lg glow-primary cursor-pointer"
+            className="w-full py-3.5 rounded-full bg-primary hover:brightness-110 disabled:opacity-50 text-primary-foreground font-semibold text-sm transition-all glow-primary cursor-pointer"
           >
             {submitting ? 'Đang kích hoạt...' : 'Đặt mật khẩu & kích hoạt'}
           </button>
@@ -164,7 +164,7 @@ function VerifyContent() {
             <h1 className="text-2xl font-bold text-primary mb-2">Thành công!</h1>
             <p className="text-foreground text-sm leading-relaxed">{message}</p>
           </div>
-          <Link href="/login" className="block w-full py-3.5 rounded-full bg-primary hover:brightness-110 text-primary-foreground font-semibold text-sm transition-all shadow-lg glow-primary">
+          <Link href="/login" className="block w-full py-3.5 rounded-full bg-primary hover:brightness-110 text-primary-foreground font-semibold text-sm transition-all glow-primary">
             Tiếp tục đăng nhập
           </Link>
         </div>

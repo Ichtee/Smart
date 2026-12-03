@@ -55,6 +55,7 @@ app.use('/api/workouts', require('./routes/workoutRoutes'));
 app.use('/api/nutrition', require('./routes/nutritionRoutes'));
 app.use('/api/foods', require('./routes/foodRoutes'));
 app.use('/api/body-metrics', require('./routes/bodyMetricRoutes'));
+app.use('/api/body-photos', require('./routes/bodyPhotoRoutes'));
 app.use('/api/ai', require('./routes/aiRoutes'));
 app.use('/api/music', require('./routes/musicRoutes'));
 

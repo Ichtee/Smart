@@ -204,7 +204,7 @@ export default function AuthGuard({ children }: { children: React.ReactNode }) {
         <div className="flex flex-col items-center space-y-4 relative z-10 text-center">
           <div className="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin"></div>
           <div className="space-y-1">
-            <h3 className="text-sm font-bold text-white uppercase tracking-wider">
+            <h3 className="eyebrow">
               {authState === 'admin-checking' ? 'Xác thực quyền quản trị' : 'Đang chuyển hướng...'}
             </h3>
             <p className="text-xs text-slate-400 font-semibold">{statusMsg || 'Vui lòng đăng nhập để tiếp tục'}</p>

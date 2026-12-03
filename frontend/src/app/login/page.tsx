@@ -113,7 +113,7 @@ export default function Login() {
       {/* Smart Glow */}
       <div className="pointer-events-none absolute inset-0 bg-hero-glow" />
 
-      <div className="bg-card border border-border p-8 md:p-10 rounded-3xl shadow-2xl w-full max-w-md relative z-10">
+      <div className="bg-card border border-border p-8 md:p-10 rounded-2xl w-full max-w-md relative z-10">
 
         <div className="flex flex-col items-center text-center mb-8">
           <Link href="/">
@@ -157,7 +157,7 @@ export default function Login() {
 
         <form onSubmit={handleLogin} className="space-y-5">
           <div>
-            <label htmlFor="login-identifier" className="block text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">Tên đăng nhập / Email</label>
+            <label htmlFor="login-identifier" className="eyebrow block mb-2">Tên đăng nhập / Email</label>
             <input
               id="login-identifier"
               type="text"
@@ -171,7 +171,7 @@ export default function Login() {
           </div>
           <div>
             <div className="flex items-center justify-between mb-2">
-              <label htmlFor="login-password" className="block text-xs font-semibold text-muted-foreground uppercase tracking-wider">Mật khẩu</label>
+              <label htmlFor="login-password" className="eyebrow block">Mật khẩu</label>
               <Link href="/forgot-password" className="text-xs text-primary font-medium hover:underline">
                 Quên mật khẩu?
               </Link>
@@ -190,7 +190,7 @@ export default function Login() {
           <button
             type="submit"
             disabled={isLoading}
-            className="group w-full py-3.5 rounded-full bg-primary hover:brightness-110 disabled:opacity-50 text-primary-foreground font-semibold text-sm transition-all shadow-lg glow-primary flex items-center justify-center gap-2 cursor-pointer mt-2"
+            className="group w-full py-3.5 rounded-full bg-primary hover:brightness-110 disabled:opacity-50 text-primary-foreground font-semibold text-sm transition-all glow-primary flex items-center justify-center gap-2 cursor-pointer mt-2"
           >
             {isLoading ? 'Đang đăng nhập...' : 'Đăng nhập'}
             {!isLoading && <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />}

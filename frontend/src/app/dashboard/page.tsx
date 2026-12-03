@@ -10,9 +10,10 @@ import { waterGoalMl } from '@/utils/waterGoal';
 import { calcTargetCalories, macroTargets, sumMacros } from '@/utils/nutritionCalc';
 import MetabolismCard from './MetabolismCard';
 import Link from 'next/link';
-import { ChevronLeft, ChevronRight, ShieldCheck, Flame, Droplets, Calendar, Dumbbell, ChevronDown, ChevronUp, Trash2, CheckCircle2, Play, ClipboardList, Utensils, Target, RotateCw } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ShieldCheck, Flame, Droplets, Calendar, Dumbbell, ChevronDown, ChevronUp, Trash2, CheckCircle2, Play, ClipboardList, Utensils, Target, RotateCw, Check, Camera, Sunrise, Sun, Moon, Apple, type LucideIcon } from 'lucide-react';
 import Card from '@/components/ui/Card';
 import ProgressRing from '@/components/ui/ProgressRing';
+import ProgressBar from '@/components/ui/ProgressBar';
 import { PageSkeleton } from '@/components/ui/Skeleton';
 import { useConfirm, useToast } from '@/components/ui/feedback';
 import type { MealItem } from '@/app/nutrition/types';
@@ -63,6 +64,25 @@ interface NutritionDay {
 }
 
 const EMPTY_MEALS: Record<string, MealItem[]> = { 'Bữa Sáng': [], 'Bữa Trưa': [], 'Bữa Tối': [], 'Ăn Vặt': [] };
+const MEAL_ICONS: { name: string; icon: LucideIcon }[] = [
+  { name: 'Bữa Sáng', icon: Sunrise }, { name: 'Bữa Trưa', icon: Sun }, { name: 'Bữa Tối', icon: Moon }, { name: 'Ăn Vặt', icon: Apple },
+];
+
+/** One line of "today": label and value / target on top, a bar under it. */
+function Metric({ label, value, max, unit, barLabel, colorClass, segments }: { label: string; value: number; max: number; unit: string; barLabel: string; colorClass: string; segments?: number }) {
+  return (
+    <div>
+      <div className="flex items-baseline justify-between gap-3 text-sm">
+        <span className="font-medium text-muted-foreground">{label}</span>
+        <span className="shrink-0">
+          <span className="font-display text-xl font-bold text-foreground">{value}</span>
+          <span className="text-muted-foreground"> / {max} {unit}</span>
+        </span>
+      </div>
+      <ProgressBar value={value} max={max} label={barLabel} colorClass={colorClass} segments={segments} className="mt-1.5" />
+    </div>
+  );
+}
 
 export default function Dashboard() {
   const confirm = useConfirm();
@@ -219,8 +239,8 @@ export default function Dashboard() {
             )}>
         {!!profileError && !isUnauthorizedError(profileError) && (
           <div className="bg-destructive/10 border border-destructive/40 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-destructive">
-            <p className="font-extrabold text-white">Không tải được hồ sơ. Một số chỉ số đang hiển thị giá trị mặc định.</p>
-            <button onClick={() => { mutateProfile(); }} className="px-4 py-2 bg-primary text-primary-foreground font-black rounded-xl text-xs shrink-0 cursor-pointer"><RotateCw className="mr-1.5 inline size-3.5 align-[-2px]" aria-hidden />Thử lại</button>
+            <p className="font-bold text-white">Không tải được hồ sơ. Một số chỉ số đang hiển thị giá trị mặc định.</p>
+            <button onClick={() => { mutateProfile(); }} className="px-4 py-2 bg-primary text-primary-foreground font-bold rounded-xl text-xs shrink-0 cursor-pointer"><RotateCw className="mr-1.5 inline size-3.5 align-[-2px]" aria-hidden />Thử lại</button>
           </div>
         )}
 
@@ -229,66 +249,58 @@ export default function Dashboard() {
         {/* Today: what to do now, and how the day is going */}
         <div className="flex flex-col gap-4 2xl:min-h-0 2xl:flex-1">
         <section aria-label="Hôm nay" className="grid grid-cols-1 gap-4 xl:grid-cols-12">
-          <Card tone="highlight" className="flex flex-col justify-between gap-3 xl:col-span-5 2xl:col-span-4">
-            <div>
-              <p className="text-sm font-bold uppercase tracking-widest text-muted-foreground">{todayLabel}</p>
-              <h2 className="mt-1 font-display text-3xl font-bold">Buổi tập hôm nay</h2>
-              <p className="mt-2 flex items-center gap-2 text-lg font-semibold text-foreground">
-                <Dumbbell className="size-5 text-primary shrink-0" />
+          <Card tone="highlight" className="flex flex-col gap-6 xl:col-span-5 2xl:col-span-4">
+            <div className="min-w-0">
+              <p className="eyebrow first-letter:uppercase">{todayLabel}</p>
+              <h2 className="mt-1 text-2xl font-bold">Buổi tập hôm nay</h2>
+              <p className="mt-1.5 flex items-center gap-2 text-base text-muted-foreground">
+                <Dumbbell className="size-4 shrink-0 text-primary" aria-hidden="true" />
                 <span className="truncate">{profile.lastActiveRoutineName || 'Lịch tập tự do'}</span>
               </p>
             </div>
-            <div className="flex items-end justify-between gap-4">
+            <div className="mt-auto flex flex-wrap items-end justify-between gap-4">
               <div>
-                <p className="text-sm font-semibold text-muted-foreground">Chuỗi ngày tập</p>
-                <p className="flex items-center gap-2 font-display text-5xl font-bold leading-none text-pr">
-                  <Flame className="size-8 shrink-0" aria-hidden="true" />
+                <p className="eyebrow">Chuỗi ngày tập</p>
+                <p className="mt-1 flex items-baseline gap-1.5 font-display text-5xl font-bold leading-none">
+                  <Flame className="size-7 shrink-0 self-center text-pr" aria-hidden="true" />
                   <span>{streakCount}</span>
-                  <span className="text-xl font-semibold text-muted-foreground"> ngày</span>
+                  <span className="text-lg font-semibold text-muted-foreground"> ngày</span>
                 </p>
               </div>
               {trainedToday ? (
-                <span className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-success/40 bg-success/10 px-5 text-base font-bold text-success">
-                  <CheckCircle2 className="size-5" /> Đã tập hôm nay
+                <span className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-success/10 px-4 text-sm font-semibold text-success">
+                  <CheckCircle2 className="size-5" aria-hidden="true" /> Đã tập hôm nay
                 </span>
               ) : (
-                <Link href="/workouts" className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-primary px-6 text-base font-bold text-primary-foreground shadow-lg shadow-primary/25 transition hover:opacity-90 active:scale-[0.98]">
-                  <Play className="size-5 fill-current" /> Bắt đầu
+                <Link href="/workouts" className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-primary px-6 text-base font-bold text-primary-foreground transition hover:brightness-110 active:scale-[0.98]">
+                  <Play className="size-5 fill-current" aria-hidden="true" /> Bắt đầu
                 </Link>
               )}
             </div>
           </Card>
 
           <Card className="xl:col-span-7 2xl:col-span-8">
-            <h2 className="mb-3 font-display text-xl font-bold">Hôm nay bạn đã đạt</h2>
-            <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-              <div className="flex flex-col items-center gap-2 text-center">
-                <p className="text-sm font-semibold text-muted-foreground">Calo</p>
-                <ProgressRing value={consumedCalories} max={targetCalories} label="Calo hôm nay" colorClass="text-primary" size={88}>
-                  <span className="font-display text-xl font-bold leading-none">{consumedCalories}</span>
-                  <span className="text-xs text-muted-foreground">/ {targetCalories} kcal</span>
+            <h2 className="text-lg font-bold">Hôm nay bạn đã đạt</h2>
+            <div className="mt-4 flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-6">
+              <div className="flex shrink-0 items-center gap-4">
+                <ProgressRing value={consumedCalories} max={targetCalories} label="Calo hôm nay" colorClass="text-primary" size={104} stroke={9}>
+                  <span className="font-display text-2xl font-bold leading-none">{consumedCalories}</span>
+                  <span className="text-xs text-muted-foreground">/ {targetCalories}</span>
                 </ProgressRing>
+                <div>
+                  <p className="eyebrow">Calo</p>
+                  <p className="mt-0.5 font-display text-4xl font-bold leading-none">
+                    {Math.abs(targetCalories - consumedCalories)}<span className="ml-1 text-base font-semibold text-muted-foreground">kcal</span>
+                  </p>
+                  <p className={`mt-1 text-sm ${consumedCalories > targetCalories ? 'text-warning' : 'text-muted-foreground'}`}>
+                    {consumedCalories > targetCalories ? 'vượt mục tiêu' : 'còn lại hôm nay'}
+                  </p>
+                </div>
               </div>
-              <div className="flex flex-col items-center gap-2 text-center">
-                <p className="text-sm font-semibold text-muted-foreground">Protein</p>
-                <ProgressRing value={consumedProteinGrams} max={targetProteinGrams} label="Protein hôm nay" colorClass="text-protein" size={88}>
-                  <span className="font-display text-xl font-bold leading-none">{Math.round(consumedProteinGrams)}</span>
-                  <span className="text-xs text-muted-foreground">/ {targetProteinGrams} g</span>
-                </ProgressRing>
-              </div>
-              <div className="flex flex-col items-center gap-2 text-center">
-                <p className="text-sm font-semibold text-muted-foreground">Uống nước</p>
-                <ProgressRing value={todayWaterGlasses * 250} max={waterGoal} label="Nước uống hôm nay" colorClass="text-fat" size={88}>
-                  <span className="font-display text-xl font-bold leading-none">{todayWaterGlasses * 250}</span>
-                  <span className="text-xs text-muted-foreground">/ {waterGoal} ml</span>
-                </ProgressRing>
-              </div>
-              <div className="flex flex-col items-center gap-2 text-center">
-                <p className="text-sm font-semibold text-muted-foreground">Buổi tập tuần này</p>
-                <ProgressRing value={completedThisWeek} max={7} label="Buổi tập tuần này" colorClass="text-success" size={88}>
-                  <span className="font-display text-xl font-bold leading-none">{completedThisWeek}</span>
-                  <span className="text-xs text-muted-foreground">/ 7 buổi</span>
-                </ProgressRing>
+              <div className="flex min-w-0 flex-1 flex-col gap-4 border-t border-border pt-5 sm:border-l sm:border-t-0 sm:pl-6 sm:pt-0">
+                <Metric label="Protein" value={Math.round(consumedProteinGrams)} max={targetProteinGrams} unit="g" barLabel="Protein hôm nay" colorClass="bg-protein" />
+                <Metric label="Uống nước" value={todayWaterGlasses * 250} max={waterGoal} unit="ml" barLabel="Nước uống hôm nay" colorClass="bg-fat" />
+                <Metric label="Buổi tập tuần này" value={completedThisWeek} max={7} unit="buổi" barLabel="Buổi tập tuần này" colorClass="bg-success" segments={7} />
               </div>
             </div>
           </Card>
@@ -296,20 +308,20 @@ export default function Dashboard() {
 
         <div className="grid grid-cols-1 gap-4 xl:grid-cols-2 2xl:min-h-0 2xl:flex-1 2xl:grid-cols-3">
           {/* CARD 1: UNIFIED INTERACTIVE WORKOUT & NUTRITION CALENDAR */}
-            <div className="bg-card border border-border p-4 md:p-5 rounded-3xl space-y-3 2xl:min-h-0 2xl:overflow-y-auto">
+            <div className="bg-card border border-border p-4 md:p-5 rounded-2xl space-y-3 2xl:min-h-0 2xl:overflow-y-auto">
               <div className="flex items-center justify-between flex-wrap gap-3">
-                <h2 className="text-base md:text-lg font-black text-foreground flex items-center gap-2">
-                  <Calendar className="size-5 text-primary" /> Lịch tập & ăn uống
+                <h2 className="text-lg font-bold text-foreground flex items-center gap-2">
+                  <Calendar className="size-5 text-muted-foreground" aria-hidden="true" /> Lịch tập & ăn uống
                 </h2>
-                <div className="flex items-center gap-3 text-sm md:text-base font-bold text-muted-foreground">
-                  <button onClick={prevMonth} className="p-1.5 hover:text-foreground cursor-pointer rounded-lg hover:bg-secondary transition"><ChevronLeft className="size-5" /></button>
-                  <span className="font-extrabold text-foreground">{monthYearLabel}</span>
-                  <button onClick={nextMonth} className="p-1.5 hover:text-foreground cursor-pointer rounded-lg hover:bg-secondary transition"><ChevronRight className="size-5" /></button>
+                <div className="flex items-center gap-1 text-sm font-semibold text-muted-foreground">
+                  <button onClick={prevMonth} aria-label="Tháng trước" className="inline-flex size-9 items-center justify-center hover:text-foreground cursor-pointer rounded-lg hover:bg-secondary transition"><ChevronLeft className="size-5" /></button>
+                  <span className="min-w-32 text-center text-foreground first-letter:uppercase">{monthYearLabel}</span>
+                  <button onClick={nextMonth} aria-label="Tháng sau" className="inline-flex size-9 items-center justify-center hover:text-foreground cursor-pointer rounded-lg hover:bg-secondary transition"><ChevronRight className="size-5" /></button>
                 </div>
               </div>
 
               {/* Days Header */}
-              <div className="grid grid-cols-7 gap-1.5 text-center text-xs md:text-sm font-bold text-muted-foreground uppercase">
+              <div className="grid grid-cols-7 gap-1.5 text-center text-xs font-semibold text-muted-foreground">
                 <span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span>CN</span>
               </div>
 
@@ -317,7 +329,7 @@ export default function Dashboard() {
               <div className="grid grid-cols-7 gap-1.5">
                 {calendarDays.map((item, idx) => {
                   if (item.day === null) {
-                    return <div key={`empty-${idx}`} className="min-h-10 rounded-xl bg-secondary/10 border border-border/20 opacity-30" />;
+                    return <div key={`empty-${idx}`} aria-hidden="true" />;
                   }
 
                   const isSelected = selectedDiaryDate === item.dateStr;
@@ -329,31 +341,30 @@ export default function Dashboard() {
                     <button
                       key={item.dateStr}
                       onClick={() => { setSelectedDiaryDate(item.dateStr); setIsExerciseListCollapsed(false); }}
-                      className={`p-1.5 rounded-xl flex flex-col items-center justify-between transition-all border cursor-pointer min-h-11 ${
-                        isSelected ? 'ring-2 ring-primary shadow-[0_0_15px_rgba(var(--primary-rgb,0,229,255),0.4)] scale-105 z-10' : ''
+                      aria-current={item.isToday ? 'date' : undefined}
+                      className={`relative p-1.5 rounded-lg flex flex-col items-center justify-between transition-colors border cursor-pointer min-h-12 ${
+                        isSelected ? 'ring-2 ring-primary ring-offset-2 ring-offset-card' : ''
                       } ${
                         item.isToday
-                          ? 'bg-primary/10 border-primary text-primary font-black'
+                          ? 'border-primary bg-primary/10 text-foreground'
                           : item.isActive
-                            ? 'bg-primary/10 border-primary/50 text-primary'
-                            : 'bg-secondary/40 border-border text-foreground hover:bg-secondary/70'
+                            ? 'border-transparent bg-primary/10 text-foreground'
+                            : 'border-transparent bg-secondary/50 text-muted-foreground hover:bg-secondary hover:text-foreground'
                       }`}
                     >
-                      <div className="flex items-center justify-between w-full text-xs md:text-sm">
-                        <span className="font-extrabold">{item.day}</span>
+                      <div className="flex w-full items-center justify-between text-xs md:text-sm">
+                        <span className="font-semibold">{item.day}</span>
                         <div className="flex items-center gap-0.5">
-                          {hasPhoto && <span className="text-xs" title="Có ảnh món ăn">📷</span>}
-                          <span className="text-xs">{item.isActive ? '✓' : item.isToday ? '🎯' : ''}</span>
+                          {hasPhoto && <><Camera className="size-3 text-muted-foreground" aria-hidden="true" /><span className="sr-only">có ảnh</span></>}
+                          {item.isActive && <><Check className="size-3.5 text-primary" strokeWidth={3} aria-hidden="true" /><span className="sr-only">đã tập</span></>}
                         </div>
                       </div>
 
-                      {dayCal > 0 ? (
+                      {dayCal > 0 && (
                         <>
                           <span data-testid="day-dot" aria-hidden className="mt-1 size-1.5 rounded-full bg-primary sm:hidden" />
-                          <span className="mt-1 hidden text-xs font-black text-primary sm:block">{dayCal} kcal</span>
+                          <span className="mt-1 hidden text-xs font-semibold text-muted-foreground sm:block">{dayCal} kcal</span>
                         </>
-                      ) : (
-                        <span className="text-xs text-muted-foreground/40 mt-1">-</span>
                       )}
                     </button>
                   );
@@ -361,17 +372,17 @@ export default function Dashboard() {
               </div>
 
               {/* Legend */}
-              <div className="flex flex-wrap items-center gap-4 pt-3 border-t border-border text-xs md:text-sm text-muted-foreground font-semibold">
-                <div className="flex items-center gap-2">
-                  <span className="size-3 rounded-full bg-primary" />
+              <div className="flex flex-wrap items-center gap-4 pt-3 border-t border-border text-xs text-muted-foreground">
+                <div className="flex items-center gap-1.5">
+                  <Check className="size-3.5 text-primary" strokeWidth={3} aria-hidden="true" />
                   <span>Đã tập</span>
                 </div>
-                <div className="flex items-center gap-2">
-                  <span className="size-3 rounded-lg bg-primary/20 border border-primary text-primary flex items-center justify-center text-xs font-bold">🎯</span>
+                <div className="flex items-center gap-1.5">
+                  <span className="size-3 rounded border border-primary bg-primary/10" aria-hidden="true" />
                   <span>Hôm nay</span>
                 </div>
-                <div className="flex items-center gap-2">
-                  <span className="text-xs">📷</span>
+                <div className="flex items-center gap-1.5">
+                  <Camera className="size-3.5" aria-hidden="true" />
                   <span>Có ảnh bữa ăn</span>
                 </div>
               </div>
@@ -381,19 +392,19 @@ export default function Dashboard() {
             <MetabolismCard profile={profile} />
           </div>
             {selectedDiaryDate ? (
-              <div className="bg-card border border-border rounded-3xl p-4 md:p-5 space-y-4 animate-in fade-in duration-300 xl:col-span-2 2xl:col-span-1 2xl:min-h-0 2xl:overflow-y-auto">
+              <div className="bg-card border border-border rounded-2xl p-4 md:p-5 space-y-4 xl:col-span-2 2xl:col-span-1 2xl:min-h-0 2xl:overflow-y-auto">
                 <div className="flex items-center justify-between flex-wrap gap-2 border-b border-border pb-4">
-                  <h3 className="text-base md:text-xl font-black text-foreground flex items-center gap-2">
-                    <ClipboardList className="size-5 text-primary" aria-hidden="true" /> Chi tiết nhật ký ngày <span className="text-primary">{selectedDiaryDate}</span>
+                  <h3 className="text-lg font-bold text-foreground flex items-center gap-2">
+                    <ClipboardList className="size-5 text-muted-foreground" aria-hidden="true" /> Chi tiết nhật ký ngày <span className="font-display text-xl">{selectedDiaryDate}</span>
                   </h3>
                   <div className="flex items-center gap-2">
                     {streakDates.includes(selectedDiaryDate) && (
-                      <span className="px-3 py-1 bg-primary/10 text-primary border border-primary/30 text-xs font-bold rounded-xl">✓ Đã hoàn thành buổi tập</span>
+                      <span className="inline-flex items-center gap-1 rounded-lg bg-success/10 px-2.5 py-1 text-xs font-semibold text-success"><Check className="size-3.5" strokeWidth={3} aria-hidden="true" />Đã hoàn thành buổi tập</span>
                     )}
                     {workoutLogs[selectedDiaryDate] && (
                       <button
                         onClick={() => handleDeleteWorkoutLog(selectedDiaryDate)}
-                        className="px-3 py-1 bg-destructive/10 hover:bg-destructive/20 text-destructive border border-destructive/30 text-xs font-bold rounded-xl transition cursor-pointer flex items-center gap-1"
+                        className="min-h-9 px-3 bg-destructive/10 hover:bg-destructive/20 text-destructive text-xs font-semibold rounded-lg transition cursor-pointer flex items-center gap-1"
                       >
                         <Trash2 className="size-3.5" /> Xóa nhật ký
                       </button>
@@ -405,32 +416,32 @@ export default function Dashboard() {
                 {(() => {
                   const log = workoutLogs[selectedDiaryDate];
                   if (!log) return (
-                    <div className="p-5 text-center bg-secondary/40 rounded-2xl border border-border text-muted-foreground text-sm">
+                    <div className="p-5 text-center bg-inset rounded-xl text-muted-foreground text-sm">
                       {streakDates.includes(selectedDiaryDate)
-                        ? <p>✓ Ngày này bạn đã hoàn thành buổi tập!</p>
-                        : <p>🧘 Không có buổi tập nào được ghi nhận cho ngày này.</p>}
+                        ? <p>Ngày này bạn đã hoàn thành buổi tập!</p>
+                        : <p>Không có buổi tập nào được ghi nhận cho ngày này.</p>}
                     </div>
                   );
                   const completedEx = (log.exercises || []).filter(ex => ex.completed !== false);
                   return (
                     <div className="space-y-4">
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div className="bg-secondary/50 p-4 rounded-2xl border border-border">
-                          <span className="text-xs text-muted-foreground font-medium block">Lịch tập (Routine)</span>
-                          <strong className="text-primary font-black text-sm md:text-base mt-0.5 flex items-center gap-1.5"><Dumbbell className="size-4" aria-hidden="true" /> {log.routineName || 'Tự do'}</strong>
+                        <div className="bg-inset p-3.5 rounded-xl">
+                          <span className="eyebrow block">Lịch tập</span>
+                          <strong className="text-foreground font-semibold text-sm md:text-base mt-0.5 flex items-center gap-1.5"><Dumbbell className="size-4 text-primary" aria-hidden="true" /> {log.routineName || 'Tự do'}</strong>
                         </div>
-                        <div className="bg-secondary/50 p-4 rounded-2xl border border-border">
-                          <span className="text-xs text-muted-foreground font-medium block">Buổi tập (Day)</span>
-                          <strong className="text-success font-black text-sm md:text-base mt-0.5 flex items-center gap-1.5"><Target className="size-4" aria-hidden="true" /> {log.dayName || '-'}</strong>
+                        <div className="bg-inset p-3.5 rounded-xl">
+                          <span className="eyebrow block">Buổi tập</span>
+                          <strong className="text-foreground font-semibold text-sm md:text-base mt-0.5 flex items-center gap-1.5"><Target className="size-4 text-success" aria-hidden="true" /> {log.dayName || '-'}</strong>
                         </div>
                       </div>
 
                       <div className="space-y-2">
                         <div className="flex items-center justify-between">
-                          <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">Bài tập đã thực hiện ({completedEx.length})</span>
+                          <span className="eyebrow">Bài tập đã thực hiện ({completedEx.length})</span>
                           <button
                             onClick={() => setIsExerciseListCollapsed(p => !p)}
-                            className="px-3 py-1 bg-secondary hover:bg-secondary/80 rounded-xl text-xs font-bold text-primary border border-border transition flex items-center gap-1 cursor-pointer"
+                            className="min-h-9 px-3 hover:bg-secondary rounded-lg text-xs font-semibold text-muted-foreground hover:text-foreground transition flex items-center gap-1 cursor-pointer"
                           >
                             {isExerciseListCollapsed ? <><ChevronDown className="size-3.5" />Mở rộng</> : <><ChevronUp className="size-3.5" />Thu gọn</>}
                           </button>
@@ -439,14 +450,15 @@ export default function Dashboard() {
                           completedEx.length > 0 ? (
                             <div className="space-y-2">
                               {completedEx.map((ex, idx) => (
-                                <div key={idx} className="p-3.5 bg-secondary/50 border border-border rounded-2xl flex items-center justify-between gap-3 text-sm">
+                                <div key={idx} className="p-3 bg-inset rounded-xl flex items-center justify-between gap-3 text-sm">
                                   <div className="space-y-0.5 min-w-0">
-                                    <span className="font-extrabold text-foreground block truncate">{idx+1}. {ex.name}</span>
-                                    {ex.muscle && <span className="text-primary text-xs font-semibold flex items-center gap-1"><Target className="size-3.5" aria-hidden="true" /> {MUSCLE_NAMES_VI[ex.muscle.toLowerCase()] || ex.muscle}</span>}
+                                    <span className="font-semibold text-foreground block truncate">{idx+1}. {ex.name}</span>
+                                    {ex.muscle && <span className="text-muted-foreground text-xs flex items-center gap-1"><Target className="size-3.5" aria-hidden="true" /> {MUSCLE_NAMES_VI[ex.muscle.toLowerCase()] || ex.muscle}</span>}
                                   </div>
                                   <div className="flex items-center gap-2 shrink-0 text-xs">
-                                    <span className="bg-background px-3 py-1 rounded-xl border border-border font-bold">Hiệp: <strong className="text-primary">{ex.sets}</strong></span>
-                                    <span className="bg-background px-3 py-1 rounded-xl border border-border font-bold">Lần: <strong className="text-success">{String(ex.reps || '10').match(/\d+/)?.[0] || '10'}</strong></span>
+                                    <span className="text-muted-foreground"><strong className="font-display text-base text-foreground">{ex.sets}</strong> hiệp</span>
+                                    <span className="text-muted-foreground" aria-hidden="true">×</span>
+                                    <span className="text-muted-foreground"><strong className="font-display text-base text-foreground">{String(ex.reps || '10').match(/\d+/)?.[0] || '10'}</strong> lần</span>
                                   </div>
                                 </div>
                               ))}
@@ -461,38 +473,38 @@ export default function Dashboard() {
                 {/* Nutrition Details for Selected Day */}
                 <div className="pt-4 border-t border-border space-y-3">
                   <div className="flex items-center justify-between">
-                    <h4 className="text-sm font-black text-foreground flex items-center gap-2"><Utensils className="size-4 text-primary" aria-hidden="true" /> Nhật ký ăn uống ngày <span className="text-primary">{selectedDiaryDate}</span></h4>
-                    <span className="text-xs font-bold text-primary bg-primary/10 px-3 py-1 rounded-xl border border-primary/20">
+                    <h4 className="text-sm font-semibold text-foreground flex items-center gap-2"><Utensils className="size-4 text-muted-foreground" aria-hidden="true" /> Nhật ký ăn uống ngày <span>{selectedDiaryDate}</span></h4>
+                    <span className="font-display text-lg font-bold text-foreground">
                       {Object.values(selectedDateMeals).flat().reduce((s, i) => s + (i.calories || 0), 0)} kcal
                     </span>
                   </div>
                   {selectedDateWater > 0 && (
                     <div className="flex items-center gap-2 text-xs text-muted-foreground font-semibold">
-                      <Droplets className="size-4 text-primary" /> Nước uống: <strong className="text-primary">{selectedDateWater * 250} ml</strong> ({selectedDateWater} ly)
+                      <Droplets className="size-4 text-fat" aria-hidden="true" /> Nước uống: <strong className="text-foreground">{selectedDateWater * 250} ml</strong> ({selectedDateWater} ly)
                     </div>
                   )}
                   {Object.values(selectedDateMeals).flat().length > 0 ? (
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      {[{name:'Bữa Sáng',icon:'🍳'},{name:'Bữa Trưa',icon:'🍱'},{name:'Bữa Tối',icon:'🥩'},{name:'Ăn Vặt',icon:'🍎'}].map(cat => {
+                      {MEAL_ICONS.map(cat => {
                         const list = selectedDateMeals[cat.name] || [];
                         if (list.length === 0) return null;
                         const catCal = list.reduce((s, i) => s + (i.calories || 0), 0);
                         return (
-                          <div key={cat.name} className="bg-secondary/50 p-4 rounded-2xl border border-border space-y-2">
-                            <div className="flex items-center justify-between text-sm font-bold border-b border-border pb-2">
-                              <span>{cat.icon} {cat.name}</span>
-                              <span className="text-primary">{catCal} kcal</span>
+                          <div key={cat.name} className="bg-inset p-3.5 rounded-xl space-y-2">
+                            <div className="flex items-center justify-between text-sm font-semibold">
+                              <span className="flex items-center gap-2"><cat.icon className="size-4 text-muted-foreground" aria-hidden="true" />{cat.name}</span>
+                              <span className="text-muted-foreground">{catCal} kcal</span>
                             </div>
                             <div className="space-y-1.5">
                               {list.map(item => (
-                                <div key={item.id} className="flex items-center justify-between bg-background p-2 rounded-xl text-xs">
+                                <div key={item.id} className="flex items-center justify-between gap-2 py-1 text-sm">
                                   <div className="flex items-center gap-2">
                                     {item.image && (
                                       <img src={item.image} alt={item.name} onClick={() => setPreviewImage(item.image ?? null)} className="w-8 h-8 rounded-lg object-cover cursor-pointer border border-border hover:border-primary transition" />
                                     )}
                                     <span className="text-foreground font-medium">{item.name}</span>
                                   </div>
-                                  <span className="font-bold text-primary">{item.calories} kcal</span>
+                                  <span className="shrink-0 text-muted-foreground">{item.calories} kcal</span>
                                 </div>
                               ))}
                             </div>
@@ -501,14 +513,14 @@ export default function Dashboard() {
                       })}
                     </div>
                   ) : (
-                    <div className="p-4 text-center bg-secondary/40 rounded-2xl border border-border text-muted-foreground text-sm">
+                    <div className="p-4 text-center bg-inset rounded-xl text-muted-foreground text-sm">
                       Chưa ghi nhận khẩu phần ăn nào cho ngày này.
                     </div>
                   )}
                 </div>
               </div>
             ) : (
-              <div aria-hidden="true" className="hidden rounded-3xl border border-border bg-card 2xl:block" />
+              <div className="hidden rounded-2xl border border-dashed border-border 2xl:flex items-center justify-center p-6 text-center text-sm text-muted-foreground">Chọn một ngày trên lịch để xem buổi tập và bữa ăn.</div>
             )}
           </div>
         </div>
@@ -518,7 +530,7 @@ export default function Dashboard() {
       {previewImage && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-black/80 backdrop-blur-md" onClick={() => setPreviewImage(null)} />
-          <div className="relative bg-card border border-border rounded-3xl p-4 max-w-xl w-full shadow-2xl z-10">
+          <div className="relative bg-card border border-border rounded-2xl p-4 max-w-xl w-full z-10">
             <button onClick={() => setPreviewImage(null)} className="absolute top-3 right-3 text-muted-foreground hover:text-foreground text-xl font-bold bg-secondary rounded-full w-8 h-8 flex items-center justify-center border border-border">&times;</button>
             <img src={previewImage} alt="Ảnh món ăn" className="w-full h-auto max-h-[75vh] object-contain rounded-2xl" />
           </div>

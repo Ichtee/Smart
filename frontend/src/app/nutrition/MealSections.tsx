@@ -38,27 +38,27 @@ export default function MealSections({
 
   return (
     <>
-      <div className="bg-card/90 backdrop-blur-xl border border-slate-800/80 rounded-2xl sm:rounded-3xl p-4 sm:p-5 shadow-2xl space-y-3 xl:flex xl:min-h-[20rem] xl:flex-1 xl:flex-col">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-800/80 pb-3 sm:pb-4 gap-2">
-          <h3 className="text-base sm:text-xl font-bold text-white flex items-center gap-2">
-            <Utensils className="size-5 text-primary" aria-hidden /> Ghi chép bữa ăn trong ngày
+      <div className="bg-card border border-border rounded-2xl p-4 sm:p-5 space-y-4 xl:flex xl:min-h-[20rem] xl:flex-1 xl:flex-col">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <h3 className="text-lg font-bold text-foreground flex items-center gap-2">
+            <Utensils className="size-5 text-muted-foreground" aria-hidden /> Ghi chép bữa ăn trong ngày
           </h3>
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={onCopyPreviousDay}
               disabled={!canCopy || copyBusy}
-              className="inline-flex min-h-11 items-center gap-1.5 px-3 rounded-xl bg-surface-elevated text-slate-200 text-xs font-bold hover:bg-edge disabled:opacity-50 transition-all cursor-pointer"
+              className="inline-flex min-h-10 items-center gap-1.5 px-3 rounded-lg text-muted-foreground text-sm font-medium hover:bg-secondary hover:text-foreground disabled:opacity-50 transition-colors cursor-pointer"
             >
               <ClipboardCopy className="size-4" aria-hidden />
               {copyBusy ? 'Đang sao chép...' : 'Sao chép từ hôm qua'}
             </button>
-            <span className="text-xs text-slate-400 font-bold uppercase tracking-wider">Tổng: <strong className="text-primary font-black">{caloriesConsumed} kcal</strong></span>
+            <span className="text-sm text-muted-foreground">Tổng <strong className="font-display text-lg font-bold text-foreground">{caloriesConsumed}</strong> kcal</span>
           </div>
         </div>
 
         {copyNotice && (
-          <p role="status" className="text-xs font-semibold text-primary">{copyNotice}</p>
+          <p role="status" className="text-sm text-muted-foreground">{copyNotice}</p>
         )}
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 xl:min-h-0 xl:flex-1 xl:grid-cols-4">
@@ -68,7 +68,7 @@ export default function MealSections({
             const isFolded = !!folded[categoryName];
 
             return (
-              <div key={categoryName} className="bg-inset border border-slate-800/90 rounded-2xl p-3 sm:p-4 space-y-2 hover:border-primary/30 transition-all xl:flex xl:min-h-0 xl:flex-col">
+              <div key={categoryName} className="bg-inset rounded-xl p-3 sm:p-3.5 space-y-2 xl:flex xl:min-h-0 xl:flex-col">
                 <div className="flex items-center justify-between gap-2">
                   <button
                     type="button"
@@ -76,61 +76,56 @@ export default function MealSections({
                     onClick={() => setFolded(f => ({ ...f, [categoryName]: !f[categoryName] }))}
                     className="flex min-h-11 min-w-0 flex-1 items-center gap-2.5 text-left md:pointer-events-none"
                   >
-                    <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-surface-elevated text-primary">
+                    <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-surface-elevated text-muted-foreground">
                       <Icon className="size-5" aria-hidden />
                     </span>
                     <span className="min-w-0">
-                      <span className="block whitespace-nowrap text-sm sm:text-base font-extrabold text-white">{categoryName}</span>
-                      <span className="block text-xs text-primary font-bold">{categoryCalories} kcal</span>
+                      <span className="block truncate text-sm sm:text-base font-semibold text-foreground">{categoryName}</span>
+                      <span className="block text-xs text-muted-foreground">{categoryCalories} kcal</span>
                     </span>
                     <ChevronDown className={`ml-auto size-4 shrink-0 text-slate-400 transition-transform md:hidden ${isFolded ? '-rotate-90' : ''}`} aria-hidden />
                   </button>
 
+                  {/* one button for every size; the word is dropped in the narrow 4-column layout so the meal name keeps its room */}
                   <button
                     type="button"
                     aria-label={`Thêm món vào ${categoryName}`}
                     onClick={() => setActiveMealCategory(categoryName)}
-                    className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary text-slate-950 shadow-md shadow-primary/20 cursor-pointer md:hidden"
+                    className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1 rounded-lg bg-primary/15 px-2.5 text-sm font-semibold text-primary transition-colors hover:bg-primary/25 cursor-pointer"
                   >
                     <Plus className="size-5" aria-hidden />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setActiveMealCategory(categoryName)}
-                    className="hidden shrink-0 items-center gap-1 whitespace-nowrap rounded-xl bg-primary px-3.5 py-1.5 text-xs font-black text-slate-950 shadow-md shadow-primary/20 transition-all cursor-pointer md:flex"
-                  >
-                    <span>+</span> Thêm món
+                    <span className="hidden sm:inline xl:hidden">Thêm</span>
                   </button>
                 </div>
 
                 {/* Food Items List */}
-                <div data-meal-list className={`space-y-2 pt-2 border-t border-slate-800/60 xl:min-h-0 xl:flex-1 xl:overflow-y-auto ${isFolded ? 'hidden md:block' : ''}`}>
+                <div data-meal-list className={`space-y-1.5 pt-2 border-t border-border xl:min-h-0 xl:flex-1 xl:overflow-y-auto ${isFolded ? 'hidden md:block' : ''}`}>
                   {itemList.length > 0 ? (
                     itemList.map(item => (
-                      <div key={item.id} className="flex items-start justify-between gap-2 bg-card px-3 py-2 sm:py-3 rounded-xl border border-slate-800/60 text-xs">
+                      <div key={item.id} className="flex items-start justify-between gap-2 bg-card px-3 py-2.5 rounded-lg text-sm">
                         <div className="flex min-w-0 items-center gap-3">
                           {item.image && (
                             <img
                               src={item.image}
                               alt={item.name}
                               onClick={() => setSelectedPreviewImage(item.image!)}
-                              className="w-10 h-10 rounded-lg object-cover cursor-pointer border border-slate-700 hover:border-primary hover:scale-105 transition-all shadow-sm"
+                              className="w-10 h-10 rounded-lg object-cover cursor-pointer ring-1 ring-border hover:ring-primary transition"
                               title="Bấm để xem ảnh phóng to"
                             />
                           )}
                           <div className="min-w-0 break-words">
-                            <span className="font-semibold text-slate-200">{item.name}</span>
+                            <span className="font-medium text-foreground">{item.name}</span>
                             {item.quantity && (
-                              <span className="ml-1.5 text-xs text-slate-400 font-medium">({item.quantity})</span>
+                              <span className="ml-1.5 text-xs text-muted-foreground">({item.quantity})</span>
                             )}
                           </div>
                         </div>
                         <div className="flex shrink-0 items-center gap-1">
-                          <span className="whitespace-nowrap text-primary font-bold">{item.calories} kcal</span>
+                          <span className="whitespace-nowrap text-muted-foreground">{item.calories} kcal</span>
                           <button
                             type="button"
                             onClick={() => handleRemoveFood(categoryName, item.id)}
-                            className="inline-flex size-11 items-center justify-center rounded-lg text-destructive hover:bg-destructive/10 cursor-pointer -my-2.5 -mr-2"
+                            className="inline-flex size-11 items-center justify-center rounded-lg text-muted-foreground hover:text-destructive hover:bg-destructive/10 cursor-pointer -my-2.5 -mr-2"
                             title="Xóa món này"
                             aria-label={`Xóa ${item.name}`}
                           >
@@ -140,7 +135,7 @@ export default function MealSections({
                       </div>
                     ))
                   ) : (
-                    <p className="text-xs text-slate-500 italic py-2">Chưa ghi nhận món ăn nào cho {categoryName}.</p>
+                    <p className="text-sm text-muted-foreground py-2">Chưa ghi nhận món ăn nào cho {categoryName}.</p>
                   )}
                 </div>
               </div>

@@ -17,7 +17,7 @@ export default function SaveStatusBanner({ status, onRetry }: { status: SaveStat
       <span className="font-bold text-white">Chưa lưu được lên máy chủ. Dữ liệu mới nhất chưa được đồng bộ.</span>
       <button
         onClick={onRetry}
-        className="px-3 py-1.5 bg-primary hover:bg-primary text-slate-950 font-black rounded-xl text-xs shrink-0 cursor-pointer"
+        className="px-3 py-1.5 bg-primary text-primary-foreground font-bold rounded-xl text-xs shrink-0 cursor-pointer"
       >
         Thử lại
       </button>

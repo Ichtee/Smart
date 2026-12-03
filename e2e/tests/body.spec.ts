@@ -35,7 +35,7 @@ test.describe('body measurements', () => {
 
     // the new weight is what the other pages use right away (no stale cache): nutrition water goal 77 kg -> 2700 ml
     await nav(page, 'Dinh dưỡng');
-    await expect(page.getByText('ml / 2700 ml')).toBeVisible();
+    await expect(page.getByText('/ 2700 ml', { exact: true })).toBeVisible();
   });
 
   test('invalid entries are refused in the browser without a request', async ({ page }) => {

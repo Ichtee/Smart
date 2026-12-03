@@ -56,7 +56,7 @@ export default function Register() {
       {/* Smart Glow */}
       <div className="pointer-events-none absolute inset-0 bg-hero-glow" />
 
-      <div className="bg-card border border-border p-8 md:p-10 rounded-3xl shadow-2xl w-full max-w-md relative z-10">
+      <div className="bg-card border border-border p-8 md:p-10 rounded-2xl w-full max-w-md relative z-10">
         
         {isSuccess ? (
           <div className="text-center space-y-6">
@@ -73,7 +73,7 @@ export default function Register() {
               <AlertTriangle className="size-4 shrink-0 mt-0.5" />
               <span>Liên kết có hiệu lực trong 10 phút. Sau thời gian này, tài khoản chưa kích hoạt sẽ tự động bị xóa.</span>
             </div>
-            <Link href="/login" className="block w-full py-3.5 rounded-full bg-primary hover:brightness-110 text-primary-foreground font-semibold text-sm transition-all shadow-lg glow-primary text-center">
+            <Link href="/login" className="block w-full py-3.5 rounded-full bg-primary hover:brightness-110 text-primary-foreground font-semibold text-sm transition-all glow-primary text-center">
               Quay lại đăng nhập
             </Link>
           </div>
@@ -84,7 +84,7 @@ export default function Register() {
                 <Logo size="lg" />
               </Link>
               <p className="text-xs text-muted-foreground font-medium mt-3">Tạo tài khoản Smart Fitness mới. Bạn sẽ đặt mật khẩu sau khi xác nhận email.</p>
-              <p className="mt-2 rounded-full border border-border px-3 py-1 text-[11px] font-bold text-muted-foreground">Tài khoản mới dùng gói Free · gói Pro không giới hạn AI (sắp ra mắt)</p>
+              <p className="mt-2 rounded-full border border-border px-3 py-1 text-xs font-bold text-muted-foreground">Tài khoản mới dùng gói Free · gói Pro không giới hạn AI (sắp ra mắt)</p>
             </div>
 
             {error && (
@@ -96,7 +96,7 @@ export default function Register() {
 
             <form onSubmit={handleRegister} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">Họ và Tên</label>
+                <label className="eyebrow block mb-2">Họ và Tên</label>
                 <input
                   type="text"
                   value={name}
@@ -107,7 +107,7 @@ export default function Register() {
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">Tên đăng nhập</label>
+                <label className="eyebrow block mb-2">Tên đăng nhập</label>
                 <input
                   type="text"
                   value={username}
@@ -118,7 +118,7 @@ export default function Register() {
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">Địa chỉ Email</label>
+                <label className="eyebrow block mb-2">Địa chỉ Email</label>
                 <input
                   type="email"
                   value={email}
@@ -131,7 +131,7 @@ export default function Register() {
               <button
                 type="submit"
                 disabled={isLoading}
-                className="group w-full py-3.5 rounded-full bg-primary hover:brightness-110 disabled:opacity-50 text-primary-foreground font-semibold text-sm transition-all shadow-lg glow-primary flex items-center justify-center gap-2 cursor-pointer mt-2"
+                className="group w-full py-3.5 rounded-full bg-primary hover:brightness-110 disabled:opacity-50 text-primary-foreground font-semibold text-sm transition-all glow-primary flex items-center justify-center gap-2 cursor-pointer mt-2"
               >
                 {isLoading ? 'Đang tạo tài khoản...' : 'Đăng ký'}
                 {!isLoading && <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />}

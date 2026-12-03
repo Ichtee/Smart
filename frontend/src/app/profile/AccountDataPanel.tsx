@@ -76,8 +76,8 @@ export default function AccountDataPanel() {
   };
 
   return (
-    <section aria-labelledby="account-data-title" className="bg-card border border-border rounded-3xl p-6 md:p-8 shadow-2xl mt-8 space-y-6">
-      <h2 id="account-data-title" className="text-lg font-black text-foreground">Dữ liệu và tài khoản</h2>
+    <section aria-labelledby="account-data-title" className="bg-card border border-border rounded-2xl p-6 md:p-8 mt-8 space-y-6">
+      <h2 id="account-data-title" className="text-lg font-bold text-foreground">Dữ liệu và tài khoản</h2>
 
       {error && (
         <div role="alert" className="p-3 rounded-2xl border bg-destructive/10 border-destructive/30 text-destructive text-xs font-semibold">{error}</div>

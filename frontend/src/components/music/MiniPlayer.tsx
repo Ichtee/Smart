@@ -88,7 +88,7 @@ export default function MiniPlayer({ idleShortcut = false }: { idleShortcut?: bo
           draggable={false}
           {...dragProps}
           onClick={(e) => { if (swallowClick.current) { swallowClick.current = false; e.preventDefault(); } }}
-          className="touch-none flex size-12 cursor-grab items-center justify-center rounded-full border border-primary bg-card text-primary shadow-2xl active:cursor-grabbing"
+          className="touch-none flex size-12 cursor-grab items-center justify-center rounded-full border border-primary bg-card text-primary active:cursor-grabbing"
         >
           <Music className="size-5" />
         </Link>
@@ -105,7 +105,7 @@ export default function MiniPlayer({ idleShortcut = false }: { idleShortcut?: bo
           aria-label="Mở trình phát nhạc"
           {...dragProps}
           onClick={() => { if (swallowClick.current) swallowClick.current = false; else switchTo(true); }}
-          className="touch-none flex size-12 cursor-grab items-center justify-center rounded-full border border-primary bg-card text-primary shadow-2xl active:cursor-grabbing"
+          className="touch-none flex size-12 cursor-grab items-center justify-center rounded-full border border-primary bg-card text-primary active:cursor-grabbing"
         >
           <Music className={`size-5 ${playing ? 'animate-pulse' : ''}`} />
         </button>
@@ -113,10 +113,10 @@ export default function MiniPlayer({ idleShortcut = false }: { idleShortcut?: bo
     <section
       aria-label="Đang phát"
       hidden={!open}
-      className="w-[17rem] max-h-[80vh] overflow-y-auto rounded-3xl border border-border bg-card shadow-2xl p-4 space-y-3"
+      className="w-[17rem] max-h-[80vh] overflow-y-auto rounded-2xl border border-border bg-card p-4 space-y-3"
     >
       <div {...dragProps} className="touch-none cursor-grab active:cursor-grabbing flex items-center justify-between gap-2">
-        <h2 className="text-sm font-black flex items-center gap-2"><Music className="size-4 text-primary" />Trình phát nhạc</h2>
+        <h2 className="text-sm font-bold flex items-center gap-2"><Music className="size-4 text-primary" />Trình phát nhạc</h2>
         <div className="flex gap-1.5">
           <button type="button" aria-label="Thu nhỏ" onClick={() => switchTo(false)} className={iconButton}><Minimize2 className="size-4" /></button>
           <Link href="/music" aria-label="Mở thư viện" className={iconButton}><ListMusic className="size-4" /></Link>
@@ -134,7 +134,7 @@ export default function MiniPlayer({ idleShortcut = false }: { idleShortcut?: bo
 
       <div className="text-center">
         <p className="text-xs font-bold truncate">{current.title}</p>
-        <p className="text-[11px] text-muted-foreground truncate">Nguồn: {current.source === 'youtube' ? 'YouTube' : 'SoundCloud'}</p>
+        <p className="text-xs text-muted-foreground truncate">Nguồn: {current.source === 'youtube' ? 'YouTube' : 'SoundCloud'}</p>
       </div>
 
       <div className="flex items-center justify-center gap-2">
@@ -175,7 +175,7 @@ export default function MiniPlayer({ idleShortcut = false }: { idleShortcut?: bo
         <div className="space-y-1">
           <div className="flex items-center justify-between">
             <h3 className="text-xs font-bold">Phát tiếp theo</h3>
-            <button type="button" onClick={music.clearQueue} className="text-[11px] underline text-muted-foreground cursor-pointer">Xoá hàng đợi</button>
+            <button type="button" onClick={music.clearQueue} className="text-xs underline text-muted-foreground cursor-pointer">Xoá hàng đợi</button>
           </div>
           <ul className="space-y-1">
             {queue.map((track, i) => (
@@ -190,7 +190,7 @@ export default function MiniPlayer({ idleShortcut = false }: { idleShortcut?: bo
         </div>
       )}
 
-      <p className="text-center text-[11px] text-muted-foreground">Màn hình sẽ luôn sáng khi đang phát nhạc.</p>
+      <p className="text-center text-xs text-muted-foreground">Màn hình sẽ luôn sáng khi đang phát nhạc.</p>
     </section>
     </div>
   );

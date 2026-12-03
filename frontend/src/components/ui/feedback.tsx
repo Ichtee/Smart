@@ -92,7 +92,7 @@ export function FeedbackProvider({ children }: { children: React.ReactNode }) {
               <div
                 key={t.id}
                 role={t.kind === 'error' ? 'alert' : 'status'}
-                className={`pointer-events-auto flex w-full max-w-md items-start gap-3 rounded-2xl border bg-popover px-4 py-3 text-sm font-medium text-foreground shadow-2xl animate-[toast-in_.2s_ease-out] ${box}`}
+                className={`pointer-events-auto flex w-full max-w-md items-start gap-3 rounded-2xl border bg-popover px-4 py-3 text-sm font-medium text-foreground animate-[toast-in_.2s_ease-out] ${box}`}
               >
                 <Icon className="mt-0.5 size-5 shrink-0" />
                 <p className="flex-1 break-words text-foreground">{t.message}</p>
@@ -107,7 +107,7 @@ export function FeedbackProvider({ children }: { children: React.ReactNode }) {
         {pending && (
           <div className="fixed inset-0 z-[110] flex items-center justify-center p-4">
             <div className="absolute inset-0 bg-black/60" onClick={() => settle(false)} />
-            <div role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-message" className="relative w-full max-w-sm rounded-3xl border border-border bg-popover p-6 shadow-2xl">
+            <div role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-message" className="relative w-full max-w-sm rounded-2xl border border-border bg-popover p-6">
               <div className="mb-3 flex items-center gap-3">
                 <span className={`inline-flex size-10 items-center justify-center rounded-full ${danger ? 'bg-destructive/15 text-destructive' : 'bg-primary/15 text-primary'}`}>
                   <AlertTriangle className="size-5" />

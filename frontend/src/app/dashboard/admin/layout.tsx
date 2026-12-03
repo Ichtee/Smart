@@ -38,9 +38,9 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col lg:flex-row font-sans">
       {/* Mobile top bar */}
-      <header className="lg:hidden sticky top-0 z-30 bg-card/95 backdrop-blur border-b border-slate-800/80">
+      <header className="lg:hidden sticky top-0 z-30 bg-card border-b border-border">
         <div className="flex items-center justify-between px-4 py-3">
-          <Link href="/dashboard/admin" className="text-xl font-black tracking-tight text-primary">Smart <span className="text-xs font-bold uppercase tracking-widest text-slate-400">Admin</span></Link>
+          <Link href="/dashboard/admin" className="text-xl font-bold tracking-tight text-primary">Smart <span className="eyebrow">Admin</span></Link>
           <div className="flex items-center gap-2">
             <Link href="/dashboard" className="flex min-h-11 items-center gap-1 rounded-xl px-3 text-xs font-bold text-primary hover:bg-surface-elevated"><ArrowLeft className="h-4 w-4" aria-hidden />Ứng dụng</Link>
             <button onClick={handleLogout} className="min-h-11 rounded-xl border border-destructive/30 bg-destructive/10 px-3 text-xs font-bold text-destructive">Thoát</button>
@@ -57,12 +57,12 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       </header>
 
       {/* Sidebar */}
-      <aside className="hidden lg:flex w-64 shrink-0 h-screen sticky top-0 bg-card border-r border-slate-800/80 flex-col">
-        <div className="p-6 border-b border-slate-800/80">
-          <Link href="/dashboard/admin" className="text-2xl font-black tracking-tight text-white flex items-center gap-2">
+      <aside className="hidden lg:flex w-64 shrink-0 h-screen sticky top-0 bg-card border-r border-border flex-col">
+        <div className="p-6 border-b border-border">
+          <Link href="/dashboard/admin" className="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
             <span className="text-primary">Smart</span>
           </Link>
-          <p className="text-xs text-slate-400 font-bold mt-1 uppercase tracking-widest">Admin Control Center</p>
+          <p className="eyebrow mt-1">Admin Control Center</p>
         </div>
 
         <nav className="flex-1 p-4 space-y-2 overflow-y-auto">
@@ -74,7 +74,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                 href={item.href}
                 className={`flex items-center gap-3 px-4 py-3 rounded-2xl transition-all font-bold text-xs uppercase tracking-wider ${
                   isActive 
-                    ? 'bg-primary text-slate-950 shadow-lg shadow-primary/20 font-black' 
+                    ? 'bg-primary text-slate-950 font-bold' 
                     : 'text-slate-400 hover:bg-surface-elevated hover:text-white'
                 }`}
               >
@@ -85,15 +85,15 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           })}
         </nav>
 
-        <div className="p-4 border-t border-slate-800/80">
+        <div className="p-4 border-t border-border">
           <Link href="/dashboard" className="flex items-center gap-2 px-4 py-2 mb-3 rounded-xl text-xs font-bold text-primary hover:bg-surface-elevated transition-colors"><ArrowLeft className="h-4 w-4" aria-hidden />Về ứng dụng</Link>
-          <div className="flex items-center gap-3 px-4 py-3 bg-inset rounded-2xl border border-slate-800/80 mb-4">
-            <div className="w-8 h-8 rounded-xl bg-primary/20 text-primary flex items-center justify-center font-extrabold text-sm uppercase border border-primary/30">
+          <div className="flex items-center gap-3 px-4 py-3 bg-inset rounded-2xl border border-border mb-4">
+            <div className="w-8 h-8 rounded-xl bg-primary/20 text-primary flex items-center justify-center font-bold text-sm uppercase border border-primary/30">
               {userName.charAt(0)}
             </div>
             <div className="flex-1 overflow-hidden">
               <p className="text-xs font-bold text-white truncate">{userName}</p>
-              <p className="text-xs text-slate-500 font-semibold uppercase">Administrator</p>
+              <p className="eyebrow">Administrator</p>
             </div>
           </div>
 

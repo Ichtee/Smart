@@ -48,9 +48,9 @@ export default function ChangePasswordModal({ onClose }: { onClose: () => void }
         onSubmit={submit}
         onClick={e => e.stopPropagation()}
         onKeyDown={e => e.key === 'Escape' && onClose()}
-        className="w-full max-w-sm space-y-3 rounded-3xl border border-border bg-card p-5 shadow-2xl"
+        className="w-full max-w-sm space-y-3 rounded-2xl border border-border bg-card p-5"
       >
-        <h2 className="text-lg font-black">Đổi mật khẩu</h2>
+        <h2 className="text-lg font-bold">Đổi mật khẩu</h2>
         <label className="block space-y-1 text-xs font-bold text-muted-foreground">
           Mật khẩu hiện tại
           <input type="password" autoComplete="current-password" required autoFocus value={current} onChange={e => setCurrent(e.target.value)} className={field} />
@@ -66,7 +66,7 @@ export default function ChangePasswordModal({ onClose }: { onClose: () => void }
         {error && <p role="alert" className="text-sm font-semibold text-destructive">{error}</p>}
         <div className="flex justify-end gap-2 pt-1">
           <button type="button" onClick={onClose} className="min-h-11 cursor-pointer rounded-xl border border-border px-4 text-sm font-bold hover:border-primary">Hủy</button>
-          <button type="submit" disabled={saving} className="min-h-11 cursor-pointer rounded-xl bg-primary px-4 text-sm font-black text-primary-foreground disabled:opacity-50">
+          <button type="submit" disabled={saving} className="min-h-11 cursor-pointer rounded-xl bg-primary px-4 text-sm font-bold text-primary-foreground disabled:opacity-50">
             {saving ? 'Đang lưu...' : 'Đổi mật khẩu'}
           </button>
         </div>

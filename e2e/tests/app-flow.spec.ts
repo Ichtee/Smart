@@ -54,7 +54,7 @@ test.describe('using the app after sign-up (client-side navigation, shared SWR c
     expect(await page.locator('button[title^="Vui lòng bấm LƯU"]').count()).toBeGreaterThanOrEqual(3);
 
     const saved = postTo(page, '/api/workouts');
-    await page.getByRole('button', { name: /LƯU & BẮT ĐẦU TẬP/ }).click();
+    await page.getByRole('button', { name: /Lưu & bắt đầu tập/ }).click();
     expect((await saved).status()).toBe(200);
 
     const ticked = postTo(page, '/api/workouts');
@@ -64,13 +64,13 @@ test.describe('using the app after sign-up (client-side navigation, shared SWR c
     expect(tick.status()).toBe(200);
     expect(sent.completedIds).toHaveLength(1);
     expect(Object.values(sent.detailsMap).some((d: any) => (d.completedSets || []).length === 3)).toBe(true);
-    await expect(page.getByText(/1 Ngày/).first()).toBeVisible();
+    await expect(page.getByText(/1 ngày/).first()).toBeVisible();
 
     await page.reload();
     await expect(page.getByText('Bench Press').first()).toBeVisible();
     await expect(page.locator('button[title="Đánh dấu hoàn thành"]')).toHaveCount(3); // unlocked after reload
-    await expect(page.getByText('✓').first()).toBeVisible();
-    await expect(page.getByText(/1 Ngày/).first()).toBeVisible();
+    await expect(page.getByText('Đã chốt lịch', { exact: true })).toBeVisible(); // still saved after the reload
+    await expect(page.getByText(/1 ngày/).first()).toBeVisible();
   });
 
   test('weights per set are saved with the workout and show up as personal records', async ({ page }) => {
@@ -80,7 +80,7 @@ test.describe('using the app after sign-up (client-side navigation, shared SWR c
     await nav(page, 'Tập luyện');
     await expect(page.getByText('Bench Press').first()).toBeVisible();
     const planSaved = postTo(page, '/api/workouts');
-    await page.getByRole('button', { name: /LƯU & BẮT ĐẦU TẬP/ }).click();
+    await page.getByRole('button', { name: /Lưu & bắt đầu tập/ }).click();
     await planSaved;
 
     await page.getByRole('button', { name: /Các hiệp tập/ }).first().click(); // the set list is folded by default
@@ -93,7 +93,7 @@ test.describe('using the app after sign-up (client-side navigation, shared SWR c
     expect(Object.values(sent.detailsMap).some((d: any) => d.setWeights && d.setWeights['0'] === '60')).toBe(true);
 
     await page.locator('button[title="Đánh dấu hoàn thành"]').first().click(); // finishes every set of the first exercise
-    await expect(page.getByText(/1 Ngày/).first()).toBeVisible();
+    await expect(page.getByText(/1 ngày/).first()).toBeVisible();
 
     await page.reload();
     await expect(page.getByLabel(/^Mức tạ Hiệp 1 của Bench Press/)).toHaveValue('60');
@@ -120,9 +120,9 @@ test.describe('using the app after sign-up (client-side navigation, shared SWR c
     await page.getByRole('button', { name: 'Lưu món ăn' }).click();
     await done;
     await nav(page, 'Tập luyện');
-    await page.getByRole('button', { name: /LƯU & BẮT ĐẦU TẬP/ }).click();
+    await page.getByRole('button', { name: /Lưu & bắt đầu tập/ }).click();
     await page.locator('button[title="Đánh dấu hoàn thành"]').first().click();
-    await expect(page.getByText(/1 Ngày/).first()).toBeVisible();
+    await expect(page.getByText(/1 ngày/).first()).toBeVisible();
 
     await page.locator('aside').getByRole('button', { name: /Đăng xuất/ }).click();
     await page.waitForURL(`${BASE}/`);
@@ -142,8 +142,8 @@ test.describe('using the app after sign-up (client-side navigation, shared SWR c
     await nav(page, 'Tập luyện');
     await expect(page.getByText('Bench Press').first()).toBeVisible();
     await page.waitForTimeout(1200);
-    await expect(page.getByText(/0 Ngày/).first()).toBeVisible();
-    await expect(page.getByText(/1 Ngày/)).toHaveCount(0);
+    await expect(page.getByText(/0 ngày/).first()).toBeVisible();
+    await expect(page.getByText(/1 ngày/)).toHaveCount(0);
   });
 
   test('a rejected session (401) logs the user out to /login and removes the bad token', async ({ page }) => {

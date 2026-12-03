@@ -56,7 +56,7 @@ export default function VolumePage() {
 
   if (isLoading && !data) {
     return (
-      <AppShell title="Tập luyện" section="training" icon={<BarChart3 className="size-6 text-primary" aria-hidden />} subtitle="Khối lượng tập theo tuần">
+      <AppShell title="Tập luyện" section="training" icon={<BarChart3 className="size-5 text-muted-foreground" aria-hidden />} subtitle="Khối lượng tập theo tuần">
         <PageSkeleton rows={3} />
       </AppShell>
     );
@@ -75,7 +75,7 @@ export default function VolumePage() {
   const max = Math.max(1, ...rows.flatMap(r => r.weekly));
 
   return (
-    <AppShell title="Tập luyện" section="training" icon={<BarChart3 className="size-6 text-primary" aria-hidden />} subtitle="Khối lượng tập theo tuần">
+    <AppShell title="Tập luyện" section="training" icon={<BarChart3 className="size-5 text-muted-foreground" aria-hidden />} subtitle="Khối lượng tập theo tuần">
       <p className="text-sm font-semibold text-muted-foreground">Số hiệp bạn đã hoàn thành cho từng nhóm cơ trong {WEEKS_SHOWN} tuần gần nhất (tuần bắt đầu từ thứ Hai).</p>
       {error && !isUnauthorizedError(error) && (
         <div role="alert" className="p-4 rounded-2xl border bg-destructive/10 border-destructive/30 text-destructive text-xs font-semibold flex items-center justify-between gap-3">
@@ -93,9 +93,9 @@ export default function VolumePage() {
           const name = MUSCLE_NAMES_VI[r.muscle] || r.muscle;
           const average = r.total / weeks.length;
           return (
-            <section key={r.muscle} aria-label={name} className="bg-card border border-border rounded-3xl p-5 sm:p-6 space-y-3" data-testid="volume-card">
+            <section key={r.muscle} aria-label={name} className="bg-card border border-border rounded-2xl p-5 sm:p-6 space-y-3" data-testid="volume-card">
               <div className="flex items-start justify-between gap-3">
-                <h2 className="text-lg font-black">{name}</h2>
+                <h2 className="text-lg font-bold">{name}</h2>
                 <span className="text-xs font-bold text-muted-foreground">{r.total} hiệp</span>
               </div>
               <p className="text-xs text-muted-foreground">

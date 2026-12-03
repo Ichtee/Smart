@@ -72,7 +72,7 @@ describe('Sidebar', () => {
     // /records is a tab of the Tập luyện section, so the section item is the active one
     const training = desktop.getByRole('link', { name: 'Tập luyện' });
     expect(training).toHaveAttribute('aria-current', 'page');
-    expect(training.className).toContain('text-primary');
+    expect(training.querySelector('svg')!.getAttribute('class')).toContain('text-primary'); // the active item's icon takes the accent
     expect(desktop.getByRole('link', { name: 'Thư viện nhạc' })).not.toHaveAttribute('aria-current');
   });
 

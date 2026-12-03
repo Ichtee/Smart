@@ -240,12 +240,12 @@ export default function AdminExercises() {
     <div className="max-w-7xl mx-auto h-full flex flex-col space-y-6 pb-12">
       <div className="flex items-center justify-between flex-wrap gap-4">
         <div>
-          <h1 className="text-3xl font-extrabold text-white flex items-center gap-3">
+          <h1 className="text-3xl font-bold text-white flex items-center gap-3">
             <Settings className="size-7" aria-hidden /> Quản Lý Thư Viện Bài Tập
           </h1>
           <p className="text-slate-400 mt-1 text-sm font-medium">Chỉnh sửa toàn bộ các trường dữ liệu bài tập (Tên, Cơ chính/phụ, Dụng cụ, Sets/Reps, Video YouTube & Kỹ thuật).</p>
         </div>
-        <span className="px-4 py-2 bg-card border border-primary/30 text-primary font-extrabold text-xs rounded-2xl shadow-md">
+        <span className="px-4 py-2 bg-card border border-primary/30 text-primary font-bold text-xs rounded-2xl">
           Tổng số: {exercises.length} Bài Tập
         </span>
       </div>
@@ -253,9 +253,9 @@ export default function AdminExercises() {
       <div className="grid grid-cols-1 2xl:grid-cols-12 gap-8 items-start">
         
         {/* Form Panel (Left) */}
-        <div className="2xl:col-span-5 bg-card/90 backdrop-blur-xl border border-slate-800/80 rounded-3xl p-6 shadow-2xl space-y-5 2xl:sticky 2xl:top-6">
-          <div className="flex justify-between items-center border-b border-slate-800/80 pb-4">
-            <h2 className="text-lg font-extrabold text-white flex items-center gap-2">
+        <div className="2xl:col-span-5 bg-card border border-border rounded-2xl p-6 space-y-5 2xl:sticky 2xl:top-6">
+          <div className="flex justify-between items-center border-b border-border pb-4">
+            <h2 className="text-lg font-bold text-white flex items-center gap-2">
               <span>{editingId ? '✏️' : '➕'}</span>
               <span>{editingId ? 'Sửa bài tập' : 'Thêm bài tập mới'}</span>
             </h2>
@@ -278,7 +278,7 @@ export default function AdminExercises() {
                 required
                 value={formData.name}
                 onChange={e => setFormData({...formData, name: e.target.value})}
-                className="w-full bg-inset border border-slate-800 rounded-xl p-3 text-white focus:outline-none focus:border-primary transition"
+                className="w-full bg-inset border border-border rounded-xl p-3 text-white focus:outline-none focus:border-primary transition"
                 placeholder="VD: Leg Extension Machine"
               />
             </div>
@@ -290,7 +290,7 @@ export default function AdminExercises() {
                 <select 
                   value={formData.muscle}
                   onChange={e => setFormData({...formData, muscle: e.target.value})}
-                  className="w-full bg-inset border border-slate-800 rounded-xl p-3 text-white focus:outline-none focus:border-primary transition"
+                  className="w-full bg-inset border border-border rounded-xl p-3 text-white focus:outline-none focus:border-primary transition"
                 >
                   {muscles.map(m => (
                     <option key={m} value={m}>{MUSCLE_NAMES_VI[m] || m}</option>
@@ -305,7 +305,7 @@ export default function AdminExercises() {
                   list="equipment-list"
                   value={formData.equipment}
                   onChange={e => setFormData({...formData, equipment: e.target.value})}
-                  className="w-full bg-inset border border-slate-800 rounded-xl p-3 text-white focus:outline-none focus:border-primary transition"
+                  className="w-full bg-inset border border-border rounded-xl p-3 text-white focus:outline-none focus:border-primary transition"
                   placeholder="VD: Machine, Cable..."
                 />
                 <datalist id="equipment-list">
@@ -323,7 +323,7 @@ export default function AdminExercises() {
                 type="text" 
                 value={formData.secondaryMuscles}
                 onChange={e => setFormData({...formData, secondaryMuscles: e.target.value})}
-                className="w-full bg-inset border border-slate-800 rounded-xl p-3 text-purple-300 focus:outline-none focus:border-purple-400 transition"
+                className="w-full bg-inset border border-border rounded-xl p-3 text-purple-300 focus:outline-none focus:border-purple-400 transition"
                 placeholder="VD: triceps, front-deltoids"
               />
             </div>
@@ -338,7 +338,7 @@ export default function AdminExercises() {
                   min="1"
                   value={formData.defaultSets}
                   onChange={e => setFormData({...formData, defaultSets: Number(e.target.value)})}
-                  className="w-full bg-inset border border-slate-800 rounded-xl p-3 text-white focus:outline-none focus:border-primary transition font-bold"
+                  className="w-full bg-inset border border-border rounded-xl p-3 text-white focus:outline-none focus:border-primary transition font-bold"
                 />
               </div>
               <div>
@@ -348,7 +348,7 @@ export default function AdminExercises() {
                   required
                   value={formData.defaultReps}
                   onChange={e => setFormData({...formData, defaultReps: e.target.value})}
-                  className="w-full bg-inset border border-slate-800 rounded-xl p-3 text-primary focus:outline-none focus:border-primary transition font-bold"
+                  className="w-full bg-inset border border-border rounded-xl p-3 text-primary focus:outline-none focus:border-primary transition font-bold"
                   placeholder="VD: 10"
                 />
               </div>
@@ -361,7 +361,7 @@ export default function AdminExercises() {
                 type="url" 
                 value={formData.videoUrl}
                 onChange={e => setFormData({...formData, videoUrl: e.target.value})}
-                className="w-full bg-inset border border-slate-800 rounded-xl p-3 text-destructive focus:outline-none focus:border-destructive transition"
+                className="w-full bg-inset border border-border rounded-xl p-3 text-destructive focus:outline-none focus:border-destructive transition"
                 placeholder="https://www.youtube.com/watch?v=..."
               />
             </div>
@@ -373,13 +373,13 @@ export default function AdminExercises() {
                 rows={3}
                 value={formData.description}
                 onChange={e => setFormData({...formData, description: e.target.value})}
-                className="w-full bg-inset border border-slate-800 rounded-xl p-3 text-slate-200 focus:outline-none focus:border-primary transition leading-relaxed"
+                className="w-full bg-inset border border-border rounded-xl p-3 text-slate-200 focus:outline-none focus:border-primary transition leading-relaxed"
                 placeholder="Nhập ghi chú kỹ thuật, tư thế chuẩn, lưu ý hít thở..."
               />
             </div>
 
             <div className="pt-2 flex gap-3">
-              <button type="submit" className="flex-1 bg-primary hover:bg-primary text-slate-950 font-black py-3 px-4 rounded-xl transition shadow-lg shadow-primary/20 active:scale-95 text-xs uppercase tracking-wider">
+              <button type="submit" className="flex-1 bg-primary text-primary-foreground font-bold py-3 px-4 rounded-xl transition active:scale-95 text-xs uppercase tracking-wider">
                 {editingId ? '💾 LƯU CẬP NHẬT' : '➕ THÊM VÀO THƯ VIỆN'}
               </button>
               {editingId && (
@@ -396,8 +396,8 @@ export default function AdminExercises() {
         </div>
 
         {/* Exercises Table List Panel (Right) */}
-        <div className="2xl:col-span-7 bg-card/90 backdrop-blur-xl border border-slate-800/80 rounded-3xl p-6 shadow-2xl space-y-5">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800/80 pb-4">
+        <div className="2xl:col-span-7 bg-card border border-border rounded-2xl p-6 space-y-5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border pb-4">
             <h2 className="text-lg font-bold text-white flex items-center gap-2">
               <Library className="size-5" aria-hidden /> Danh Sách Dữ Liệu ({filteredExercises.length})
             </h2>
@@ -409,12 +409,12 @@ export default function AdminExercises() {
                 placeholder="🔍 Tìm bài tập..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="bg-inset border border-slate-800 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-primary transition min-w-[170px]"
+                className="bg-inset border border-border rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-primary transition min-w-[170px]"
               />
               <select
                 value={filterMuscle}
                 onChange={(e) => setFilterMuscle(e.target.value)}
-                className="bg-inset border border-slate-800 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-primary transition"
+                className="bg-inset border border-border rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-primary transition"
               >
                 <option value="">Tất cả nhóm cơ</option>
                 {muscles.map(m => (
@@ -431,7 +431,7 @@ export default function AdminExercises() {
           ) : (
             <div className="overflow-x-auto custom-scrollbar max-h-[680px]">
               <table className="w-full text-left border-collapse text-xs">
-                <thead className="sticky top-0 bg-inset z-10 text-slate-400 font-extrabold uppercase tracking-wider border-b border-slate-800">
+                <thead className="sticky top-0 bg-inset z-10 text-slate-400 font-bold uppercase tracking-wider border-b border-border">
                   <tr>
                     <th className="p-3.5">Bài tập</th>
                     <th className="p-3.5">Cơ chính / Dụng cụ</th>
@@ -445,7 +445,7 @@ export default function AdminExercises() {
                     filteredExercises.map((ex) => (
                       <tr key={ex._id} className="hover:bg-surface-elevated/60 transition group">
                         <td className="p-3.5">
-                          <div className="font-extrabold text-white text-sm group-hover:text-primary transition flex items-center gap-1.5">
+                          <div className="font-bold text-white text-sm group-hover:text-primary transition flex items-center gap-1.5">
                             <span>{ex.name}</span>
                           </div>
                           {ex.secondaryMuscles && ex.secondaryMuscles.length > 0 && (
@@ -517,30 +517,30 @@ export default function AdminExercises() {
       {viewingExercise && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-black/80 backdrop-blur-md" onClick={() => setViewingExercise(null)}></div>
-          <div className="relative bg-card border border-primary/30 rounded-3xl p-6 md:p-8 shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col space-y-5 animate-in fade-in zoom-in duration-200">
+          <div className="relative bg-card border border-primary/30 rounded-2xl p-6 md:p-8 w-full max-w-2xl max-h-[90vh] flex flex-col space-y-5 animate-in fade-in zoom-in duration-200">
             
-            <div className="flex justify-between items-start border-b border-slate-800 pb-4">
+            <div className="flex justify-between items-start border-b border-border pb-4">
               <div>
-                <span className="px-3 py-1 bg-primary-soft text-primary border border-primary/40 rounded-full text-xs font-black uppercase tracking-wider">
+                <span className="px-3 py-1 bg-primary-soft text-primary border border-primary/40 rounded-full text-xs font-bold uppercase tracking-wider">
                   Chi Tiết Bài Tập trong Catalog Admin
                 </span>
-                <h3 className="text-2xl font-black text-white mt-2 flex items-center gap-2">
+                <h3 className="text-2xl font-bold text-white mt-2 flex items-center gap-2">
                   <Dumbbell className="size-5" aria-hidden /> {viewingExercise.name}
                 </h3>
 
                 <div className="flex flex-wrap gap-2 text-xs mt-3">
-                  <span className="px-3 py-1 bg-success-soft/80 text-success border border-success/40 rounded-xl font-extrabold">
+                  <span className="px-3 py-1 bg-success-soft/80 text-success border border-success/40 rounded-xl font-bold">
                     🎯 Cơ chính: {MUSCLE_NAMES_VI[viewingExercise.muscle] || viewingExercise.muscle}
                   </span>
 
                   {viewingExercise.secondaryMuscles && viewingExercise.secondaryMuscles.length > 0 && (
-                    <span className="px-3 py-1 bg-purple-950/80 text-purple-300 border border-purple-500/40 rounded-xl font-extrabold">
+                    <span className="px-3 py-1 bg-purple-950/80 text-purple-300 border border-purple-500/40 rounded-xl font-bold">
                       ✨ Cơ phụ: {viewingExercise.secondaryMuscles.join(', ')}
                     </span>
                   )}
 
                   {viewingExercise.equipment && (
-                    <span className="px-3 py-1 bg-primary-soft/80 text-primary border border-primary/40 rounded-xl font-extrabold">
+                    <span className="px-3 py-1 bg-primary-soft/80 text-primary border border-primary/40 rounded-xl font-bold">
                       🏋️ Dụng cụ: {viewingExercise.equipment}
                     </span>
                   )}
@@ -549,7 +549,7 @@ export default function AdminExercises() {
 
               <button
                 onClick={() => setViewingExercise(null)}
-                className="w-9 h-9 rounded-full bg-surface-elevated hover:bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center text-xl font-bold transition border border-slate-700 shrink-0"
+                className="w-9 h-9 rounded-full bg-surface-elevated hover:bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center text-xl font-bold transition border border-border shrink-0"
               >
                 &times;
               </button>
@@ -559,14 +559,14 @@ export default function AdminExercises() {
               {/* YouTube Video */}
               {viewingExercise.videoUrl && (
                 <div className="space-y-2">
-                  <h4 className="font-black text-destructive uppercase tracking-wider flex items-center gap-2">
+                  <h4 className="font-bold text-destructive uppercase tracking-wider flex items-center gap-2">
                     <span>▶️</span> Video Minh Họa YouTube
                   </h4>
                   {(() => {
                     const embedUrl = getYouTubeEmbedUrl(viewingExercise.videoUrl);
                     if (embedUrl) {
                       return (
-                        <div className="rounded-2xl overflow-hidden border border-destructive/30 shadow-xl aspect-video bg-black">
+                        <div className="rounded-2xl overflow-hidden border border-destructive/30 aspect-video bg-black">
                           <iframe
                             src={embedUrl}
                             title={`Video ${viewingExercise.name}`}
@@ -583,25 +583,25 @@ export default function AdminExercises() {
               )}
 
               {/* Description */}
-              <div className="bg-inset p-4 rounded-2xl border border-slate-800 space-y-2">
-                <h4 className="font-black text-slate-300 uppercase tracking-wider">📖 Mô Tả Kỹ Thuật:</h4>
+              <div className="bg-inset p-4 rounded-2xl border border-border space-y-2">
+                <h4 className="font-bold text-slate-300 uppercase tracking-wider">📖 Mô Tả Kỹ Thuật:</h4>
                 <p className="text-slate-300 leading-relaxed">{viewingExercise.description || 'Chưa có mô tả kỹ thuật.'}</p>
               </div>
             </div>
 
-            <div className="pt-3 border-t border-slate-800 flex justify-end gap-3">
+            <div className="pt-3 border-t border-border flex justify-end gap-3">
               <button
                 onClick={() => {
                   handleEdit(viewingExercise);
                   setViewingExercise(null);
                 }}
-                className="px-4 py-2 bg-warning hover:bg-warning text-slate-950 font-black text-xs rounded-xl shadow-md transition"
+                className="px-4 py-2 bg-warning hover:bg-warning text-primary-foreground font-bold text-xs rounded-xl transition"
               >
                 ✏️ Chỉnh Sửa Dữ Liệu Này
               </button>
               <button
                 onClick={() => setViewingExercise(null)}
-                className="px-5 py-2 bg-surface-elevated hover:bg-slate-800 text-slate-300 text-xs font-bold rounded-xl border border-slate-700 transition"
+                className="px-5 py-2 bg-surface-elevated hover:bg-slate-800 text-slate-300 text-xs font-bold rounded-xl border border-border transition"
               >
                 Đóng
               </button>
@@ -625,10 +625,10 @@ export default function AdminExercises() {
               : popup.type === 'error' 
                 ? 'border-destructive/50 shadow-destructive/10' 
                 : 'border-warning/50 shadow-warning/10'
-          } rounded-3xl p-6 sm:p-8 shadow-2xl max-w-md w-full flex flex-col items-center text-center space-y-4 animate-in zoom-in-95 duration-200`}>
+          } rounded-2xl p-6 sm:p-8 max-w-md w-full flex flex-col items-center text-center space-y-4 animate-in zoom-in-95 duration-200`}>
             
             {/* Icon Badge */}
-            <div className={`w-16 h-16 rounded-2xl flex items-center justify-center text-3xl shadow-lg border ${
+            <div className={`w-16 h-16 rounded-2xl flex items-center justify-center text-3xl border ${
               popup.type === 'success'
                 ? 'bg-success-soft/80 text-success border-success/40 shadow-success-soft/40'
                 : popup.type === 'error'
@@ -640,7 +640,7 @@ export default function AdminExercises() {
 
             {/* Title & Message */}
             <div className="space-y-2">
-              <h3 className="text-xl font-black text-white">{popup.title}</h3>
+              <h3 className="text-xl font-bold text-white">{popup.title}</h3>
               <p className="text-xs text-slate-300 leading-relaxed font-medium">{popup.message}</p>
             </div>
 
@@ -650,7 +650,7 @@ export default function AdminExercises() {
                 <>
                   <button
                     onClick={() => setPopup(null)}
-                    className="flex-1 py-3 bg-surface-elevated hover:bg-slate-800 text-slate-300 font-bold text-xs rounded-xl border border-slate-700 transition"
+                    className="flex-1 py-3 bg-surface-elevated hover:bg-slate-800 text-slate-300 font-bold text-xs rounded-xl border border-border transition"
                   >
                     Hủy
                   </button>
@@ -658,7 +658,7 @@ export default function AdminExercises() {
                     onClick={() => {
                       if (popup.onConfirm) popup.onConfirm();
                     }}
-                    className="flex-1 py-3 bg-destructive hover:bg-destructive text-white font-black text-xs rounded-xl shadow-lg shadow-destructive-soft/40 transition active:scale-95 uppercase tracking-wider"
+                    className="flex-1 py-3 bg-destructive hover:bg-destructive text-white font-bold text-xs rounded-xl shadow-destructive-soft/40 transition active:scale-95 uppercase tracking-wider"
                   >
                     {popup.confirmText || 'Xác nhận'}
                   </button>
@@ -666,9 +666,9 @@ export default function AdminExercises() {
               ) : (
                 <button
                   onClick={() => setPopup(null)}
-                  className={`w-full py-3 font-black text-xs rounded-xl transition shadow-lg active:scale-95 uppercase tracking-wider ${
+                  className={`w-full py-3 font-bold text-xs rounded-xl transition active:scale-95 uppercase tracking-wider ${
                     popup.type === 'success'
-                      ? 'bg-primary hover:bg-primary text-slate-950 shadow-primary/20'
+                      ? 'bg-primary hover:bg-primary text-slate-950'
                       : 'bg-destructive hover:bg-destructive text-white shadow-destructive/20'
                   }`}
                 >

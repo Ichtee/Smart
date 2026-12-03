@@ -29,7 +29,7 @@ export function Features() {
     <section id="features" className="border-t border-border">
       <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
         <div className="max-w-[44ch]">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+          <p className="eyebrow">
             Tính năng nổi bật
           </p>
           <h2 className="mt-4 text-balance text-3xl font-bold tracking-tight text-foreground md:text-5xl">

@@ -25,7 +25,7 @@ export function Stats() {
                   : ""
               }`}
             >
-              <p className="text-4xl font-extrabold tracking-tight text-foreground md:text-5xl">
+              <p className="text-4xl font-bold tracking-tight text-foreground md:text-5xl">
                 {stat.value}
                 {stat.suffix && (
                   <span className="text-muted-foreground">{stat.suffix}</span>
